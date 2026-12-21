@@ -363,6 +363,24 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .pov .pnx{background:var(--acc);border-color:var(--acc);color:#111}
 .pov canvas.dust{position:fixed}
 
+.dust5{background:radial-gradient(ellipse at 50% 20%,#22402f,#0a1410 75%);cursor:crosshair}
+.dust5 .pill{max-width:calc(100% - 32px)}
+.spin3{position:relative}
+.spin3 .sticky{overflow:hidden}
+.s3w,.s3b{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 max(20px,calc((100vw - 1240px)/2)) 9vh}
+.s3w{background:#f5f5f2;color:#111}
+.s3b{background:#050505;color:#f3efe6;clip-path:inset(0 0 0 100%)}
+.s3b{justify-content:flex-start}
+.s3t small{font-weight:600;opacity:.65;font-size:15px}
+.s3t h3{font-size:clamp(40px,6vw,84px);margin:6px 0 10px}
+.s3t p{font-size:18px;max-width:38ch;opacity:.8}
+.s3stage{position:absolute;left:0;top:0;width:100%;height:100%;perspective:1400px;pointer-events:none}
+.s3saw{position:absolute;left:0;top:0;width:min(560px,70vw);transform-style:preserve-3d;will-change:transform}
+.s3saw .ly3{position:absolute;inset:0;transform-style:preserve-3d}
+.s3saw .ly3 svg{display:block;width:100%;height:auto;overflow:visible}
+.s3saw .ly3.mid{filter:brightness(.38)}
+.s3hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;background:#0000000f;transition:opacity .4s}
+
 #s1b .anim>*{opacity:1;transform:none}
 #s1b.open canvas.w{opacity:0}
 @media(max-width:600px){nav{display:none}}
@@ -390,7 +408,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
 <main>
 <section class="intro" id="top">
   <div class="wrap">
-    <h1>Kettensäge zum Anfassen: zwanzig klickbare Ideen</h1>
+    <h1>Kettensäge zum Anfassen: 22 klickbare Ideen</h1>
     <p>Benzin und Akku bekommen jeweils ihren eigenen Auftritt, ohne Vergleichstabelle. Jede Idee funktioniert mit Maus und Finger. Oben rechts lässt sich der Ton einschalten.</p>
     <small>Produktnamen, Texte und Grafiken sind Platzhalter.</small>
     <div class="toc">
@@ -409,10 +427,12 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
       <a href="#v4d"><b>4D Hotspots mit Zoom</b><span>Heranfahren, Strömung, Infopanel</span></a>
       <a href="#v4e"><b>4E Schicht für Schicht</b><span>Scrollen zieht Schicht um Schicht ab</span></a>
       <a href="#v4f"><b>4F Modellwechsel per Schnitt</b><span>Die eine Säge zersägt die andere Welt</span></a>
+      <a href="#v4g"><b>4G Säge wechselt den Bereich</b><span>Scroll: Säge dreht sich quer durchs Bild</span></a>
       <a href="#v5a"><b>5A Jahresringe</b><span>Der Stamm wächst beim Scrollen</span></a>
       <a href="#v5b"><b>5B Explosionszeichnung</b><span>Säge in ihre Teile zerlegen</span></a>
       <a href="#v5c"><b>5C Baum fällen</b><span>Kleines Lernspiel zur Fallrichtung</span></a>
       <a href="#v5d"><b>5D Späne formen das Produkt</b><span>Partikel bilden die Säge</span></a>
+      <a href="#v5e"><b>5E Spuren im Sägemehl</b><span>Späne mit der Maus bewegen</span></a>
       <a href="#v6a"><b>6A Teile-Galerie</b><span>Alle Einzelteile, langer Hover verwandelt</span></a>
     </div>
   </div>
@@ -584,6 +604,16 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
   <p class="note"><b>Für die echte Seite:</b> funktioniert auch als Seitenübergang, also beim Klick vom Benzin-Bereich in den Akku-Bereich, oder automatisch beim Scrollen von einem Abschnitt zum nächsten.</p>
 </div></section>
 
+<section class="ex" id="v4g" style="padding-bottom:24px;border:0"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 4G</p><h3>Die Säge wechselt den Bereich</h3><p class="d">Scrollytelling mit einer räumlich wirkenden Säge: Beim Scrollen schiebt sie sich einmal von rechts nach links durchs Bild, dreht sich um sich selbst, kommt näher und wird wieder kleiner. Wo sie vorbeigezogen ist, färbt sich der Hintergrund von Weiß zu Schwarz, und aus dem Akku-Bereich wird der Benzin-Bereich.</p></div></div>
+</div></section>
+<div class="spin3" id="s4g"><div class="sticky">
+  <div class="s3w"><div class="s3t"><small>Akku</small><h3>Leise im Garten.</h3><p>Die Akku-Kettensäge E 40: startklar auf Knopfdruck, ohne Abgase und ohne Tanken.</p></div></div>
+  <div class="s3b"><div class="s3t"><small>Benzin</small><h3>Laut im Wald.</h3><p>Die Benzin-Kettensäge B 50: viel Kraft für dicke Stämme, unabhängig von Steckdose und Ladegerät.</p></div></div>
+  <div class="s3stage"><div class="s3saw run"></div></div>
+  <p class="s3hint">Weiterscrollen</p>
+</div></div>
+
 <div class="grp" id="idee5"><div class="wrap"><h2>Idee 5: Neue Ansätze</h2><p>Mutigere Ideen, die über das Sägen hinausgehen: Geschichte, Technik, Sicherheit und reine Show.</p></div></div>
 
 <section class="ex" id="v5a" style="padding-bottom:24px;border:0"><div class="wrap">
@@ -618,6 +648,12 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
   <div class="eh"><div><p class="tag">Version 5D</p><h3>Späne formen das Produkt</h3><p class="d">Tausende Sägespäne fliegen zusammen und bilden die Säge. Der Mauszeiger oder Finger wirbelt sie auf, danach finden sie zurück. Beim Modellwechsel verwandelt sich die eine Säge in die andere.</p></div>
   <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div><button class="rst">Aufwirbeln</button></div></div>
   <div class="stage chips" id="s5d"><canvas class="fill"></canvas></div>
+</div></section>
+
+<section class="ex" id="v5e"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 5E</p><h3>Spuren im Sägemehl</h3><p class="d">Nur Späne, keine Form: Tausende Holzspäne rieseln herab und türmen sich zu Haufen. Mit dem Mauszeiger oder Finger schiebt man sie herum, schnelle Bewegungen wirbeln sie hoch, ein Klick bläst sie auseinander.</p></div>
+  <div class="ctl"><button class="rst">Neu aufschütten</button></div></div>
+  <div class="stage dust5" id="s5e" aria-label="Fläche mit Sägespänen"><canvas class="fill"></canvas><p class="pill">Mit der Maus durch die Späne fahren</p></div>
 </div></section>
 
 <div class="grp" id="idee6"><div class="wrap"><h2>Idee 6: Die Einzelteile</h2><p>Jedes Bauteil bekommt seine eigene Bühne, für Benzin und Akku. Der Stil folgt Ihrer Vorlage: frei schwebende Teile, kleine Kategoriezeile, große Überschrift.</p></div></div>
@@ -1228,6 +1264,48 @@ safe(()=>{
   const [s1,s2]=$$('.seg',sec);
   $$('button',s1).forEach(b=>b.onclick=()=>{$$('button',s1).forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.pt',g).forEach(t=>{t.hidden=!(f==='all'||t.dataset.m===f||t.dataset.m==='x')})});
   $$('button',s2).forEach(b=>b.onclick=()=>{$$('button',s2).forEach(x=>x.setAttribute('aria-pressed',x===b));g.className='parts '+b.dataset.s});
+});
+
+/* 5E Spuren im Sägemehl */
+safe(()=>{
+  const sec=$('#v5e'),st=$('#s5e'),cv=$('canvas',st),pill=$('.pill',st),N=3400,COL=['#e2b77c','#c89458','#f3d6a6','#b07a44'],CW=4;
+  let c,W=0,H=0,h,cols=0,ps=[],vis=false,run=false,pt=null,lp=null,pv={x:0,y:0};
+  function pour(){cols=Math.ceil(W/CW)+1;h=new Float32Array(cols);ps=[];for(let i=0;i<N;i++){const g=(Math.random()+Math.random()+Math.random()-1.5)/1.5,cx=W*(i%3?.5:.25+.5*Math.random())+g*W*.22;ps.push({x:Math.min(W-2,Math.max(2,cx)),y:-Math.random()*H*1.6-10,vx:(Math.random()-.5)*.6,vy:0,r:false,c:0,s:1.6+Math.random()*2,k:i%COL.length})}ps.sort((a,b)=>a.k-b.k)}
+  function land(p){let c0=Math.max(0,Math.min(cols-1,Math.floor(p.x/CW)));for(let k=0;k<8;k++){if(c0>0&&h[c0-1]<h[c0]-4)c0--;else if(c0<cols-1&&h[c0+1]<h[c0]-4)c0++;else break}
+    p.c=c0;p.x=c0*CW+Math.random()*CW;p.y=H-h[c0]-p.s*.5;h[c0]+=p.s*1.1;p.r=true;p.vx=p.vy=0}
+  function tick(){if(!vis){run=false;return}
+    if(pt&&lp){pv.x=pt.x-lp.x;pv.y=pt.y-lp.y}else{pv.x*=.8;pv.y*=.8}lp=pt?{...pt}:null;
+    const R=70,R2=R*R;
+    for(const p of ps){
+      if(pt){const dx=p.x-pt.x,dy=p.y-pt.y,d2=dx*dx+dy*dy;if(d2<R2){const d=Math.sqrt(d2)||1,f=1-d/R;if(p.r){p.r=false;h[p.c]=Math.max(0,h[p.c]-p.s*1.1)}p.vx+=dx/d*f*2.2+pv.x*.3*f;p.vy+=dy/d*f*2.2+pv.y*.3*f-1.2*f}}
+      if(p.r)continue;
+      p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;
+      if(p.x<1){p.x=1;p.vx*=-.4}else if(p.x>W-1){p.x=W-1;p.vx*=-.4}
+      if(p.y>0){const c0=Math.max(0,Math.min(cols-1,Math.floor(p.x/CW)));if(p.y>=H-h[c0]-p.s*.5)land(p)}}
+    c.clearRect(0,0,W,H);let k=-1;for(const p of ps){if(p.k!==k){k=p.k;c.fillStyle=COL[k]}c.fillRect(p.x,p.y,p.s,p.s*.6)}
+    requestAnimationFrame(tick)}
+  const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(tick)}});io.observe(st);
+  st.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){pt=posIn(st,e);pill.classList.add('gone')}});
+  st.addEventListener('pointerdown',e=>{pt=posIn(st,e);lp=null;
+    for(const p of ps){const dx=p.x-pt.x,dy=p.y-pt.y,d=Math.hypot(dx,dy);if(d<160){const f=(1-d/160)*9;if(p.r){p.r=false;h[p.c]=Math.max(0,h[p.c]-p.s*1.1)}p.vx+=dx/(d||1)*f;p.vy+=dy/(d||1)*f-f*.6}}});
+  st.addEventListener('pointerleave',()=>{pt=null});st.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')pt=null});
+  $('.rst',sec).onclick=pour;
+  onWidth(st,()=>{({x:c,w:W,h:H}=fitCanvas(cv));pour()});
+});
+
+/* 4G Säge wechselt den Bereich */
+safe(()=>{
+  const sec=$('#s4g'),sk=$('.sticky',sec),bl=$('.s3b',sec),saw3=$('.s3saw',sec),hint=$('.s3hint',sec),hd=$('header'),L=12;
+  sec.style.height='420vh';let model='',q=false;
+  function build(m){model=m;const svg=sawX(m);saw3.innerHTML=[...Array(L)].map((_,i)=>`<div class="ly3${i>0&&i<L-1?' mid':''}" style="transform:translateZ(${(-i*2.4+L*1.2).toFixed(1)}px)">${svg}</div>`).join('')}
+  function upd(){q=false;const hh=hd.offsetHeight,rc=sec.getBoundingClientRect(),tot=sec.offsetHeight-(innerHeight-hh),p=Math.min(1,Math.max(0,(hh-rc.top)/tot));
+    const W=sk.clientWidth,H=sk.clientHeight,sw=saw3.offsetWidth,sh=sw*170/420,e=p*.8+.2*(p<.5?2*p*p:1-((-2*p+2)**2)/2);
+    const cx=W+sw*.6-(W+sw*1.2)*e,cy=H*.42-Math.sin(p*Math.PI)*H*.05,sc=.5+.7*Math.sin(p*Math.PI),ry=(.5-e)*400,rz=-12*Math.sin(p*Math.PI*2),rx=10*Math.sin(p*Math.PI);
+    saw3.style.transform=`translate3d(${(cx-sw/2).toFixed(1)}px,${(cy-sh/2).toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
+    bl.style.clipPath=`inset(0 0 0 ${Math.max(0,Math.min(W,cx)).toFixed(1)}px)`;
+    const want=cx<W/2?'b':'e';if(want!==model)build(want);
+    hint.style.opacity=p<.05?1:0;hint.style.color=cx<W/2?'#fff':'#111'}
+  build('e');addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});onWidth(sk,upd);upd();
 });
 
 }
