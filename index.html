@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kettensäge: interaktive Ideen</title>
+<meta name="claude:search" content="Klickbare Prototypen für die Produktseite einer Kettensäge mit Benzin- und Akkumodell. Besucher sägen mit dem Mauszeiger Spuren ins Holz, legen das Produkt frei, längen einen Stamm ab, zersägen den Hero-Bereich waagerecht, frei oder per Scrollen und geben per gedrückter Taste Gas. Dunkelgrüne Waldoptik mit gezeichnetem Holz und gelben Akzenten, Platzhaltergrafiken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1f18;--bg2:#15291f;--ink:#f3efe6;--mute:#b7c3b9;--acc:#f5c400;--dk:#24282c;--line:#ffffff1c;--hh:66px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0}
+p{margin:0}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:#0f1f18f2;border-bottom:1px solid var(--line)}
+.hb{display:flex;align-items:center;gap:6px 20px;min-height:60px;flex-wrap:wrap;padding-block:6px}
+.logo{font:800 22px/1 "Barlow Condensed",sans-serif;background:var(--acc);color:#111;padding:6px 10px;border-radius:4px;text-decoration:none}
+nav{display:flex;gap:2px 18px;margin-right:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 0}
+nav a:hover{color:var(--acc)}
+#chain{height:6px;position:relative}
+.links{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(90deg,#c3c9ce 0 7px,#2f3337 7px 9px,#8d959c 9px 14px,#2f3337 14px 16px)}
+button,.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #ffffff45;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#111}
+.intro{padding:56px 0 44px}
+.intro h1{font-size:clamp(38px,5.4vw,52px);max-width:18ch}
+.intro p{margin-top:14px;max-width:62ch;color:var(--mute);font-size:18px}
+.intro small{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:28px}
+.toc a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--bg2)}
+.toc a b{display:block;font:800 21px/1.1 "Barlow Condensed",sans-serif}
+.toc a span{color:var(--mute);font-size:15px}
+.toc a:hover{border-color:var(--acc)}
+.grp{background:var(--acc);color:#14140f;padding:40px 0 36px}
+.grp h2{font-size:clamp(34px,4.6vw,52px)}
+.grp p{margin-top:8px;max-width:64ch;font-size:18px}
+.ex{padding:48px 0;border-bottom:1px solid var(--line)}
+.eh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-bottom:18px}
+.tag{color:var(--acc);font-weight:600}
+.eh h3{font-size:clamp(30px,3.6vw,42px);margin-top:2px}
+.d{color:var(--mute);max-width:62ch;margin-top:8px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.seg button{border:0;min-width:84px}
+.stage{position:relative;height:clamp(400px,62vh,560px);border-radius:14px;overflow:hidden;background:#3b2615;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas.fill,canvas.dust{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas.dust{pointer-events:none;z-index:5}
+.note{margin-top:14px;color:var(--mute);font-size:15px;max-width:84ch}
+.note b{color:var(--ink)}
+.pill{position:absolute;left:16px;top:16px;background:#111d;color:#fff;padding:8px 14px;border-radius:18px;font-weight:600;font-size:15px;pointer-events:none;transition:opacity .4s;max-width:calc(100% - 150px);z-index:4}
+.gone{opacity:0!important}
+.count{position:absolute;right:16px;top:16px;background:#111d;color:#fff;padding:6px 14px;border-radius:999px;font:800 20px "Barlow Condensed",sans-serif;pointer-events:none;z-index:4}
+.cur{position:absolute;left:0;top:0;width:150px;pointer-events:none;display:none;filter:drop-shadow(0 6px 8px #0008);z-index:6}
+@media(pointer:fine){.nocur{cursor:none}}
+.cta{position:absolute;right:16px;bottom:16px;background:#111e;color:#fff;padding:14px 16px;border-radius:12px;display:flex;flex-direction:column;gap:8px;max-width:min(320px,calc(100% - 32px));z-index:7;cursor:auto;align-items:flex-start}
+.cta[hidden]{display:none}
+svg.saw{display:block;width:100%;height:auto;overflow:visible}
+.run .chain,.pn:hover .chain{animation:ch var(--cs,.22s) linear infinite}
+@keyframes ch{to{stroke-dashoffset:-18}}
+.run svg.saw{animation:sh .07s linear infinite}
+@keyframes sh{50%{transform:translate(.8px,-.8px)}}
+/* Produkt-Panels */
+.pn{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:clamp(20px,4vw,48px)}
+.pn>*{position:relative}
+.pn>.bgart{position:absolute;left:0;right:0;bottom:0;width:100%;height:60%;pointer-events:none}
+.pn.b{background:radial-gradient(ellipse at 75% 15%,#4a6b58 0,#4a6b5800 55%),linear-gradient(#1d3a2d,#0a1611);color:var(--ink)}
+.pn.e{background:radial-gradient(circle at 88% 8%,#fff7c9 0,#fff7c900 32%),linear-gradient(#cfe6ef,#eef3d9 58%,#a6c873);color:#17220f}
+.kick{font-weight:600;font-size:14px;padding:3px 12px;border-radius:999px;background:var(--acc);color:#111}
+.pn .pic{width:min(100%,380px)}
+.pn h3{font-size:clamp(30px,3.4vw,44px)}
+.pn ul{margin:0;padding-left:20px}
+.reveal{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.reveal.one{grid-template-columns:1fr}
+.reveal.one .pn{align-items:center;text-align:center}.reveal.one ul{list-style:none;padding:0}
+@media(max-width:760px){.reveal{grid-template-columns:1fr}.reveal .pn ul{display:none}.reveal .pn .pic{width:min(70%,240px)}.reveal .pn{gap:6px;padding:18px 20px}}
+.anim>*{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i,0)*80ms + .45s)}
+.open .anim>*{opacity:1;transform:none}
+/* Hero zersägen */
+.hero{position:relative;height:clamp(540px,84vh,700px);overflow:hidden;background:#0a1611;user-select:none;-webkit-user-select:none}
+@media(max-width:760px){.hero{height:720px}}
+.half{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.7,-.15,.25,1),opacity .8s;z-index:2}
+.top{clip-path:inset(0 0 50% 0)}.bot{clip-path:inset(50% 0 0 0)}
+.face{position:absolute;inset:0;display:grid;place-items:center;text-align:center;overflow:hidden}
+.face canvas{position:absolute;inset:0;width:100%;height:100%}
+.face h2{position:relative;font-size:clamp(52px,10vw,132px);color:#2a1505;mix-blend-mode:multiply;opacity:.88;padding:0 16px;max-width:12ch}
+.face .sub{position:absolute;left:0;right:0;top:calc(50% + clamp(100px,13vw,160px));font-weight:600;font-size:18px;color:#2a1505;opacity:.8;padding:0 16px}
+.open .top{transform:translateY(-75%) rotate(-4deg)}
+.open .bot{transform:translateY(75%) rotate(3deg)}
+.kerf{position:absolute;left:0;top:50%;height:8px;margin-top:-4px;width:0;background:#1a0d04;box-shadow:0 0 0 2px #ecca9488,0 0 12px 2px #0006;z-index:3;transition:opacity .3s;border-radius:0 4px 4px 0}
+.band{position:absolute;left:0;right:0;top:50%;height:150px;margin-top:-75px;touch-action:none;cursor:grab;z-index:4;transition:opacity .3s}
+.band:active{cursor:grabbing}
+.grip{position:absolute;left:0;top:50%;width:180px;padding:0;border:0;min-height:0;border-radius:8px;background:none;filter:drop-shadow(0 8px 10px #0009)}
+.hint,.cap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:#111d;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:6;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+.hint i{display:inline-block;animation:nud 1s ease-in-out infinite;font-style:normal}
+@keyframes nud{50%{transform:translateX(8px)}}
+.hero .skip,.hero .again{position:absolute;right:16px;top:16px;z-index:8;background:#111c;color:#fff}
+.hero .again{display:none}
+.open .again{display:inline-flex}.open .skip{display:none}
+.open .kerf,.open .band,.open .hint{opacity:0;pointer-events:none}
+.free{touch-action:none;cursor:crosshair}
+.free .half{clip-path:none}
+svg.cutl{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.open svg.cutl{opacity:0}
+.scrolly{height:340vh;position:relative}
+.sticky{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));overflow:hidden}
+.sticky .hero{height:100%}
+.scrolly .half{transition:none}
+.gripv{position:absolute;left:0;top:50%;width:180px;z-index:4;filter:drop-shadow(0 8px 10px #0009);pointer-events:none}
+/* 1C Stamm */
+.logst{background:linear-gradient(#1a3327,#10231a 74%,#3a2a19 74%,#2b2014)}
+.log{position:absolute;left:6%;top:26%;height:110px;width:82%;border-radius:16px 0 0 16px;background:linear-gradient(#ffffff14,#0000 40%,#0006),repeating-linear-gradient(0deg,#4a3020 0 6px,#5b3b26 6px 9px,#3c2617 9px 14px);z-index:2}
+.log::after{content:"";position:absolute;right:-28px;top:0;width:56px;height:100%;border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 50%,#e6c08a 0 4px,#cf9f63 4px 6px);border:5px solid #3c2617}
+.piece{border-radius:0;transition:transform .9s cubic-bezier(.5,0,.6,1.3)}
+.guide{position:absolute;width:0;border-left:2px dashed var(--acc);display:none;z-index:3;pointer-events:none}
+.fact{position:absolute;left:16px;top:16px;max-width:min(460px,calc(100% - 32px));background:#111e;color:#fff;padding:12px 16px;border-radius:12px;z-index:7;display:flex;flex-direction:column;gap:4px}
+.fact b{font:800 22px/1.1 "Barlow Condensed",sans-serif;color:var(--acc)}
+/* 3A Gas */
+.gas{touch-action:auto;background:radial-gradient(ellipse at 50% 30%,#29473a,#0c1913 70%)}
+.logw{position:absolute;left:12%;right:12%;top:60%;height:110px}
+.lh{position:absolute;top:0;height:100%;width:50%;background:linear-gradient(#ffffff14,#0000 40%,#0006),repeating-linear-gradient(0deg,#4a3020 0 6px,#5b3b26 6px 9px,#3c2617 9px 14px);transition:transform .8s cubic-bezier(.5,0,.5,1.4)}
+.lh.l{left:0;border-radius:16px 0 0 16px;transform-origin:0 100%}
+.lh.r{left:50%;border-radius:0 16px 16px 0;transform-origin:100% 100%}
+.open .lh.l{transform:translate(-14px,10px) rotate(-5deg)}
+.open .lh.r{transform:translate(22px,26px) rotate(9deg)}
+.k2{position:absolute;left:50%;top:0;width:8px;margin-left:-4px;height:0;background:#1a0d04;box-shadow:0 0 0 2px #ecca9466;z-index:2}
+.open .k2{opacity:0}
+.gsaw{position:absolute;left:0;top:0;width:240px;z-index:3;filter:drop-shadow(0 8px 10px #0009);pointer-events:none}
+.gauge{position:absolute;left:16px;top:16px;right:16px;max-width:360px;background:#111d;padding:10px 14px;border-radius:12px;z-index:4}
+.gauge div{display:flex;justify-content:space-between;font-weight:600}
+.meter{height:12px;background:#ffffff22;border-radius:6px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--acc)}
+.meter.hot i{background:#ff6a2b}
+#gas{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;min-height:64px;padding:0 30px;font-size:20px;background:var(--acc);border-color:var(--acc);color:#111;touch-action:none;-webkit-touch-callout:none;white-space:nowrap}
+#gas:active,#gas.on{transform:translateX(-50%) scale(.96)}
+.gas .cta{top:16px;bottom:auto}
+/* 3B Kette */
+.bigchain{height:20px;border-radius:4px;background:#ffffff14;position:relative;overflow:hidden;margin-top:18px}
+/* 3C Buttons */
+.sbs{display:flex;flex-wrap:wrap;gap:24px;padding:36px 24px;border-radius:14px;background:var(--bg2);justify-content:center}
+.sb{position:relative;padding:0;min-height:68px;width:min(100%,330px);border:0;border-radius:12px;background:none;overflow:visible}
+.sb:hover{border:0}
+.sb .h{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;font:800 23px "Barlow Condensed",sans-serif;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.sb.b .h{background:var(--acc);color:#111}
+.sb.e .h{background:#eef3d9;color:#17220f}
+.sb .t{clip-path:inset(0 0 50% 0)}.sb .u{clip-path:inset(50% 0 0 0)}
+.sb .bk{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;width:0;background:#1a0d04;z-index:2}
+.sb .ms{position:absolute;left:0;top:50%;width:64px;z-index:3;opacity:0;transform:translate(-62px,-14px);pointer-events:none}
+.sb.go .bk{animation:bk .7s linear forwards}
+.sb.go .ms{opacity:1;animation:ms .7s linear forwards}
+@keyframes bk{to{width:100%}}
+@keyframes ms{from{left:0}to{left:100%}}
+.sb.sp .t{transform:translateY(-9px) rotate(-2deg)}.sb.sp .u{transform:translateY(9px) rotate(1.5deg)}
+.sb.sp .bk,.sb.sp .ms{opacity:0}
+#pd{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+@property --t{syntax:'<number>';inherits:true;initial-value:0}
+.sxw{position:relative;--t:0}
+.sxw.tt{transition:--t .9s ease}
+svg.sx{display:block;width:100%;height:auto;overflow:visible}
+svg.sx .s{opacity:calc(1 - var(--t))}
+svg.sx .g{opacity:var(--t)}
+.lightg .g path,.lightg .g rect{stroke:#2a2f33b0}
+.lightg .g .tube{stroke:#2a2f3322!important}
+.run .spin{animation:spin .25s linear infinite}
+.run .piston{animation:pis .09s ease-in-out infinite alternate}
+.run .wire{animation:fl .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pis{to{transform:translateY(9px)}}
+@keyframes fl{to{stroke-dashoffset:-48}}
+.wire{stroke-dasharray:6 6}
+input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;margin:0}
+.dark5{background:#050706;touch-action:pan-y}
+.dark5 .sxw,.xs5 .sxw{position:absolute;left:50%;top:50%;width:min(86%,860px);transform:translate(-50%,-50%)}
+.xs5{background:var(--bg2)}
+.xband{position:absolute;inset:0;background:#eef1ec;clip-path:inset(40% 0 40% 0);pointer-events:none}
+.mp{position:absolute;left:0;top:0;display:none;align-items:center;gap:8px;pointer-events:none;z-index:6;background:#ffffffd9;color:#111;border-radius:999px;padding:4px 14px 4px 4px;font-weight:600;font-size:15px;white-space:nowrap}
+.mp i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal}
+.lab{position:absolute;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .5s}
+.lab-on .lab{opacity:1}
+.lab b{display:block;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px #f5c40040}
+.lab span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600;color:#fff;background:#000b;padding:3px 10px;border-radius:999px;border:1px solid #ffffff30}
+.lab.d span{bottom:auto;top:22px}
+.ctlrow{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;z-index:5;color:#fff}
+.ctlrow label{font-weight:600;display:flex;align-items:center;gap:10px;flex:1 1 300px;justify-content:center}
+.start5{background:#050505;transition:background .8s;touch-action:pan-y;perspective:1200px}
+.start5.lit{background:radial-gradient(ellipse at 50% 45%,#ffffff,#e9eae6 70%)}
+.start5 .sxw{position:absolute;left:50%;top:46%;width:min(80%,760px);transform:translate(-50%,-50%) rotateY(38deg) rotateX(14deg) scale(.82);filter:brightness(.35) saturate(.6);transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter 1s}
+.start5.lit .sxw{transform:translate(-50%,-50%) rotateY(0) rotateX(0) scale(1);filter:none}
+.pwr{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5;color:#fff;font-weight:600;font-size:13px;letter-spacing:.02em}
+.lit .pwr{color:#111}
+.pwr button{width:64px;height:64px;padding:0;border-radius:50%;background:var(--acc);border:0;color:#111;box-shadow:0 0 0 6px #f5c40033,0 0 30px #f5c40066}
+.pwr button svg{width:26px;height:26px}
+.hsm{position:absolute;transform:translate(-50%,-50%);display:none;align-items:center;gap:8px;background:#ffffffe6;color:#111;border:0;border-radius:999px;padding:4px 14px 4px 4px;font-size:15px;min-height:42px;box-shadow:0 4px 14px #0002}
+.hsm i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800}
+.lit.ready .hsm{display:inline-flex}
+.studio{background:linear-gradient(#0000 72%,#0002 72%),repeating-linear-gradient(90deg,#0000 0 159px,#00000012 159px 160px),repeating-linear-gradient(0deg,#0000 0 99px,#00000010 99px 100px),linear-gradient(#c9cccc,#b8bcbc 72%,#8f9395 72%,#a3a7a8);touch-action:pan-y;color:#111}
+.studio .zw{position:absolute;left:8%;top:14%;width:84%;transform-origin:0 0;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.hs{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;min-height:0;display:grid;place-items:center;z-index:3}
+.hs::before{content:"";width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 #fff9;animation:pulse 2s infinite;transition:.3s}
+.hs:hover::before,.hs:focus-visible::before{width:38px;height:38px;background:#fff;animation:none}
+.hs .lb{position:absolute;left:46px;top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:600;font-size:14px;color:#111;background:#fffd;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+.hs::after{content:"›";position:absolute;font:800 20px/1 Barlow,sans-serif;color:#111;opacity:0;transition:.3s}
+.hs:hover::after,.hs:focus-visible::after,.hs:hover .lb,.hs:focus-visible .lb{opacity:1}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #fff0}}
+.zoom .hs{opacity:0;pointer-events:none}
+.flow{opacity:0;transition:opacity .6s .5s}
+.flow.on{opacity:1}
+.flow path{fill:none;stroke-linecap:round;stroke-dasharray:14 10;animation:fl .6s linear infinite}
+.sp{position:absolute;top:0;right:0;bottom:0;width:min(380px,44%);background:#262626;color:#eee;padding:28px 24px;z-index:6;transform:translateX(105%);transition:transform .7s cubic-bezier(.6,0,.2,1);display:flex;flex-direction:column;gap:12px;overflow:auto}
+.zoom .sp{transform:none}
+.sp h4{margin:0;font:800 30px/1.05 "Barlow Condensed",sans-serif}
+.sp p{color:#cfcfcf;font-size:16px}
+.closeb{position:absolute;left:16px;top:16px;z-index:7;background:#fffe;color:#111;border:0;display:none}
+.zoom .closeb{display:inline-flex}
+@media(max-width:760px){.sp{top:auto;left:0;width:auto;height:46%;transform:translateY(105%)}.studio .zw{top:22%}}
+.rings{height:420vh;position:relative}
+.rings .sticky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:24px;padding:0 max(20px,calc((100vw - 1240px)/2))}
+.rings .txt{position:relative;min-height:240px}
+.rings .txt p{position:absolute;left:0;top:40px;font:800 clamp(30px,4vw,50px)/1.08 "Barlow Condensed",sans-serif;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.rings .txt p.on{opacity:1;transform:none}
+.rings .yr{font:800 20px "Barlow Condensed",sans-serif;color:var(--acc);margin-bottom:12px}
+.rings .vis{position:relative;height:min(74vh,600px)}
+.rings .vis svg.r{width:100%;height:100%}
+.rings .ring{transition:opacity .4s}
+.rsaw{position:absolute;top:44%;width:46%;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s;opacity:0}
+.rsaw.l{left:-4%;transform:translateX(-60%)}.rsaw.r{right:-4%;top:58%;transform:translateX(60%) scaleX(-1)}
+.rsaw.l.on{opacity:1;transform:none}.rsaw.r.on{opacity:1;transform:scaleX(-1)}
+@media(max-width:760px){.rings .sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:18px}.rings .txt{min-height:150px}.rings .vis{height:auto;aspect-ratio:1}}
+.xp{background:radial-gradient(ellipse at 50% 40%,#1f3a2e,#0a1410 75%);touch-action:pan-y}
+.xp svg.sx{position:absolute;left:50%;top:44%;width:min(94%,980px);transform:translate(-50%,-50%)}
+.xp text{font:600 12px Barlow,sans-serif;fill:#f3efe6;paint-order:stroke;stroke:#0a1410;stroke-width:3px}
+.fell{background:linear-gradient(#cfe0d6,#eef1e4 70%);touch-action:pan-y;color:#111}
+.fell svg{position:absolute;inset:0;width:100%;height:100%}
+.fell .top3{position:absolute;left:16px;right:16px;top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:4}
+.fell .seg{background:#ffffffcc;border-color:#0002}
+.fell .pill{position:static;background:#111d;max-width:none}
+.fell .act{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;background:var(--acc);border-color:var(--acc);color:#111;min-height:56px;font-size:18px;touch-action:none;-webkit-touch-callout:none;white-space:nowrap}
+.fell .act:disabled{opacity:.5;cursor:not-allowed}
+.fell .cta{top:auto;bottom:86px}
+.chips{background:radial-gradient(ellipse at 50% 30%,#22402f,#0a1410 75%)}
+.chips .ctlrow{justify-content:center}
+
+.layers{position:relative}
+.layers .sticky{transition:background .8s,color .8s}
+.ly{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:24px;padding:0 max(20px,calc((100vw - 1240px)/2))}
+.lt{position:relative;min-height:300px}
+.blk{position:absolute;left:0;top:0;right:0;opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s;pointer-events:none}
+.blk.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.blk small{font-weight:600;opacity:.7}
+.blk h3{font-size:clamp(36px,5vw,64px);margin:8px 0 12px}
+.blk p{font-size:18px;max-width:44ch;opacity:.85}
+.lsaw svg{transition:transform 1s cubic-bezier(.6,0,.2,1);transform-origin:31% 55%}
+.lsaw.zin svg{transform:translateX(19%) scale(1.8)}
+.lsaw svg .p{transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .8s}
+.lsaw svg .p.off{opacity:0}
+.ldots{position:absolute;right:max(16px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.ldots i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;opacity:.5;transition:.3s}
+.ldots i.on{background:currentColor;opacity:1}
+.lseg{position:absolute;left:max(20px,calc((100vw - 1240px)/2));bottom:20px;z-index:3}
+.lseg button{color:inherit}.lseg button[aria-pressed=true]{color:#111}
+@media(max-width:760px){.ly{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center}.lt{min-height:220px}.blk p{font-size:16px}}
+
+.sw{height:clamp(520px,80vh,680px);background:#000;touch-action:pan-y}
+.sw .world{position:absolute;inset:0;display:grid}
+.sw .world .pn{align-items:center;text-align:center}
+.sw .world .pn ul{list-style:none;padding:0}
+.sw .world .pn .pic{width:min(80%,460px)}
+.sw .half2{z-index:2;transition:transform .95s cubic-bezier(.7,-.1,.25,1);box-shadow:0 0 40px #0008}
+.sw.v .ha{clip-path:inset(0 50% 0 0)}.sw.v .hx{clip-path:inset(0 0 0 50%)}
+.sw.h .ha{clip-path:inset(0 0 50% 0)}.sw.h .hx{clip-path:inset(50% 0 0 0)}
+.sw.v.split .ha{transform:translateX(-60%) rotate(-3deg)}.sw.v.split .hx{transform:translateX(60%) rotate(3deg)}
+.sw.h.split .ha{transform:translateY(-65%) rotate(-2deg)}.sw.h.split .hx{transform:translateY(65%) rotate(2deg)}
+.sw .vk{position:absolute;background:#1a0d04;box-shadow:0 0 0 2px #ecca9488;z-index:3;transition:opacity .3s}
+.sw.v .vk{left:50%;top:0;width:7px;margin-left:-3.5px;height:0}
+.sw.h .vk{top:50%;left:0;height:7px;margin-top:-3.5px;width:0}
+.sw.split .vk{opacity:0}
+.sw .csaw{position:absolute;left:0;top:0;width:230px;z-index:4;pointer-events:none;filter:drop-shadow(0 8px 12px #000a);opacity:0;transition:opacity .3s}
+.sw .swb{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;background:var(--acc);border-color:var(--acc);color:#111;min-height:52px;white-space:nowrap}
+.sw .swb:disabled{opacity:.6}
+@media(prefers-reduced-motion:reduce){.sw.split .half2{transform:none!important;opacity:0;transition:opacity .5s}}
+
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.pt{position:relative;overflow:hidden;min-height:450px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 22px 26px;cursor:pointer;transition:color .6s,box-shadow .4s}
+.pt[hidden]{display:none}
+.pt .scn{position:absolute;inset:0;opacity:0;transform:scale(1.12);transition:opacity .7s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pt .scn .bgart{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%}
+.pt.deep .scn{opacity:1;transform:none}
+.pt>*:not(.scn){position:relative}
+.pt .art{width:100%;height:210px;display:grid;place-items:center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pt .art svg{width:88%;height:100%;overflow:visible;filter:drop-shadow(0 16px 12px rgba(0,0,0,.22));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.pt.deep .art{transform:scale(1.12) rotate(-3deg)}
+.pt .cat{font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-top:auto}
+.pt h4{margin:8px 0 10px;font:700 clamp(25px,2.3vw,31px)/1.1 Barlow,sans-serif}
+.pt .more{font-weight:700;color:#2a7a45;text-decoration:none}
+.pt .tx{font-size:15px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s,margin .6s;margin:0;max-width:30ch}
+.pt.deep .tx{max-height:130px;opacity:.92;margin-bottom:12px}
+.pt .dw{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc)}
+.pt.arm .dw{width:100%;transition:width .7s linear}
+.pt.deep .dw{opacity:0}
+.pt .tg{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:#0000000f}
+.parts.lt .pt{background:radial-gradient(ellipse at 50% 28%,#fff,#eceeee 75%);color:#1b1d1e;border-radius:4px}
+.parts.dk .pt{background:#151515;color:#eee;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);box-shadow:inset 0 0 0 1px #2c2c2c}
+.parts.dk .pt.deep{box-shadow:inset 0 0 0 3px #c8f000}
+.parts.dk .pt .more{color:#c8f000}
+.parts.dk .pt .tg{background:#ffffff14}
+.parts.dk .pt .art svg{filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))}
+.pt.deep[data-m=b],.pt.deep[data-m=x]{color:#f3efe6}.pt.deep[data-m=e]{color:#17220f}
+.pt.deep[data-m=b] .more,.pt.deep[data-m=x] .more{color:var(--acc)}
+.pt.deep[data-m=e] .more{color:#1f6b3a}
+.pt.deep .tg{background:#00000030}
+.scn.b{background:radial-gradient(ellipse at 70% 15%,#4a6b58,#4a6b5800 55%),linear-gradient(#1d3a2d,#0a1611)}
+.scn.e{background:radial-gradient(circle at 85% 10%,#fff7c9,#fff7c900 35%),linear-gradient(#cfe6ef,#eef3d9 58%,#a6c873)}
+.scn.x{background:linear-gradient(#0000,#000a),repeating-linear-gradient(90deg,#8a5a32 0 9px,#7a4e2a 9px 14px,#94643a 14px 22px)}
+.pt.deep .spin{animation:spin 1.1s linear infinite}
+.pt.deep .pis{animation:pis .3s ease-in-out infinite alternate}
+.pt.deep .blink{animation:bl .9s infinite}
+.pt.deep .wave{animation:wv 1.6s ease-in-out infinite alternate}
+@keyframes bl{50%{opacity:.15}}
+@keyframes wv{to{transform:translateX(-14px)}}
+.pt .spark{opacity:0}.pt.deep .spark{animation:bl .35s infinite;opacity:1}
+
+.pt .art svg{width:94%}
+.pov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;clip-path:circle(0 at var(--cx,50%) var(--cy,50%));transition:clip-path .75s cubic-bezier(.6,0,.2,1);color:#f3efe6;overflow:auto}
+.pov.on{clip-path:circle(150vmax at var(--cx,50%) var(--cy,50%))}
+.pov[hidden]{display:none}
+.pov[data-m=e]{color:#17220f}
+.pov .pbg{position:absolute;inset:0;opacity:1;transform:none}
+.pov .pbg.x{background:linear-gradient(#0000,#000a),repeating-linear-gradient(90deg,#8a5a32 0 9px,#7a4e2a 9px 14px,#94643a 14px 22px)}
+.pov .pbg.b{background:radial-gradient(ellipse at 70% 15%,#4a6b58,#4a6b5800 55%),linear-gradient(#1d3a2d,#0a1611)}
+.pov .pbg.e{background:radial-gradient(circle at 85% 10%,#fff7c9,#fff7c900 35%),linear-gradient(#cfe6ef,#eef3d9 58%,#a6c873)}
+.pov .pbg .bgart{position:absolute;left:0;right:0;bottom:0;width:100%;height:50%}
+.pin{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 40px;align-items:center;width:min(1120px,92vw);padding:70px 0 40px}
+@media(max-width:760px){.pin{grid-template-columns:1fr}}
+.pov .part{position:relative;width:100%;aspect-ratio:200/140;transform-origin:0 0}
+.pov .part svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 20px rgba(0,0,0,.35))}
+.pov .part::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;border-radius:50%;border:3px solid var(--acc);transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.pov.act .part::after{animation:shock .9s ease-out}
+@keyframes shock{0%{opacity:1;width:10px;height:10px}100%{opacity:0;width:640px;height:640px}}
+.pov.act .part svg{animation:pop .7s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{40%{transform:scale(1.12) rotate(-3deg)}100%{transform:none}}
+.pov.act .spin{animation:spin .9s linear infinite}
+.pov.act .pis{animation:pis .25s ease-in-out infinite alternate}
+.pov.act .blink{animation:bl .8s infinite}
+.pov.act .wave{animation:wv 1.4s ease-in-out infinite alternate}
+.pov.act .spark{animation:bl .3s infinite;opacity:1}
+.pov .spark{opacity:0}
+.ptx>*{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.pov.act .ptx>*{opacity:1;transform:none}
+.pov.act .ptx>*:nth-child(2){transition-delay:.08s}.pov.act .ptx>*:nth-child(3){transition-delay:.16s}.pov.act .ptx>*:nth-child(4){transition-delay:.24s}
+.ptx .cat{font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.ptx h4{margin:8px 0 14px;font:800 clamp(36px,5vw,60px)/1.02 "Barlow Condensed",sans-serif}
+.ptx .tx{font-size:18px;max-width:40ch;margin-bottom:22px}
+.ptx .row{display:flex;gap:10px;flex-wrap:wrap}
+.pov .pcl{position:absolute;right:16px;top:16px;z-index:3;background:#111c;color:#fff;border-color:#0000}
+.pov .pnx{background:var(--acc);border-color:var(--acc);color:#111}
+.pov canvas.dust{position:fixed}
+
+#s1b .anim>*{opacity:1;transform:none}
+#s1b.open canvas.w{opacity:0}
+@media(max-width:600px){nav{display:none}}
+footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.open .half{transform:none!important;opacity:0}.anim>*{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hb">
+    <a class="logo" href="#top">Ihre Marke</a>
+    <nav>
+      <a href="#idee1">Kette im Cursor</a>
+      <a href="#idee2">Seite zersägen</a>
+      <a href="#idee3">Weitere Ideen</a>
+      <a href="#idee4">Vorlagen-Stil</a>
+      <a href="#idee5">Neue Ansätze</a>
+      <a href="#idee6">Einzelteile</a>
+    </nav>
+    <button id="snd" aria-pressed="false">Ton aus</button>
+  </div>
+  <div id="chain" aria-hidden="true"><i class="links"></i></div>
+</header>
+
+<main>
+<section class="intro" id="top">
+  <div class="wrap">
+    <h1>Kettensäge zum Anfassen: zwanzig klickbare Ideen</h1>
+    <p>Benzin und Akku bekommen jeweils ihren eigenen Auftritt, ohne Vergleichstabelle. Jede Idee funktioniert mit Maus und Finger. Oben rechts lässt sich der Ton einschalten.</p>
+    <small>Produktnamen, Texte und Grafiken sind Platzhalter.</small>
+    <div class="toc">
+      <a href="#v1a"><b>1A Anritzen und Vollgas</b><span>Der Mauszeiger wird zur Säge</span></a>
+      <a href="#v1b"><b>1B Freisägen</b><span>Holz wegsägen, Produkt erscheint</span></a>
+      <a href="#v1c"><b>1C Stamm ablängen</b><span>Jeder Schnitt zeigt einen Vorteil</span></a>
+      <a href="#v2a"><b>2A Waagerechter Schnitt</b><span>Säge durch den Hero ziehen</span></a>
+      <a href="#v2b"><b>2B Freier Schnitt</b><span>Eigene Schnittlinie ziehen</span></a>
+      <a href="#v2c"><b>2C Scroll-Säge</b><span>Scrollytelling sägt mit</span></a>
+      <a href="#v3a"><b>3A Gas geben</b><span>Gedrückt halten, Drehzahl steigt</span></a>
+      <a href="#v3b"><b>3B Kette als Fortschritt</b><span>Die Leiste oben läuft beim Scrollen</span></a>
+      <a href="#v3c"><b>3C Säge-Button</b><span>Ein Klick sägt den Button durch</span></a>
+      <a href="#v4a"><b>4A Röntgen-Streifen</b><span>Streifen folgt der Maus, Technik sichtbar</span></a>
+      <a href="#v4b"><b>4B Gläsernes Modell</b><span>Gehäuse wird durchsichtig</span></a>
+      <a href="#v4c"><b>4C Startknopf</b><span>Licht an, Säge dreht sich ins Bild</span></a>
+      <a href="#v4d"><b>4D Hotspots mit Zoom</b><span>Heranfahren, Strömung, Infopanel</span></a>
+      <a href="#v4e"><b>4E Schicht für Schicht</b><span>Scrollen zieht Schicht um Schicht ab</span></a>
+      <a href="#v4f"><b>4F Modellwechsel per Schnitt</b><span>Die eine Säge zersägt die andere Welt</span></a>
+      <a href="#v5a"><b>5A Jahresringe</b><span>Der Stamm wächst beim Scrollen</span></a>
+      <a href="#v5b"><b>5B Explosionszeichnung</b><span>Säge in ihre Teile zerlegen</span></a>
+      <a href="#v5c"><b>5C Baum fällen</b><span>Kleines Lernspiel zur Fallrichtung</span></a>
+      <a href="#v5d"><b>5D Späne formen das Produkt</b><span>Partikel bilden die Säge</span></a>
+      <a href="#v6a"><b>6A Teile-Galerie</b><span>Alle Einzelteile, langer Hover verwandelt</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="grp" id="idee1"><div class="wrap"><h2>Idee 1: Kette im Cursor</h2><p>Der Mauszeiger wird zur Kettensäge. Drei Abwandlungen, vom verspielten Kritzeln bis zur geführten Produktgeschichte.</p></div></div>
+
+<section class="ex" id="v1a"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 1A</p><h3>Anritzen und Vollgas</h3><p class="d">Mit der Maus über das Holz fahren ritzt eine feine Spur. Gedrückt halten heißt Vollgas: tiefer Schnitt, Späne fliegen. Nach 2,5 m Schnitt erscheint der Weg zum Produkt.</p></div>
+  <div class="ctl"><div class="seg" data-m="b"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div><button class="rst">Neues Brett</button></div></div>
+  <div class="stage nocur" id="s1a" aria-label="Holzfläche zum Sägen">
+    <canvas class="fill"></canvas><canvas class="fill"></canvas><canvas class="dust"></canvas><div class="cur"></div>
+    <p class="pill">Drüberfahren zum Anritzen, gedrückt halten für Vollgas. Am Handy: mit dem Finger ziehen.</p>
+    <p class="count">Schnitt: 0,0 m</p>
+    <div class="cta" hidden><b></b><a class="btn solid" href="#v2a">Zum Produkt</a></div>
+  </div>
+  <p class="note"><b>Für die echte Seite:</b> echtes Holzfoto und freigestelltes Produktbild statt Zeichnung, nur in diesem Bereich aktiv, Ton erst nach Klick.</p>
+</div></section>
+
+<section class="ex" id="v1b"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 1B</p><h3>Freisägen</h3><p class="d">Das Produkt steckt hinter einer Holzwand. Wer sägt, legt es Stück für Stück frei. Ab etwa einem Drittel fällt der Rest weg und das Modell steht im Bild.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div><button class="rst">Neu verschalen</button></div></div>
+  <div class="stage nocur" id="s1b" aria-label="Holzwand zum Freisägen">
+    <div class="reveal one"></div>
+    <canvas class="fill w" style="z-index:2;transition:opacity .9s"></canvas><canvas class="dust"></canvas><div class="cur"></div>
+    <p class="pill">Mit gedrückter Maus oder dem Finger das Holz wegsägen</p>
+    <p class="count">Frei: 0 %</p>
+  </div>
+  <p class="note"><b>Abwandlung:</b> hinter dem Holz liegt statt des Produkts ein Rabattcode oder der Starttermin einer neuen Serie.</p>
+</div></section>
+
+<section class="ex" id="v1c"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 1C</p><h3>Stamm ablängen</h3><p class="d">Senkrecht durch den Stamm ziehen schneidet eine Scheibe ab. Jede Scheibe bringt einen Vorteil des Modells, nach vier Schnitten liegt das Kaminholz bereit.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div><button class="rst">Neuer Stamm</button></div></div>
+  <div class="stage logst nocur" id="s1c" aria-label="Stamm zum Ablängen">
+    <div class="log"></div><div class="guide"></div><canvas class="dust"></canvas><div class="cur"></div>
+    <div class="fact"></div>
+  </div>
+  <p class="note"><b>Für die echte Seite:</b> die vier Scheiben lassen sich als Navigation weiterverwenden, jede führt zu einem Abschnitt der Produktseite.</p>
+</div></section>
+
+<div class="grp" id="idee2"><div class="wrap"><h2>Idee 2: Die Seite zersägen</h2><p>Der Einstieg der Seite ist ein Holzbalken. Erst der Schnitt öffnet ihn, dahinter warten beide Modelle in ihrer eigenen Welt.</p></div></div>
+
+<section class="ex" id="v2a" style="padding-bottom:0;border:0"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 2A</p><h3>Waagerechter Schnitt</h3><p class="d">Die Säge greifen und nach rechts ziehen. Die Überschrift wird mit durchgesägt, die Hälften fliegen auseinander. Wer nicht sägen will, klickt auf „Überspringen“.</p></div></div>
+</div></section>
+<div class="hero" id="s2a">
+  <div class="reveal"></div>
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="kerf"></div><canvas class="dust"></canvas>
+  <div class="band"><button class="grip" role="slider" aria-label="Säge, mit Pfeiltaste rechts sägen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button></div>
+  <p class="hint">Säge greifen und nach rechts ziehen <i>→</i></p>
+  <button class="skip">Überspringen</button><button class="again">Noch einmal sägen</button>
+</div>
+
+<section class="ex" id="v2b" style="padding-bottom:0;border:0"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 2B</p><h3>Freier Schnitt</h3><p class="d">Eine Linie in beliebiger Richtung durch den Balken ziehen, schräg, senkrecht oder quer. Der Block bricht genau entlang dieser Linie.</p></div></div>
+</div></section>
+<div class="hero free" id="s2b">
+  <div class="reveal"></div>
+  <div class="half"></div><div class="half"></div>
+  <svg class="cutl" aria-hidden="true"><line stroke="#1a0d04" stroke-width="8" stroke-linecap="round"/></svg>
+  <canvas class="dust"></canvas>
+  <p class="hint">Eine Schnittlinie quer durch den Balken ziehen</p>
+  <button class="skip">Überspringen</button><button class="again">Noch einmal sägen</button>
+</div>
+
+<section class="ex" id="v2c" style="padding-bottom:24px;border:0"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 2C</p><h3>Scroll-Säge</h3><p class="d">Scrollytelling: Einfach weiterscrollen. Die Säge läuft mit dem Scrollen durch den Balken, dann öffnet sich der Block und die Modelle erscheinen. Zurückscrollen setzt alles wieder zusammen.</p></div></div>
+</div></section>
+<div class="scrolly" id="s2c"><div class="sticky">
+  <div class="hero">
+    <div class="reveal"></div>
+    <div class="half top"></div><div class="half bot"></div>
+    <div class="kerf"></div><div class="gripv"></div><canvas class="dust"></canvas>
+    <p class="cap">Scrollen Sie, um zu sägen</p>
+  </div>
+</div></div>
+
+<div class="grp" id="idee3"><div class="wrap"><h2>Idee 3: Weitere Ideen in diese Richtung</h2><p>Kleinere Interaktionen mit demselben Gefühl, die sich auf der ganzen Seite einsetzen lassen.</p></div></div>
+
+<section class="ex" id="v3a"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 3A</p><h3>Gas geben</h3><p class="d">Den Knopf gedrückt halten. Die Drehzahl steigt, die Kette läuft schneller, ab der Hälfte senkt sich die Säge in den Stamm. Loslassen nimmt das Gas weg.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div><button class="rst">Neuer Stamm</button></div></div>
+  <div class="stage gas" id="s3a">
+    <div class="gauge"><div><span>Drehzahl</span><span class="mv">0 %</span></div><div class="meter"><i></i></div></div>
+    <div class="logw"><div class="lh l"></div><div class="lh r"></div><div class="k2"></div></div>
+    <div class="gsaw"></div><canvas class="dust"></canvas>
+    <div class="cta" hidden><b></b><a class="btn solid" href="#top">Mehr erfahren</a></div>
+    <button id="gas">Gas geben (gedrückt halten)</button>
+  </div>
+  <p class="note"><b>Für die echte Seite:</b> beim Akku-Modell klingt der Ton bewusst leiser und heller, so wird die Ruhe des Geräts hörbar, ohne Zahlen gegenüberzustellen.</p>
+</div></section>
+
+<section class="ex" id="v3b"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 3B</p><h3>Kette als Scroll-Fortschritt</h3><p class="d">Die Leiste ganz oben unter der Navigation ist eine Sägekette. Sie wächst mit dem Lesefortschritt und ihre Glieder laufen beim Scrollen mit. Hier in groß:</p></div></div>
+  <div class="bigchain" aria-hidden="true"><i class="links"></i></div>
+  <p class="note"><b>Für die echte Seite:</b> dezent, kostet kaum Leistung und zieht sich als Markenmotiv durch jede Unterseite.</p>
+</div></section>
+
+<section class="ex" id="v3c"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 3C</p><h3>Säge-Button</h3><p class="d">Ein Klick auf den Button: eine kleine Säge läuft durch, Späne fliegen, der Button springt kurz auseinander. Gut für „In den Warenkorb“ oder „Händler finden“.</p></div></div>
+  <div class="sbs">
+    <button class="sb b" data-m="b"><span class="h t">Benzin-Säge entdecken</span><span class="h u" aria-hidden="true">Benzin-Säge entdecken</span><i class="bk"></i><span class="ms"></span></button>
+    <button class="sb e" data-m="e"><span class="h t">Akku-Säge entdecken</span><span class="h u" aria-hidden="true">Akku-Säge entdecken</span><i class="bk"></i><span class="ms"></span></button>
+  </div>
+</div></section>
+<div class="grp" id="idee4"><div class="wrap"><h2>Idee 4: Im Stil Ihrer Vorlagen</h2><p>Die Gestaltung aus den Aufnahmen und Screenshots übertragen auf die Kettensäge: durchsichtiges Gehäuse, Röntgen-Streifen, Startknopf und Hotspots mit Zoom. Nur der Stil, keine fremden Marken.</p></div></div>
+
+<section class="ex" id="v4a"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 4A</p><h3>Röntgen-Streifen</h3><p class="d">Ein heller Streifen folgt dem Mauszeiger. Darin wird die Säge zum gläsernen Modell und das Innenleben läuft. Ein Klick auf „Mehr dazu“ öffnet die Erklärung.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div></div></div>
+  <div class="stage xs5 nocur" id="s4a" aria-label="Säge mit Röntgen-Streifen">
+    <div class="sxw"></div>
+    <div class="xband"><div class="sxw lightg run" style="--t:1"></div></div>
+    <div class="mp"><i>→</i>Mehr dazu</div>
+    <div class="cta" hidden><b></b><span></span><button class="cl">Schließen</button></div>
+  </div>
+  <p class="note"><b>Für die echte Seite:</b> zwei deckungsgleiche Renderings (Lack und Röntgen) übereinander, der Streifen ist nur eine Maske. Am Handy mit dem Finger ziehen.</p>
+</div></section>
+
+<section class="ex" id="v4b"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 4B</p><h3>Gläsernes Modell</h3><p class="d">Wie im Screenshot: vor schwarzem Grund wird die Hülle durchsichtig und die Technik bleibt stehen. Beim Benzinmodell Zylinder, Schwungrad und Tank, beim Akku die Zellen, Elektronik und der Motor.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div><button class="go">Durchleuchten</button></div></div>
+  <div class="stage dark5" id="s4b">
+    <div class="sxw tt"></div>
+    <div class="ctlrow"><label>Hülle <input type="range" id="xr" min="0" max="100" value="0" aria-label="Durchsichtigkeit der Hülle"> Technik</label></div>
+  </div>
+</div></section>
+
+<section class="ex" id="v4c"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 4C</p><h3>Startknopf</h3><p class="d">Wie beim Motor in der Aufnahme: Die Säge steht im Dunkeln. Ein Druck auf den Knopf, das Licht geht an, die Säge dreht sich ins Bild und läuft kurz an. Danach erscheinen die „Mehr dazu“-Punkte.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div></div></div>
+  <div class="stage start5" id="s4c">
+    <div class="sxw"></div>
+    <div class="pwr"><button aria-label="Säge starten" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.5a8 8 0 1 0 11.4 0"/></svg></button><span>Drücken</span></div>
+    <div class="cta" hidden><b></b><span></span><button class="cl">Schließen</button></div>
+  </div>
+</div></section>
+
+<section class="ex" id="v4d"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 4D</p><h3>Hotspots mit Zoom</h3><p class="d">Wie in der dritten Aufnahme: weiße Punkte auf der Seitenansicht. Darüberfahren zeigt den Namen, ein Klick fährt nah heran, zeigt animierte Strömungslinien und öffnet seitlich die Erklärung.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div></div></div>
+  <div class="stage studio" id="s4d">
+    <div class="zw"><div class="sxw tt"></div></div>
+    <button class="closeb">✕ Schließen</button>
+    <aside class="sp" aria-live="polite"><h4></h4><p></p></aside>
+  </div>
+</div></section>
+
+<section class="ex" id="v4e" style="padding-bottom:24px;border:0"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 4E</p><h3>Schicht für Schicht</h3><p class="d">Scrollytelling: Mit jedem Scrollschritt wechselt der Hintergrund, eine neue Überschrift mit Text schwebt ein und eine Schicht der Säge wird abgezogen, bis nur noch der Motor übrig ist. Zurückscrollen baut sie wieder zusammen.</p></div></div>
+</div></section>
+<div class="layers" id="s4e"><div class="sticky">
+  <div class="ly"><div class="lt"></div><div class="lsaw"></div></div>
+  <div class="ldots" aria-hidden="true"></div>
+  <div class="seg lseg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div>
+</div></div>
+
+<section class="ex" id="v4f"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 4F</p><h3>Modellwechsel per Schnitt</h3><p class="d">Der Übergang zwischen beiden Modellen: Die jeweils andere Säge fährt durch die Mitte und zersägt das Bild. Die Hälften gehen auseinander, dahinter steht schon die Welt des anderen Modells. Und wieder zurück.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="v" aria-pressed="true">Senkrecht</button><button data-m="h" aria-pressed="false">Waagerecht</button></div></div></div>
+  <div class="stage sw v" id="s4f">
+    <div class="world under"></div>
+    <div class="world half2 ha"></div><div class="world half2 hx"></div>
+    <div class="vk"></div><div class="csaw"></div><canvas class="dust"></canvas>
+    <button class="swb">Zum Akku-Modell wechseln</button>
+  </div>
+  <p class="note"><b>Für die echte Seite:</b> funktioniert auch als Seitenübergang, also beim Klick vom Benzin-Bereich in den Akku-Bereich, oder automatisch beim Scrollen von einem Abschnitt zum nächsten.</p>
+</div></section>
+
+<div class="grp" id="idee5"><div class="wrap"><h2>Idee 5: Neue Ansätze</h2><p>Mutigere Ideen, die über das Sägen hinausgehen: Geschichte, Technik, Sicherheit und reine Show.</p></div></div>
+
+<section class="ex" id="v5a" style="padding-bottom:24px;border:0"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 5A</p><h3>Jahresringe</h3><p class="d">Scrollytelling: Beim Scrollen wächst ein Stamm Ring für Ring. Jeder Abschnitt erzählt ein Stück, am Ende treten beide Sägen auf.</p></div></div>
+</div></section>
+<div class="rings" id="s5a"><div class="sticky">
+  <div class="txt"><div class="yr">Jahr 0</div></div>
+  <div class="vis"><svg class="r" viewBox="-270 -270 540 540" aria-hidden="true"></svg><div class="rsaw l"></div><div class="rsaw r"></div></div>
+</div></div>
+
+<section class="ex" id="v5b"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 5B</p><h3>Explosionszeichnung</h3><p class="d">Mit dem Regler zieht man die Säge auseinander. Jedes Teil schwebt an seinen Platz und bekommt seinen Namen. Funktioniert für beide Modelle.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div></div></div>
+  <div class="stage xp" id="s5b">
+    <div class="sxh"></div>
+    <div class="ctlrow"><label>Zusammen <input type="range" id="exr" min="0" max="100" value="0" aria-label="Säge zerlegen"> Zerlegt</label></div>
+  </div>
+</div></section>
+
+<section class="ex" id="v5c"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 5C</p><h3>Baum fällen</h3><p class="d">Ein kleines Lernspiel: Fallrichtung wählen, Fallkerb sägen, Fällschnitt gedrückt halten. Fällt der Baum auf die Hütte, gibt es einen Hinweis. Vereinfachte Darstellung, keine Fällanleitung.</p></div>
+  <div class="ctl"><button class="rst">Neuer Baum</button></div></div>
+  <div class="stage fell" id="s5c">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="top3"><div class="seg dirs"><button data-d="-1" aria-pressed="false">← Links fällen</button><button data-d="1" aria-pressed="false">Rechts fällen →</button></div><p class="pill">1. Fallrichtung wählen</p></div>
+    <button class="act" disabled>Fallkerb sägen</button>
+    <div class="cta" hidden><b></b><span></span></div>
+  </div>
+</div></section>
+
+<section class="ex" id="v5d"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 5D</p><h3>Späne formen das Produkt</h3><p class="d">Tausende Sägespäne fliegen zusammen und bilden die Säge. Der Mauszeiger oder Finger wirbelt sie auf, danach finden sie zurück. Beim Modellwechsel verwandelt sich die eine Säge in die andere.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div><button class="rst">Aufwirbeln</button></div></div>
+  <div class="stage chips" id="s5d"><canvas class="fill"></canvas></div>
+</div></section>
+
+<div class="grp" id="idee6"><div class="wrap"><h2>Idee 6: Die Einzelteile</h2><p>Jedes Bauteil bekommt seine eigene Bühne, für Benzin und Akku. Der Stil folgt Ihrer Vorlage: frei schwebende Teile, kleine Kategoriezeile, große Überschrift.</p></div></div>
+<section class="ex" id="v6a"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 6A</p><h3>Teile-Galerie</h3><p class="d">Wer länger mit der Maus auf einer Kachel bleibt (der gelbe Strich unten läuft voll), verändert sie: Der Hintergrund wird zur Welt des Modells, das Teil kommt näher und fängt an zu arbeiten, dazu erscheint ein kurzer Text. Am Handy reicht ein Tippen. Ein Klick holt das Teil groß auf die Bühne: Es fliegt aus der Kachel, der Hintergrund öffnet sich kreisförmig vom Klickpunkt aus, eine Druckwelle und Funken starten die Animation.</p></div>
+  <div class="ctl"><div class="seg"><button data-f="all" aria-pressed="true">Alle</button><button data-f="b" aria-pressed="false">Benzin</button><button data-f="e" aria-pressed="false">Akku</button></div><div class="seg"><button data-s="lt" aria-pressed="true">Hell</button><button data-s="dk" aria-pressed="false">Dunkel</button></div></div></div>
+  <div class="parts lt"></div>
+  <div class="pov" hidden role="dialog" aria-modal="true" aria-label="Bauteil im Detail"><div class="pbg"></div><canvas class="dust"></canvas><button class="pcl">✕ Schließen</button>
+    <div class="pin"><div class="part"></div><div class="ptx"><p class="cat"></p><h4></h4><p class="tx"></p><div class="row"><button class="pnx">Nächstes Teil →</button></div></div></div></div>
+  <p class="note"><b>Für die echte Seite:</b> freigestellte Renderings der echten Teile, für den langen Hover je ein kurzes Video oder Foto aus dem Einsatz als Hintergrund.</p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">Prototyp mit Platzhaltergrafiken. Alle Interaktionen funktionieren mit Maus, Finger und Tastatur, bei „Bewegung reduzieren“ entfallen Flug- und Wackel-Animationen.</div></footer>
+<canvas id="pd"></canvas>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=()=>Math.min(2,devicePixelRatio||1);
+const safe=f=>{try{f()}catch(e){console.error(e)}};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const WOOD={b:{base:[118,74,40],v:16,g:'52,26,8',seed:7},e:{base:[218,176,118],v:12,g:'150,96,44',seed:3},h:{base:[172,116,62],v:14,g:'84,44,14',seed:11}};
+function drawWood(c,w,h,kind){
+  const p=WOOD[kind],r=rng(p.seed),R=(a,b)=>a+r()*(b-a);
+  const rows=Math.max(3,Math.round(h/110)),ph=h/rows;
+  for(let i=0;i<rows;i++){
+    const y=i*ph,d=R(-p.v,p.v);
+    c.save();c.beginPath();c.rect(0,y,w,ph);c.clip();
+    c.fillStyle=`rgb(${p.base.map(v=>Math.round(v+d)).join()})`;c.fillRect(0,y,w,ph);
+    const gr=c.createLinearGradient(0,y,0,y+ph);gr.addColorStop(0,'rgba(255,255,255,.08)');gr.addColorStop(1,'rgba(0,0,0,.14)');c.fillStyle=gr;c.fillRect(0,y,w,ph);
+    const n=Math.round(ph/2.4);
+    for(let k=0;k<n;k++){
+      const y0=y+R(0,ph),a=R(.5,4),f=R(.002,.009),q=R(0,6.3);
+      c.strokeStyle=`rgba(${p.g},${R(.05,.22).toFixed(2)})`;c.lineWidth=R(.5,1.8);c.beginPath();
+      for(let x=0;x<=w+8;x+=8){const yy=y0+Math.sin(x*f+q)*a+Math.sin(x*f*3.3+q*2)*a*.35;x?c.lineTo(x,yy):c.moveTo(x,yy)}
+      c.stroke();
+    }
+    if(r()<.75){const kx=R(40,w-40),ky=y+R(ph*.3,ph*.7);
+      for(let k=7;k>=0;k--){c.beginPath();c.ellipse(kx,ky,5+k*6,2.5+k*2.4,0,0,7);c.strokeStyle=`rgba(${p.g},${(.34-k*.03).toFixed(2)})`;c.lineWidth=1.4;c.stroke()}
+      c.beginPath();c.ellipse(kx,ky,5,2.6,0,0,7);c.fillStyle=`rgba(${p.g},.8)`;c.fill()}
+    c.fillStyle='rgba(0,0,0,.5)';c.fillRect(0,y-1,w,2);c.fillRect(R(w*.15,w*.85),y,2,ph);
+    c.restore();
+  }
+}
+function fitCanvas(cv){const d=DPR(),w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.max(1,Math.round(w*d));cv.height=Math.max(1,Math.round(h*d));const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,w,h}}
+
+function saw(m){
+  const dk='#24282c',y='#f5c400',b=m==='b';
+  const extra=b
+    ?`<g fill="${dk}"><rect x="124" y="44" width="54" height="5" rx="2"/><rect x="124" y="54" width="54" height="5" rx="2"/><rect x="124" y="64" width="54" height="5" rx="2"/><rect x="124" y="74" width="54" height="5" rx="2"/></g><circle cx="94" cy="118" r="8" fill="#3a3f44" stroke="${y}" stroke-width="2"/><path d="M76 46 L58 34" stroke="${dk}" stroke-width="3"/><rect x="38" y="26" width="26" height="10" rx="5" fill="${dk}"/>`
+    :`<rect x="80" y="56" width="78" height="42" rx="8" fill="${dk}"/><g fill="#7df0a0"><circle cx="94" cy="87" r="3"/><circle cx="104" cy="87" r="3"/><circle cx="114" cy="87" r="3"/><circle cx="124" cy="87" r="3" fill="#3d4a44"/></g><path d="M144 62 L135 77 H142 L137 92 L151 73 H144 L149 62Z" fill="${y}"/>`;
+  return `<svg class="saw" viewBox="0 0 420 170" aria-hidden="true">
+<path class="chain" d="M176 75 H392 a19 19 0 0 1 0 38 H176" fill="none" stroke="#2f3337" stroke-width="5" stroke-dasharray="6 3"/>
+<path d="M176 78 H392 a16 16 0 0 1 0 32 H176 Z" fill="#c3c9ce" stroke="#6c747b" stroke-width="2"/>
+<rect x="200" y="90" width="170" height="6" rx="3" fill="#959da4"/>
+<path d="M70 70 H34 Q14 70 14 90 V102 Q14 124 36 124 H72" fill="none" stroke="${dk}" stroke-width="14" stroke-linecap="round"/>
+<path d="M70 50 Q74 32 98 30 H168 Q192 32 194 56 V118 Q192 134 176 134 H88 Q70 132 68 116 Z" fill="${y}"/>
+<path d="M68 104 H194 V118 Q192 134 176 134 H88 Q70 132 68 116 Z" fill="${dk}"/>
+<path d="M92 34 Q96 8 128 8 H170 Q188 8 190 30" fill="none" stroke="${dk}" stroke-width="10" stroke-linecap="round"/>
+<path d="M197 18 L209 20 L203 76 L192 74 Z" fill="${dk}"/>${extra}
+<text x="186" y="125" text-anchor="end" fill="${y}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16">${b?'B 50':'E 40'}</text></svg>`;
+}
+const SAW_TIP=[408,94];
+
+const INFO={
+  b:{k:'Benzin',n:'Kettensäge B 50',full:'Benzin-Kettensäge B 50',t:'Für Wald, Brennholz und dicke Stämme.',l:['Viel Kraft für lange Arbeitstage','Unabhängig von Steckdose und Ladegerät','Robust gebaut für draußen']},
+  e:{k:'Akku',n:'Kettensäge E 40',full:'Akku-Kettensäge E 40',t:'Für Garten, Obstbäume und Kaminholz am Haus.',l:['Leise genug für die Nachbarschaft','Keine Abgase, kein Tanken','Startet sofort per Knopfdruck']}
+};
+function trees(){const r=rng(5);let s='';for(let i=0;i<18;i++){const x=r()*420-10,h=70+r()*120,w=h*.36;s+=`<polygon points="${x.toFixed(0)},${(200-h).toFixed(0)} ${(x-w/2).toFixed(0)},200 ${(x+w/2).toFixed(0)},200" fill="rgba(4,14,9,${(.45+r()*.4).toFixed(2)})"/>`}
+  return `<svg class="bgart" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`}
+function garden(){const r=rng(9);let s='';for(let i=0;i<9;i++){const x=i*50+r()*20,rx=40+r()*20;s+=`<ellipse cx="${x.toFixed(0)}" cy="${(175-r()*20).toFixed(0)}" rx="${rx.toFixed(0)}" ry="${(30+r()*14).toFixed(0)}" fill="${i%2?'#7fa84f':'#6d9944'}"/>`}
+  return `<svg class="bgart" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">${s}<rect y="180" width="400" height="20" fill="#8fb35a"/></svg>`}
+function panel(m){const d=INFO[m];let i=0;const s=()=>` style="--i:${i++}"`;
+  return `<article class="pn ${m} anim">${m==='b'?trees():garden()}<span class="kick"${s()}>${d.k}</span><div class="pic"${s()}>${saw(m)}</div><h3${s()}>${d.n}</h3><p${s()}>${d.t}</p><ul${s()}>${d.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn solid" href="#top"${s()}>Mehr erfahren</a></article>`}
+
+function Dust(cv){
+  let c,W=0,H=0,ps=[],run=false;
+  function size(){const f=fitCanvas(cv);c=f.x;W=f.w;H=f.h}
+  function tick(){c.clearRect(0,0,W,H);ps=ps.filter(p=>p.l-->0);
+    for(const p of ps){p.vy+=.22;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;c.globalAlpha=Math.min(1,p.l/20);c.fillStyle=p.c;c.fillRect(p.x,p.y,p.s,p.s)}
+    c.globalAlpha=1;if(ps.length)requestAnimationFrame(tick);else run=false}
+  return{size,spawn(x,y,dx,dy,n,cols){if(!c)size();if(RM)n=Math.ceil(n/4);
+    for(let i=0;i<n&&ps.length<900;i++)ps.push({x,y,vx:-dx*(1+Math.random()*3)+(Math.random()-.5)*3,vy:-dy*Math.random()*2-Math.random()*3.5,l:30+Math.random()*30,s:1+Math.random()*2.6,c:cols[i%cols.length]});
+    if(!run){run=true;requestAnimationFrame(tick)}}}
+}
+const CHIPS={b:['#e2b77c','#c89458','#f3d6a6'],e:['#f4dcb0','#e9c58c','#fff0d2'],h:['#e8c48e','#d4a465','#f6dfb6']};
+
+const A={on:false,c:null,
+  ensure(){if(!this.on)return;if(!this.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=this.c=new C();
+    this.o1=c.createOscillator();this.o2=c.createOscillator();this.o1.type='sawtooth';this.o2.type='square';
+    this.f=c.createBiquadFilter();this.f.type='lowpass';this.g=c.createGain();this.g.gain.value=0;
+    this.o1.connect(this.f);this.o2.connect(this.f);this.f.connect(this.g);this.g.connect(c.destination);this.o1.start();this.o2.start()}
+    if(this.c.state==='suspended')this.c.resume()},
+  set(l,m){if(!this.on||!this.c)return;const t=this.c.currentTime,b=m!=='e';l=Math.max(0,Math.min(1,l));
+    const f=b?50+110*l:170+300*l;this.o1.frequency.setTargetAtTime(f,t,.04);this.o2.frequency.setTargetAtTime(b?f*.5:f*1.01,t,.04);
+    this.f.frequency.setTargetAtTime(b?700+1600*l:1800+2400*l,t,.05);this.g.gain.setTargetAtTime(l>0?(b?.12:.045)*(.35+.65*l):0,t,.06);
+    clearTimeout(this.tm);if(l>0)this.tm=setTimeout(()=>this.set(0,m),140)},
+  stop(){if(this.c)this.g.gain.setTargetAtTime(0,this.c.currentTime,.05)}};
+$('#snd').onclick=e=>{A.on=!A.on;e.currentTarget.setAttribute('aria-pressed',A.on);e.currentTarget.textContent=A.on?'Ton an':'Ton aus';if(A.on)A.ensure();else A.stop()};
+
+function seg(sec,cb){const bs=$$('.seg button',sec);bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.m)})}
+function onWidth(el,fn){let w=-1;const ro=new ResizeObserver(()=>{if(el.clientWidth!==w){w=el.clientWidth;fn()}});ro.observe(el)}
+const posIn=(el,e)=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+function cursorFor(cur,width,rot){const s=width/420,ox=SAW_TIP[0]*s,oy=SAW_TIP[1]*s;cur.style.width=width+'px';cur.style.transformOrigin=`${ox}px ${oy}px`;
+  return(p,flip=1)=>{cur.style.transform=`translate(${p.x-ox}px,${p.y-oy}px) rotate(${rot*flip}deg) scaleX(${flip})`}}
+function paintFaces(root){const cs=$$('.face canvas',root);const a=fitCanvas(cs[0]);drawWood(a.x,a.w,a.h,'h');cs.slice(1).forEach(cv=>{const b=fitCanvas(cv);b.x.drawImage(cs[0],0,0,b.w,b.h)})}
+const FACE=(h,s)=>`<div class="face"><canvas></canvas><h2>${h}</h2><p class="sub">${s}</p></div>`;
+
+/* 1A */
+safe(()=>{
+  const sec=$('#v1a'),st=$('#s1a'),[cv,kc]=$$('canvas.fill',st),D=Dust($('canvas.dust',st)),cur=$('.cur',st),cnt=$('.count',st),cta=$('.cta',st),pill=$('.pill',st);
+  let m='b',x,kx,W,H,total=0,last=null,down=false,flip=1,idle;
+  const place=cursorFor(cur,150,22);
+  function show(){cnt.textContent='Schnitt: '+(total/1000).toFixed(1).replace('.',',')+' m';if(total>2500&&cta.hidden){$('b',cta).textContent=`2,5 m gesägt. Das war die ${INFO[m].full}.`;cta.hidden=false}}
+  function paint(){({x,w:W,h:H}=fitCanvas(cv));kx=fitCanvas(kc).x;drawWood(x,W,H,m);D.size();total=0;cta.hidden=true;show()}
+  function ln(c,a,b){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+  function cut(a,b,hard){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<.5)return;
+    const w=hard?(m==='b'?9:7):2.5;x.lineCap=kx.lineCap='round';
+    x.strokeStyle=hard?'rgba(240,205,150,.4)':'rgba(240,205,150,.2)';x.lineWidth=w+5;ln(x,a,b);
+    kx.strokeStyle=hard?'#1b0e05':'#3a1d08';kx.lineWidth=w;ln(kx,a,b);
+    if(hard){total+=d;show()}
+    D.spawn(b.x,b.y,dx/d,dy/d,Math.ceil(d/(hard?2.5:10)),CHIPS[m]);A.set(Math.min(1,d/25)+(hard?.35:0),m);pill.classList.add('gone')}
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('.cta'))return;down=true;st.setPointerCapture(e.pointerId);last=posIn(st,e);cur.style.display='block';place(last,flip);cur.classList.add('run');A.ensure()});
+  st.addEventListener('pointermove',e=>{if(!down&&e.target.closest('.cta')){cur.style.display='none';last=null;return}
+    const p=posIn(st,e);if(e.pointerType!=='mouse'&&!down)return;cur.style.display='block';
+    if(last){if(Math.abs(p.x-last.x)>2)flip=p.x<last.x?-1:1;cut(last,p,down)}last=p;place(p,flip);
+    cur.classList.add('run');clearTimeout(idle);if(!down)idle=setTimeout(()=>cur.classList.remove('run'),150)});
+  const up=e=>{down=false;cur.classList.remove('run');if(e.pointerType!=='mouse'){cur.style.display='none';last=null}};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('pointerleave',()=>{if(!down){cur.style.display='none';last=null}});
+  seg(sec,v=>{m=v;cur.innerHTML=saw(m);paint()});$('.rst',sec).onclick=paint;
+  cur.innerHTML=saw(m);onWidth(st,paint);
+});
+
+/* 1B */
+safe(()=>{
+  const sec=$('#v1b'),st=$('#s1b'),cv=$('canvas.w',st),D=Dust($('canvas.dust',st)),cur=$('.cur',st),rv=$('.reveal',st),pc=$('.count',st),pill=$('.pill',st);
+  let m='b',x,W,H,last=null,down=false,n=0,done=false,flip=1;
+  const place=cursorFor(cur,150,22);
+  function paint(){st.classList.remove('open');st.classList.add('nocur');cv.style.pointerEvents='';done=false;n=0;rv.innerHTML=panel(m);({x,w:W,h:H}=fitCanvas(cv));x.globalCompositeOperation='source-over';drawWood(x,W,H,m);D.size();pc.textContent='Frei: 0 %';pill.classList.remove('gone')}
+  function ln(a,b){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+  function measure(){const img=x.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<img.length;i+=4*37){t++;if(img[i]<40)c++}
+    const p=c/t;pc.textContent='Frei: '+Math.round(Math.min(1,p/.35)*100)+' %';
+    if(p>.35&&!done){done=true;st.classList.add('open');st.classList.remove('nocur');cur.style.display='none';cv.style.pointerEvents='none';A.set(0)}}
+  function cut(a,b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<.5)return;x.lineCap='round';
+    x.globalCompositeOperation='source-atop';x.strokeStyle='rgba(30,14,4,.5)';x.lineWidth=52;ln(a,b);
+    x.globalCompositeOperation='destination-out';x.strokeStyle='#000';x.lineWidth=40;ln(a,b);x.globalCompositeOperation='source-over';
+    D.spawn(b.x,b.y,dx/d,dy/d,Math.ceil(d/2),CHIPS[m]);A.set(Math.min(1,d/25)+.35,m);pill.classList.add('gone');if(++n%10===0)measure()}
+  st.addEventListener('pointerdown',e=>{if(done)return;down=true;st.setPointerCapture(e.pointerId);last=posIn(st,e);cur.style.display='block';place(last,flip);cur.classList.add('run');A.ensure()});
+  st.addEventListener('pointermove',e=>{if(done)return;const p=posIn(st,e);if(e.pointerType!=='mouse'&&!down)return;cur.style.display='block';
+    if(down&&last){if(Math.abs(p.x-last.x)>2)flip=p.x<last.x?-1:1;cut(last,p)}last=p;place(p,flip)});
+  const up=e=>{if(done)return;down=false;cur.classList.remove('run');measure();if(e.pointerType!=='mouse'){cur.style.display='none';last=null}};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('pointerleave',()=>{if(!down)cur.style.display='none'});
+  seg(sec,v=>{m=v;cur.innerHTML=saw(m);paint()});$('.rst',sec).onclick=paint;
+  cur.innerHTML=saw(m);onWidth(st,paint);
+});
+
+/* 1C */
+safe(()=>{
+  const sec=$('#v1c'),st=$('#s1c'),log=$('.log',st),gd=$('.guide',st),fact=$('.fact',st),cur=$('.cur',st),D=Dust($('canvas.dust',st));
+  const FACTS={b:['Kraft für dicke Stämme: der Motor zieht auch durch Hartholz.','Unabhängig vom Stromnetz, mitten im Wald.','Robust gebaut für lange Arbeitstage draußen.','Fertig. Vier Scheiben, eine Säge: die '+INFO.b.full+'.'],
+               e:['Leise: Gespräche bleiben beim Sägen möglich.','Kein Tanken, keine Abgase im Garten.','Startet sofort per Knopfdruck, ohne Seilzug.','Fertig. Vier Scheiben, eine Säge: die '+INFO.e.full+'.']};
+  let m='b',cuts=0,dr=null;
+  const place=cursorFor(cur,130,90);
+  function reset(){$$('.piece',st).forEach(p=>p.remove());cuts=0;log.style.width='';cur.innerHTML=saw(m);fact.innerHTML=`<b>Vier Schnitte bis zum Kaminholz</b><span>Mit gedrückter Maus oder dem Finger senkrecht durch den Stamm ziehen.</span>`}
+  function lr(){const r=st.getBoundingClientRect(),l=log.getBoundingClientRect();return{l:l.left-r.left,t:l.top-r.top,r:l.right-r.left,b:l.bottom-r.top}}
+  function cut(px,g){cuts++;const pc=document.createElement('div');pc.className='log piece';Object.assign(pc.style,{left:px+'px',width:(g.r-px)+'px',top:g.t+'px'});st.insertBefore(pc,gd);
+    log.style.width=(px-g.l)+'px';for(let k=0;k<20;k++)D.spawn(px,g.t+Math.random()*(g.b-g.t),0,1,3,CHIPS[m]);
+    const dy=st.clientHeight*.8-g.b,rot=(Math.random()*10-5).toFixed(1);requestAnimationFrame(()=>requestAnimationFrame(()=>{pc.style.transform=`translate(${14+cuts*4}px,${dy}px) rotate(${rot}deg)`}));
+    fact.innerHTML=`<b>Schnitt ${cuts} von 4</b><span>${FACTS[m][cuts-1]}</span>`+(cuts===4?'<a class="btn solid" href="#top" style="align-self:flex-start;margin-top:6px">Zum Produkt</a>':'')}
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('.fact'))return;const p=posIn(st,e);dr={x0:p.x,min:p.y,max:p.y};st.setPointerCapture(e.pointerId);cur.style.display='block';place(p);A.ensure()});
+  st.addEventListener('pointermove',e=>{if(!dr&&e.target.closest('.fact')){cur.style.display='none';gd.style.display='none';return}
+    const p=posIn(st,e),g=lr();if(e.pointerType!=='mouse'&&!dr)return;
+    const ok=p.x>g.l+40&&p.x<g.r-20&&cuts<4;gd.style.display=ok?'block':'none';Object.assign(gd.style,{left:p.x+'px',top:(g.t-30)+'px',height:(g.b-g.t+60)+'px'});
+    cur.style.display='block';place(p);
+    if(!dr)return;
+    if(Math.abs(p.x-dr.x0)>80)dr={x0:p.x,min:p.y,max:p.y};
+    dr.min=Math.min(dr.min,p.y);dr.max=Math.max(dr.max,p.y);
+    const inLog=p.y>g.t&&p.y<g.b&&p.x>g.l&&p.x<g.r;cur.classList.toggle('run',inLog);
+    if(inLog){D.spawn(p.x,p.y,0,1,2,CHIPS[m]);A.set(.8,m)}
+    if(ok&&dr.min<g.t+6&&dr.max>g.b-6){cut(p.x,g);dr={x0:p.x,min:p.y,max:p.y}}});
+  const up=e=>{dr=null;cur.classList.remove('run');if(e.pointerType!=='mouse'){cur.style.display='none';gd.style.display='none'}};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('pointerleave',()=>{if(!dr){cur.style.display='none';gd.style.display='none'}});
+  seg(sec,v=>{m=v;reset()});$('.rst',sec).onclick=reset;
+  onWidth(st,()=>{reset();$('canvas.dust',st)&&D.size()});
+});
+
+/* 2A */
+safe(()=>{
+  const hero=$('#s2a'),band=$('.band',hero),grip=$('.grip',hero),kerf=$('.kerf',hero),D=Dust($('canvas.dust',hero)),hint=$('.hint',hero);
+  $('.reveal',hero).innerHTML=panel('b')+panel('e');
+  $$('.half',hero).forEach(h=>h.innerHTML=FACE('Ein Schnitt. Zwei Sägen.','Benzin für den Wald, Akku für den Garten'));
+  grip.innerHTML=saw('b');
+  const GW=180,s=GW/420,GX=SAW_TIP[0]*s,GY=SAW_TIP[1]*s;grip.style.transformOrigin=`${GX}px ${GY}px`;
+  let W=0,tip=0,start=0,drag=null,done=false;
+  const prog=()=>Math.max(0,(tip-start)/(W-start));
+  function setTip(v){tip=Math.min(W,v);kerf.style.width=tip+'px';grip.style.transform=`translate(${tip-GX}px,${-GY}px) rotate(5deg)`;grip.setAttribute('aria-valuenow',Math.round(prog()*100));if(tip>=W-2&&!done)finish()}
+  function paint(){W=hero.clientWidth;paintFaces(hero);D.size();start=Math.min(GX*.9,W*.3);if(!done)setTip(start)}
+  function finish(){done=true;drag=null;grip.classList.remove('run');const H=hero.clientHeight;for(let k=0;k<30;k++)D.spawn(Math.random()*W,H/2,0,1,4,CHIPS.h);hero.classList.add('open');A.set(0);setTimeout(()=>$('.again',hero).focus({preventScroll:true}),900)}
+  function advance(nx){if(nx<=tip)return;const d=nx-tip;setTip(nx);if(!done){D.spawn(tip,hero.clientHeight/2,1,.3,Math.ceil(d/2),CHIPS.h);A.set(Math.min(1,d/20)+.35,'b')}hint.classList.add('gone')}
+  band.addEventListener('pointerdown',e=>{if(done)return;const p=posIn(hero,e);drag={off:tip-p.x};band.setPointerCapture(e.pointerId);grip.classList.add('run');A.ensure()});
+  band.addEventListener('pointermove',e=>{if(!drag)return;advance(posIn(hero,e).x+Math.max(0,drag.off))});
+  const up=()=>{drag=null;grip.classList.remove('run')};band.addEventListener('pointerup',up);band.addEventListener('pointercancel',up);
+  grip.addEventListener('keydown',e=>{if(done)return;if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();A.ensure();advance(tip+(W-start)*.08)}if(e.key==='End'){e.preventDefault();advance(W)}});
+  $('.skip',hero).onclick=()=>{advance(W)};
+  $('.again',hero).onclick=()=>{done=false;hero.classList.remove('open');hint.classList.remove('gone');setTip(start);grip.focus({preventScroll:true})};
+  onWidth(hero,paint);
+});
+
+/* 2B */
+safe(()=>{
+  const hero=$('#s2b'),hs=$$('.half',hero),svg=$('svg.cutl',hero),ln=$('line',svg),D=Dust($('canvas.dust',hero)),hint=$('.hint',hero);
+  $('.reveal',hero).innerHTML=panel('b')+panel('e');
+  hs.forEach(h=>h.innerHTML=FACE('Wo würden Sie sägen?','Ziehen Sie eine Linie, der Balken bricht genau dort'));
+  let W,H,p0=null,done=false;
+  function paint(){W=hero.clientWidth;H=hero.clientHeight;paintFaces(hero);D.size();svg.setAttribute('viewBox',`0 0 ${W} ${H}`)}
+  function setL(a,b){ln.setAttribute('x1',a.x);ln.setAttribute('y1',a.y);ln.setAttribute('x2',b.x);ln.setAttribute('y2',b.y)}
+  function split(P,Q){
+    const C=[{x:0,y:0},{x:W,y:0},{x:W,y:H},{x:0,y:H}],dx=Q.x-P.x,dy=Q.y-P.y,L=Math.hypot(dx,dy),sd=p=>dx*(p.y-P.y)-dy*(p.x-P.x);
+    const A1=[],B1=[],I=[];
+    for(let i=0;i<4;i++){const a=C[i],b=C[(i+1)%4],sa=sd(a),sb=sd(b);(sa>=0?A1:B1).push(a);
+      if(sa*sb<0){const t=sa/(sa-sb),q={x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)};A1.push(q);B1.push(q);I.push(q)}}
+    if(A1.length<3||B1.length<3||I.length<2)return false;
+    const poly=ps=>`polygon(${ps.map(p=>`${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`).join(',')})`;
+    hs[0].style.clipPath=poly(A1);hs[1].style.clipPath=poly(B1);setL(I[0],I[1]);
+    for(let k=0;k<36;k++){const t=Math.random();D.spawn(I[0].x+t*(I[1].x-I[0].x),I[0].y+t*(I[1].y-I[0].y),0,1,3,CHIPS.h)}
+    const nx=-dy/L,ny=dx/L,dist=Math.max(W,H)*.85;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{hs[0].style.transform=`translate(${nx*dist}px,${ny*dist}px) rotate(${(nx>0?4:-4)}deg)`;hs[1].style.transform=`translate(${-nx*dist}px,${-ny*dist}px) rotate(${(nx>0?-3:3)}deg)`;hero.classList.add('open')}));
+    done=true;A.set(1,'b');setTimeout(()=>$('.again',hero).focus({preventScroll:true}),900);return true}
+  hero.addEventListener('pointerdown',e=>{if(done||e.target.closest('button'))return;p0=posIn(hero,e);hero.setPointerCapture(e.pointerId);setL(p0,p0);svg.style.display='block';A.ensure();hint.classList.add('gone')});
+  hero.addEventListener('pointermove',e=>{if(!p0)return;const p=posIn(hero,e);setL(p0,p);D.spawn(p.x,p.y,0,1,1,CHIPS.h)});
+  const up=e=>{if(!p0)return;const p=posIn(hero,e),L=Math.hypot(p.x-p0.x,p.y-p0.y);
+    if(L<Math.min(W,H)*.3||!split(p0,p)){setL(p0,p0);hint.textContent='Etwas länger ziehen, quer durch den Balken';hint.classList.remove('gone')}p0=null};
+  hero.addEventListener('pointerup',up);hero.addEventListener('pointercancel',()=>{p0=null;setL({x:0,y:0},{x:0,y:0})});
+  $('.skip',hero).onclick=()=>split({x:0,y:H*.35},{x:W,y:H*.62});
+  $('.again',hero).onclick=()=>{done=false;hero.classList.remove('open');hs.forEach(h=>{h.style.transition='none';h.style.transform='';h.style.clipPath='';void h.offsetWidth;h.style.transition=''});setL({x:0,y:0},{x:0,y:0});hint.textContent='Eine Schnittlinie quer durch den Balken ziehen';hint.classList.remove('gone')};
+  onWidth(hero,paint);
+});
+
+/* 2C */
+safe(()=>{
+  const sec=$('#s2c'),hero=$('.hero',sec),hs=$$('.half',hero),kerf=$('.kerf',hero),gv=$('.gripv',hero),cap=$('.cap',hero),D=Dust($('canvas.dust',hero)),hd=$('header');
+  $('.reveal',hero).innerHTML=panel('b')+panel('e');
+  hs.forEach(h=>h.innerHTML=FACE('Scrollen Sie weiter.','Die Säge läuft mit'));
+  gv.innerHTML=saw('e');
+  const s=180/420,GX=SAW_TIP[0]*s,GY=SAW_TIP[1]*s;gv.style.transformOrigin=`${GX}px ${GY}px`;
+  let W=0,H=0,last=0,q=false;
+  function upd(){q=false;if(!W)return;const hh=hd.offsetHeight,r=sec.getBoundingClientRect(),total=sec.offsetHeight-(innerHeight-hh);
+    const p=Math.min(1,Math.max(0,(hh-r.top)/total)),a=Math.min(1,p/.5),start=Math.min(GX*.9,W*.3),tip=start+(W-start)*a;
+    kerf.style.width=tip+'px';gv.style.transform=`translate(${tip-GX}px,${-GY}px) rotate(5deg)`;gv.style.opacity=p<.5?1:Math.max(0,1-(p-.5)*12);
+    if(tip>last+2&&p<.5&&p>0){D.spawn(tip,H/2,1,.3,Math.ceil((tip-last)/3),CHIPS.h)}last=tip;
+    const b=Math.min(1,Math.max(0,(p-.52)/.22)),e=b*b*(3-2*b);
+    hs[0].style.transform=`translateY(${-e*75}%) rotate(${-4*e}deg)`;hs[1].style.transform=`translateY(${e*75}%) rotate(${3*e}deg)`;
+    kerf.style.opacity=b>0?0:1;hero.classList.toggle('open',p>.7);
+    cap.textContent=p<.03?'Scrollen Sie, um zu sägen':p<.5?'Die Säge läuft …':p<.72?'Durch!':'Zwei Sägen, zwei Welten'}
+  function paint(){W=hero.clientWidth;H=hero.clientHeight;document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');paintFaces(hero);D.size();upd()}
+  addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});
+  onWidth(hero,paint);
+});
+
+/* 3A */
+safe(()=>{
+  const sec=$('#v3a'),st=$('#s3a'),btn=$('#gas'),meter=$('.meter',st),mi=$('.meter i',st),mv=$('.mv',st),sw=$('.gsaw',st),k=$('.k2',st),L=$('.lh.l',st),msg=$('.cta',st),D=Dust($('canvas.dust',st));
+  let m='b',rpm=0,depth=0,hold=false,run=false,done=false;
+  const s=240/420,OX=SAW_TIP[0]*s,OY=SAW_TIP[1]*s;sw.style.transformOrigin=`${OX}px ${OY}px`;
+  function draw(){const r=st.getBoundingClientRect(),lr=L.getBoundingClientRect(),cx=r.width/2,top=lr.top-r.top,h=lr.height,y=top-16+depth*(h+20);
+    sw.style.transform=`translate(${cx-OX}px,${y-OY}px) rotate(90deg)`;k.style.height=Math.max(0,Math.min(h,y-top))+'px';
+    mi.style.width=(rpm*100).toFixed(1)+'%';mv.textContent=Math.round(rpm*100)+' %';meter.classList.toggle('hot',rpm>.85);
+    sw.classList.toggle('run',rpm>.08);sw.style.setProperty('--cs',(.7-.62*rpm).toFixed(2)+'s');return{cx,y}}
+  function loop(){rpm+=hold?(1-rpm)*.035:-rpm*.06;if(rpm<.003)rpm=0;
+    if(!done&&rpm>.55){depth+=.0045*rpm;if(depth>=1){depth=1;finish()}}
+    const g=draw();if(!done&&rpm>.55&&depth>0)D.spawn(g.cx,g.y,0,-.2,3,CHIPS[m]);A.set(rpm,m);
+    if(hold||rpm>0)requestAnimationFrame(loop);else run=false}
+  function go(){if(done)return;hold=true;btn.classList.add('on');A.ensure();if(!run){run=true;requestAnimationFrame(loop)}}
+  function stop(){hold=false;btn.classList.remove('on')}
+  function finish(){done=true;hold=false;btn.classList.remove('on');st.classList.add('open');$('b',msg).textContent=`Durch! Das war die ${INFO[m].full}.`;msg.hidden=false;btn.textContent='Geschafft'}
+  function reset(){done=false;depth=0;rpm=0;st.classList.remove('open');msg.hidden=true;btn.textContent='Gas geben (gedrückt halten)';sw.innerHTML=saw(m);draw()}
+  btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);go()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>btn.addEventListener(t,stop));
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+  btn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)go()}});
+  btn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+  seg(sec,v=>{m=v;reset()});$('.rst',sec).onclick=reset;
+  onWidth(st,()=>{D.size();draw()});reset();
+});
+
+/* 3B */
+safe(()=>{
+  const bars=$$('.links'),top=$('#chain .links'),big=$('.bigchain .links');let q=false;
+  function upd(){q=false;const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+    top.style.width=(p*100)+'%';big.style.width=(p*100)+'%';bars.forEach(b=>b.style.backgroundPosition=`${-scrollY*.6}px 0`)}
+  big.style.backgroundSize='32px 100%';big.style.backgroundImage='repeating-linear-gradient(90deg,#c3c9ce 0 14px,#2f3337 14px 18px,#8d959c 18px 28px,#2f3337 28px 32px)';
+  addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});upd();
+});
+
+/* 3C */
+safe(()=>{
+  const pd=$('#pd'),D=Dust(pd);D.size();addEventListener('resize',()=>D.size());
+  $$('.sb').forEach(b=>{const hs=$$('.h',b),lbl=hs[0].textContent,m=b.dataset.m;$('.ms',b).innerHTML=saw(m);
+    b.onclick=()=>{if(b.classList.contains('go'))return;b.classList.add('go');A.ensure();const t0=performance.now();
+      const tick=()=>{const k=Math.min(1,(performance.now()-t0)/700),r=b.getBoundingClientRect();D.spawn(r.left+r.width*k,r.top+r.height/2,1,.3,3,CHIPS[m]);A.set(.7,m);
+        if(k<1)requestAnimationFrame(tick);else{b.classList.add('sp');hs.forEach(h=>h.textContent='Gute Wahl!');setTimeout(()=>{b.classList.remove('go','sp');hs.forEach(h=>h.textContent=lbl)},1700)}};
+      requestAnimationFrame(tick)}});
+});
+function sawX(m,o={}){
+  const dk='#24282c',y='#f5c400',b=m==='b',W='rgba(235,245,255,.8)',F='rgba(200,225,255,.07)';
+  const G=(n,dx,dy,s)=>`<g class="p" data-n="${n}" data-dx="${dx}" data-dy="${dy}">${s}</g>`;
+  const P={body:'M70 50 Q74 32 98 30 H168 Q192 32 194 56 V118 Q192 134 176 134 H88 Q70 132 68 116 Z',low:'M68 104 H194 V118 Q192 134 176 134 H88 Q70 132 68 116 Z',rear:'M70 70 H34 Q14 70 14 90 V102 Q14 124 36 124 H72',top:'M92 34 Q96 8 128 8 H170 Q188 8 190 30',guard:'M197 18 L209 20 L203 76 L192 74 Z'};
+  const tube=(d,w)=>`<g class="s"><path d="${d}" fill="none" stroke="${dk}" stroke-width="${w}" stroke-linecap="round"/></g><g class="g"><path class="tube" d="${d}" fill="none" stroke="rgba(200,225,255,.16)" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${W}" stroke-width="1"/></g>`;
+  let s='';
+  s+=G('Sägekette',150,-70,`<path class="chain" d="M176 75 H392 a19 19 0 0 1 0 38 H176" fill="none" stroke="#2f3337" stroke-width="5" stroke-dasharray="6 3"/>`);
+  s+=G('Schwert',130,45,`<path d="M176 78 H392 a16 16 0 0 1 0 32 H176 Z" fill="#c3c9ce" stroke="#6c747b" stroke-width="2"/><rect x="200" y="90" width="170" height="6" rx="3" fill="#959da4"/>`);
+  if(b){
+    const sp=[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<line x1="100" y1="68" x2="${(100+18*Math.cos(a)).toFixed(1)}" y2="${(68+18*Math.sin(a)).toFixed(1)}" stroke="#aab3ba" stroke-width="2"/>`}).join('');
+    const fins=[...Array(7)].map((_,i)=>`<rect x="124" y="${41+i*7}" width="50" height="3" rx="1.5" fill="#aab3ba"/>`).join('');
+    s+=G('Schwungrad mit Lüfterrad',-75,5,`<g class="spin" style="transform-origin:100px 68px"><circle cx="100" cy="68" r="20" fill="#3a4148" stroke="#cfd5da" stroke-width="1.5"/>${sp}</g><circle cx="100" cy="68" r="4" fill="#cfd5da"/>`);
+    s+=G('Zylinder mit Kolben',30,-25,`<rect x="128" y="38" width="42" height="52" rx="4" fill="#5d666e" stroke="#cfd5da" stroke-width="1.2"/>${fins}<rect x="145" y="29" width="8" height="10" rx="2" fill="#e6e6e6"/><g class="piston"><rect x="138" y="54" width="22" height="14" rx="2" fill="#d9dee2"/><line x1="149" y1="68" x2="149" y2="86" stroke="#d9dee2" stroke-width="3"/></g>`);
+    s+=G('Tank',-45,62,`<rect x="76" y="100" width="58" height="28" rx="6" fill="rgba(255,160,40,.18)" stroke="#f0a43c" stroke-width="1.5"/><rect x="78" y="112" width="54" height="14" rx="4" fill="rgba(255,160,40,.5)"/>`);
+    s+=G('Vergaser',15,62,`<rect x="138" y="94" width="26" height="9" rx="2" fill="#6b7680" stroke="#cfd5da" stroke-width="1"/>`);
+    s+=G('Kupplung und Kettenrad',75,25,`<g class="spin" style="transform-origin:182px 94px"><circle cx="182" cy="94" r="10" fill="#4a5259" stroke="#cfd5da" stroke-width="1.2"/><path d="M182 84 V104 M172 94 H192" stroke="#cfd5da" stroke-width="1.5"/></g>`);
+  }else{
+    let cells='';for(let r=0;r<3;r++)for(let c=0;c<6;c++)cells+=`<circle cx="${89+c*12}" cy="${64+r*13}" r="5.4" fill="#e3e7ea" stroke="#9aa3aa" stroke-width=".8"/>`;
+    s+=G('Akkuzellen',-50,62,`<rect x="80" y="56" width="78" height="42" rx="6" fill="rgba(125,240,160,.06)" stroke="#7df0a0" stroke-width="1.2"/>${cells}<rect x="84" y="69.5" width="70" height="2" fill="#d07a3a"/><rect x="84" y="82.5" width="70" height="2" fill="#d07a3a"/>`);
+    let teeth='';for(let i=0;i<12;i++)teeth+=`<rect x="174" y="80" width="4" height="7" rx="1" fill="#c97a3f" transform="rotate(${i*30} 176 96)"/>`;
+    s+=G('Bürstenloser Motor',70,25,`<circle cx="176" cy="96" r="16" fill="#3a4148" stroke="#cfd5da" stroke-width="1.2"/>${teeth}<g class="spin" style="transform-origin:176px 96px"><circle cx="176" cy="96" r="7" fill="#9aa3aa"/><rect x="175" y="89" width="2" height="6" fill="#24282c"/></g>`);
+    s+=G('Steuerelektronik',0,-45,`<rect x="96" y="36" width="56" height="16" rx="3" fill="#2f6b4a" stroke="#7df0a0" stroke-width=".8"/><rect x="104" y="40" width="10" height="8" fill="#1c1f22"/><rect x="120" y="41" width="16" height="6" fill="#1c1f22"/><rect x="140" y="40" width="6" height="8" fill="#c9a23a"/>`);
+    s+=G('',0,0,`<path class="wire" d="M152 58 C152 50 150 52 148 52" fill="none" stroke="#ff8a3d" stroke-width="2"/><path class="wire" d="M158 80 C168 80 166 96 160 96" fill="none" stroke="#ff8a3d" stroke-width="2"/>`);
+  }
+  s+=G('Hinterer Handgriff',-90,25,tube(P.rear,14));
+  s+=G('Gehäuse',0,-95,`<g class="s"><path d="${P.body}" fill="${y}"/><path d="${P.low}" fill="${dk}"/>${b?`<g fill="${dk}"><rect x="124" y="44" width="54" height="5" rx="2"/><rect x="124" y="54" width="54" height="5" rx="2"/><rect x="124" y="64" width="54" height="5" rx="2"/><rect x="124" y="74" width="54" height="5" rx="2"/></g><circle cx="94" cy="118" r="8" fill="#3a3f44" stroke="${y}" stroke-width="2"/>`:`<rect x="80" y="56" width="78" height="42" rx="8" fill="${dk}"/><g fill="#7df0a0"><circle cx="94" cy="87" r="3"/><circle cx="104" cy="87" r="3"/><circle cx="114" cy="87" r="3"/></g><path d="M144 62 L135 77 H142 L137 92 L151 73 H144 L149 62Z" fill="${y}"/>`}<text x="186" y="125" text-anchor="end" fill="${y}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16">${b?'B 50':'E 40'}</text></g><g class="g"><path d="${P.body}" fill="${F}" stroke="${W}" stroke-width="1.2"/><path d="M68 104 H194" fill="none" stroke="${W}" stroke-width=".8" stroke-dasharray="3 3"/></g>`);
+  if(b)s+=G('Starterseil',-95,-60,`<g class="s"><path d="M76 46 L58 34" stroke="${dk}" stroke-width="3"/><rect x="38" y="26" width="26" height="10" rx="5" fill="${dk}"/></g><g class="g"><path d="M76 46 L58 34" stroke="${W}" stroke-width="1"/><rect x="38" y="26" width="26" height="10" rx="5" fill="${F}" stroke="${W}"/></g>`);
+  s+=G('Vorderer Handgriff',-10,-135,tube(P.top,10));
+  s+=G('Handschutz mit Kettenbremse',75,-105,`<g class="s"><path d="${P.guard}" fill="${dk}"/></g><g class="g"><path d="${P.guard}" fill="${F}" stroke="${W}" stroke-width="1"/></g>`);
+  return `<svg class="sx" viewBox="${o.vb||'0 0 420 170'}" aria-hidden="true">${s}${o.flows||''}</svg>`;
+}
+const pct=(x,y)=>`left:${(x/4.2).toFixed(2)}%;top:${(y/1.7).toFixed(2)}%`;
+
+/* 4A Röntgen-Streifen */
+safe(()=>{
+  const sec=$('#v4a'),st=$('#s4a'),ws=$$('.sxw',st),band=$('.xband',st),mp=$('.mp',st),card=$('.cta',st);
+  const TX={b:['Unter der Haube der Benzin-Säge','Schwungrad mit Lüfterrad, Zylinder mit Kolben, Tank und Kupplung. Im Streifen laufen sie so, wie sie beim Sägen arbeiten.'],e:['Unter der Haube der Akku-Säge','Akkuzellen, Steuerelektronik und ein bürstenloser Motor. Die orangen Leitungen zeigen, wie die Energie fließt.']};
+  let m='b',auto=true,vis=false,t0=performance.now(),rt;
+  function render(){ws.forEach(w=>w.innerHTML=sawX(m))}
+  function setBand(y){const H=st.clientHeight,h=H*.36,t=Math.max(0,y-h/2),bt=Math.max(0,H-y-h/2);band.style.clipPath=`inset(${t}px 0 ${bt}px 0)`}
+  function loop(){if(!auto||!vis)return;setBand(st.clientHeight*(.5+.3*Math.sin((performance.now()-t0)/1300)));requestAnimationFrame(loop)}
+  const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&auto)requestAnimationFrame(loop)});io.observe(st);
+  function move(e){if(e.pointerType!=='mouse'&&!e.buttons)return;const p=posIn(st,e);auto=false;clearTimeout(rt);setBand(p.y);mp.style.display='flex';mp.style.transform=`translate(${p.x-19}px,${p.y-19}px)`}
+  st.addEventListener('pointermove',e=>{if(e.target.closest('.cta')){mp.style.display='none';return}move(e)});
+  st.addEventListener('pointerdown',e=>{if(!e.target.closest('.cta'))move(e)});
+  st.addEventListener('pointerleave',()=>{mp.style.display='none';clearTimeout(rt);rt=setTimeout(()=>{auto=true;t0=performance.now();requestAnimationFrame(loop)},1500)});
+  st.addEventListener('click',e=>{if(e.target.closest('.cta'))return;$('b',card).textContent=TX[m][0];$('span',card).textContent=TX[m][1];card.hidden=false});
+  $('.cl',card).onclick=()=>{card.hidden=true};
+  seg(sec,v=>{m=v;render();card.hidden=true});render();
+});
+
+/* 4B Gläsernes Modell */
+safe(()=>{
+  const sec=$('#v4b'),st=$('#s4b'),w=$('.sxw',st),r=$('#xr'),go=$('.go',sec);
+  const L={b:[[100,68,'Schwungrad mit Lüfterrad',0],[149,40,'Zylinder mit Kolben',0],[104,118,'Tank',1],[182,94,'Kupplung',1],[151,99,'Vergaser',1]],e:[[119,77,'Akkuzellen',1],[176,96,'Bürstenloser Motor',1],[124,44,'Steuerelektronik',0]]};
+  let m='b';
+  function set(t,anim){w.classList.toggle('tt',!!anim);w.style.setProperty('--t',t);w.classList.toggle('lab-on',t>.6);w.classList.toggle('run',t>.5);go.textContent=t>.5?'Hülle zeigen':'Durchleuchten'}
+  function render(){w.innerHTML=sawX(m)+L[m].map(([x,y,t,d])=>`<div class="lab${d?' d':''}" style="${pct(x,y)}"><b></b><span>${t}</span></div>`).join('');set(+r.value/100,false)}
+  r.addEventListener('input',()=>set(r.value/100,false));
+  go.onclick=()=>{const t=+r.value>50?0:1;r.value=t*100;set(t,true)};
+  seg(sec,v=>{m=v;render()});render();
+});
+
+/* 4C Startknopf */
+safe(()=>{
+  const sec=$('#v4c'),st=$('#s4c'),w=$('.sxw',st),btn=$('.pwr button',st),lbl=$('.pwr span',st),card=$('.cta',st);
+  const H={b:[[300,94,'Schwert und Kette','Für Stämme im Wald und dicke Äste.'],[203,45,'Kettenbremse','Der Handschutz löst die Bremse aus und stoppt die Kette.'],[150,62,'Motor','Zweitaktmotor mit luftgekühltem Zylinder.']],
+           e:[[300,94,'Schwert und Kette','Für Äste, Obstbäume und Kaminholz.'],[119,77,'Akku','Wechselakku: laden, einsetzen, weitersägen.'],[203,45,'Kettenbremse','Der Handschutz löst die Bremse aus und stoppt die Kette.']]};
+  let m='b',on=false,tm=[];
+  function render(){w.innerHTML=sawX(m)+H[m].map(([x,y,t],i)=>`<button class="hsm" data-i="${i}" style="${pct(x,y)}"><i>→</i>${t}</button>`).join('');
+    $$('.hsm',w).forEach(b=>b.onclick=()=>{const h=H[m][b.dataset.i];$('b',card).textContent=h[2];$('span',card).textContent=h[3];card.hidden=false})}
+  function power(v){on=v;tm.forEach(clearTimeout);tm=[];btn.setAttribute('aria-pressed',on);st.classList.toggle('lit',on);st.classList.remove('ready');card.hidden=true;lbl.textContent=on?'Ausschalten':'Drücken';
+    if(on){A.ensure();w.classList.add('run');let k=0;const iv=setInterval(()=>{A.set(.9-k*.04,m);if(++k>18)clearInterval(iv)},70);tm.push(setTimeout(()=>w.classList.remove('run'),1600),setTimeout(()=>st.classList.add('ready'),1300))}else w.classList.remove('run')}
+  btn.onclick=()=>power(!on);$('.cl',card).onclick=()=>{card.hidden=true};
+  seg(sec,v=>{m=v;render();power(false)});render();
+});
+
+/* 4D Hotspots mit Zoom */
+safe(()=>{
+  const sec=$('#v4d'),st=$('#s4d'),zw=$('.zw',st),w=$('.sxw',zw),sp=$('.sp',st),cb=$('.closeb',st);
+  const OIL={id:'oil',x:300,y:94,l:'Kettenschmierung',t:'Ölfluss am Schwert',p:'Eine Ölpumpe fördert Haftöl in die Führungsnut des Schwerts. Die Kette nimmt es mit und läuft über die ganze Länge geschmiert.',x2:false,f:'<path d="M186 86 H392" stroke="#ffb020" stroke-width="3"/><path d="M392 102 H186" stroke="#ffb020" stroke-width="3"/>'};
+  const BRK={id:'brk',x:203,y:40,l:'Kettenbremse',t:'Kettenbremse',p:'Schlägt die Säge zurück, trifft die Hand auf den Handschutz. Die Kettenbremse stoppt die Kette dann sofort.',x2:false,f:'<path d="M222 8 A40 40 0 0 1 228 60" stroke="#ff5a2a" stroke-width="3"/><path d="M228 60 l-8 -2 m8 2 l2 -8" stroke="#ff5a2a" stroke-width="3" style="animation:none"/>'};
+  const HS={b:[{id:'cool',x:150,y:62,l:'Kühlung',t:'Kühlluft am Zylinder',p:'Das Lüfterrad am Schwungrad drückt Luft über die Rippen des Zylinders. So bleibt der Motor auch bei langer Arbeit auf Temperatur.',x2:true,f:'<path d="M84 50 C110 30 120 42 178 40" stroke="#ffb020" stroke-width="3"/><path d="M84 66 C112 56 130 60 180 58" stroke="#ffb020" stroke-width="3"/><path d="M84 82 C112 80 130 78 180 76" stroke="#ffb020" stroke-width="3"/>'},
+      {id:'start',x:50,y:31,l:'Start',t:'Starterseil',p:'Ein kurzer Zug am Starterseil dreht das Schwungrad und bringt den Motor in Gang.',x2:true,f:'<path d="M52 31 L100 68" stroke="#ffb020" stroke-width="3"/><path d="M100 44 A24 24 0 1 1 76 68" stroke="#ffb020" stroke-width="3"/>'},OIL,BRK],
+           e:[{id:'en',x:119,y:77,l:'Energiefluss',t:'Vom Akku zum Motor',p:'Der Akku liefert Strom an die Steuerelektronik. Sie regelt, wie viel davon beim Motor ankommt, je nachdem wie weit der Gashebel gedrückt ist.',x2:true,f:'<path d="M119 70 C119 58 122 52 124 48" stroke="#ffb020" stroke-width="3"/><path d="M152 44 C192 44 198 70 180 80" stroke="#ffb020" stroke-width="3"/><path d="M152 80 C162 82 164 88 166 92" stroke="#ffb020" stroke-width="3"/>'},
+      {id:'mot',x:176,y:96,l:'Motor',t:'Bürstenloser Motor',p:'Ein bürstenloser Motor arbeitet ohne Schleifkontakte. Das macht ihn leise und wartungsarm.',x2:true,f:'<circle cx="176" cy="96" r="24" stroke="#ffb020" stroke-width="3"/>'},OIL,BRK]};
+  let m='b',cur=null;
+  function close(){cur=null;zw.style.transform='';st.classList.remove('zoom');w.style.setProperty('--t',0);w.classList.remove('run');$$('.flow',w).forEach(f=>f.classList.remove('on'))}
+  function open(h){cur=h;const W=st.clientWidth,H=st.clientHeight,mob=W<760,s=mob?2:2.4,hx=h.x/420*w.clientWidth,hy=h.y/170*w.clientHeight;
+    const tx=(mob?W/2:W*.3)-zw.offsetLeft-hx*s,ty=(mob?H*.27:H*.5)-zw.offsetTop-hy*s;
+    zw.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;st.classList.add('zoom');w.style.setProperty('--t',h.x2?1:0);w.classList.add('run');
+    $$('.flow',w).forEach(f=>f.classList.toggle('on',f.dataset.h===h.id));$('h4',sp).textContent=h.t;$('p',sp).textContent=h.p;setTimeout(()=>cb.focus({preventScroll:true}),60)}
+  function render(){close();w.innerHTML=sawX(m,{flows:HS[m].map(h=>`<g class="flow" data-h="${h.id}">${h.f}</g>`).join('')})+HS[m].map((h,i)=>`<button class="hs" data-i="${i}" style="${pct(h.x,h.y)}" aria-label="${h.l}"><span class="lb">${h.l}</span></button>`).join('');
+    $$('.hs',w).forEach(b=>b.onclick=()=>open(HS[m][b.dataset.i]))}
+  cb.onclick=close;st.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  seg(sec,v=>{m=v;render()});render();onWidth(st,()=>{if(cur)open(cur)});
+});
+
+/* 5A Jahresringe */
+safe(()=>{
+  const sec=$('#s5a'),svg=$('svg.r',sec),txt=$('.txt',sec),yr=$('.yr',sec),[sl,sr]=$$('.rsaw',sec),hd=$('header');
+  const N=26,R0=10,DR=9.2,r=rng(21);let s='<circle class="core" cx="0" cy="0" r="0" fill="#e6c08a"/>';
+  for(let i=0;i<N;i++){const R=R0+i*DR;let d='';for(let k=0;k<=72;k++){const a=k/72*Math.PI*2,rr=R+Math.sin(a*3+i)*1.6*(i/N)+Math.sin(a*7+i*2)*.9;d+=(k?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr).toFixed(1)}
+    s+=`<path class="ring" d="${d}Z" fill="none" stroke="${i%2?'#b07a44':'#c99560'}" stroke-width="${(2+r()*3).toFixed(1)}" opacity="0"/>`}
+  s+=`<circle class="bark" r="${R0+N*DR+6}" fill="none" stroke="#3c2617" stroke-width="18" opacity="0"/>`;svg.innerHTML=s;
+  const rings=$$('.ring',svg),core=$('.core',svg),bark=$('.bark',svg);
+  const T=[[0,'Jeder Ring ist ein Jahr.'],[.14,'Aus einem Setzling wird langsam ein Stamm.'],[.3,'Sommer für Sommer, Winter für Winter.'],[.46,'Jahrzehnte später ist er bereit für den Kamin.'],[.62,'Für den dicken Stamm im Wald: die Benzin-Kettensäge B 50.'],[.8,'Für den Obstbaum im Garten: die Akku-Kettensäge E 40.']];
+  txt.insertAdjacentHTML('beforeend',T.map(t=>`<p>${t[1]}</p>`).join(''));const ps=$$('p',txt);
+  sl.innerHTML=saw('b');sr.innerHTML=saw('e');let q=false;
+  function upd(){q=false;const hh=hd.offsetHeight,rc=sec.getBoundingClientRect(),tot=sec.offsetHeight-(innerHeight-hh),p=Math.min(1,Math.max(0,(hh-rc.top)/tot)),k=Math.min(N,p/.58*N);
+    rings.forEach((g,i)=>g.setAttribute('opacity',i<k?1:0));core.setAttribute('r',k>=1?R0+(Math.ceil(k)-1)*DR+2:0);bark.setAttribute('opacity',p>.58?1:0);
+    yr.textContent='Jahr '+Math.round(Math.min(1,p/.58)*80);let a=0;T.forEach((t,i)=>{if(p>=t[0])a=i});ps.forEach((e,i)=>e.classList.toggle('on',i===a));
+    sl.classList.toggle('on',p>=.62);sr.classList.toggle('on',p>=.8)}
+  addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});upd();
+});
+
+/* 5B Explosionszeichnung */
+safe(()=>{
+  const sec=$('#v5b'),st=$('#s5b'),host=$('.sxh',st),r=$('#exr');let m='b',ps=[];
+  function set(){const v=r.value/100,e=v*v*(3-2*v),svg=$('svg',host);svg.style.setProperty('--t',(e*.85).toFixed(3));svg.classList.toggle('run',v>.95);
+    ps.forEach(p=>{p.g.setAttribute('transform',`translate(${(p.dx*e).toFixed(1)} ${(p.dy*e).toFixed(1)})`);if(p.t){p.t.setAttribute('x',(p.cx+p.dx*e).toFixed(1));p.t.setAttribute('y',(p.ty+p.dy*e).toFixed(1));p.t.setAttribute('opacity',Math.max(0,(v-.65)/.35).toFixed(2))}})}
+  function render(){host.innerHTML=sawX(m,{vb:'-140 -165 700 400'});const svg=$('svg',host);
+    ps=$$('.p',svg).map(g=>{const bb=g.getBBox(),n=g.dataset.n;let t=null;if(n){t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('text-anchor','middle');t.textContent=n;svg.appendChild(t)}return{g,dx:+g.dataset.dx,dy:+g.dataset.dy,cx:bb.x+bb.width/2,ty:bb.y-6,t}});set()}
+  r.addEventListener('input',set);seg(sec,v=>{m=v;render()});render();
+});
+
+/* 5C Baum fällen */
+safe(()=>{
+  const st=$('#s5c'),svg=$('svg',st),act=$('.act',st),pill=$('.pill',st),card=$('.cta',st),dirs=$$('.dirs button',st);
+  const r=rng(4);let bg='';for(let i=0;i<24;i++){const x=(r()*900-50).toFixed(0),h=60+r()*100;bg+=`<polygon points="${x},${(330-h).toFixed(0)} ${(x-h*.22).toFixed(0)},330 ${(+x+h*.22).toFixed(0)},330" fill="#6f8f7a" opacity="${(.3+r()*.35).toFixed(2)}"/>`}
+  svg.innerHTML=`${bg}<rect x="-400" y="330" width="1600" height="200" fill="#7a8f4e"/><rect x="-400" y="330" width="1600" height="6" fill="#5f7640"/>
+<g class="hut" style="transform-origin:190px 338px;transition:transform .25s cubic-bezier(.5,2,.5,1)"><rect x="140" y="282" width="100" height="56" fill="#8a5a32"/><polygon points="130,284 190,244 250,284" fill="#5b3b26"/><rect x="180" y="304" width="22" height="34" fill="#3c2617"/><rect x="150" y="296" width="18" height="14" fill="#cfe6ef"/></g>
+<text x="680" y="372" text-anchor="middle" font-size="16" font-weight="600" fill="#2b3a1c" font-family="Barlow,sans-serif">Freie Fläche</text>
+<g class="arrow" opacity="0"><path d="M430 352 H540" stroke="#111" stroke-width="4" stroke-dasharray="10 8"/><path d="M540 343 L558 352 L540 361 Z" fill="#111"/></g>
+<g class="tree"><rect x="380" y="110" width="40" height="228" fill="#6b4428"/><path d="M388 130 V330 M398 120 V330 M410 140 V330" stroke="#4b2f1a" stroke-width="2" opacity=".5"/><g fill="#3f6b3a"><circle cx="400" cy="95" r="58"/><circle cx="358" cy="130" r="40"/><circle cx="442" cy="128" r="42"/><circle cx="400" cy="48" r="40"/></g><g fill="#4f7d45"><circle cx="420" cy="80" r="30"/><circle cx="372" cy="100" r="26"/></g><polygon class="notch" points="0,0" fill="#ecd0a0"/><rect class="bc" x="0" y="321" width="0" height="3" fill="#1a0d04"/></g>`;
+  const tree=$('.tree',svg),hut=$('.hut',svg),notch=$('.notch',svg),bc=$('.bc',svg),arrow=$('.arrow',svg);
+  let dir=0,step=0,prog=0,hold=false,run=false;
+  const nP=k=>{const e=dir>0?420:380,i=e-dir*16*k;return `${e},${320-20*k} ${i},320 ${e},320`};
+  function setBC(){const w=18*prog;bc.setAttribute('x',dir>0?380:420-w);bc.setAttribute('width',w)}
+  function reset(){dir=0;step=0;prog=0;hold=false;tree.removeAttribute('transform');hut.style.transform='';notch.setAttribute('points','0,0');bc.setAttribute('width',0);arrow.setAttribute('opacity',0);
+    dirs.forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false});act.disabled=true;act.textContent='Fallkerb sägen';pill.textContent='1. Fallrichtung wählen';card.hidden=true}
+  dirs.forEach(b=>b.onclick=()=>{if(step>1)return;dir=+b.dataset.d;dirs.forEach(x=>x.setAttribute('aria-pressed',x===b));arrow.setAttribute('opacity',1);arrow.setAttribute('transform',dir<0?'translate(800 0) scale(-1 1)':'');
+    step=1;act.disabled=false;pill.textContent='2. Fallkerb auf der Seite der Fallrichtung sägen'});
+  function fall(){step=3;hold=false;act.disabled=true;A.set(0);const pv=dir>0?401:399,end=dir>0?86:-79,t0=performance.now();
+    const tick=()=>{const k=Math.min(1,(performance.now()-t0)/1300),a=end*k*k;tree.setAttribute('transform',`rotate(${a.toFixed(2)} ${pv} 320)`);
+      if(k<1)requestAnimationFrame(tick);else{if(dir<0)hut.style.transform='scaleY(.55)';
+        $('b',card).textContent=dir>0?'Sauber gefällt.':'Autsch, die Hütte!';
+        $('span',card).textContent=dir>0?'Der Baum liegt in der freien Fläche. Fallkerb in Fallrichtung, Fällschnitt von der Gegenseite, Bruchleiste stehen lassen.':'Vor dem ersten Schnitt immer Fallrichtung und Umgebung prüfen. Mit „Neuer Baum“ geht es noch einmal.';
+        card.hidden=false;step=4;act.disabled=false;act.textContent='Neuer Baum';pill.textContent=dir>0?'Geschafft':'Daneben'}};requestAnimationFrame(tick)}
+  function loop(){if(hold&&step===2){prog=Math.min(1,prog+.012);setBC();A.set(.9,'b');if(prog>=1){fall();run=false;return}requestAnimationFrame(loop)}else run=false}
+  function press(){if(act.disabled)return;
+    if(step===1){step=1.5;A.ensure();dirs.forEach(b=>b.disabled=true);const t0=performance.now();const tick=()=>{const k=Math.min(1,(performance.now()-t0)/700);notch.setAttribute('points',nP(k));A.set(.8,'b');
+      if(k<1)requestAnimationFrame(tick);else{step=2;act.textContent='Fällschnitt: gedrückt halten';pill.textContent='3. Von der Gegenseite fällen, Bruchleiste stehen lassen'}};requestAnimationFrame(tick)}
+    else if(step===2){hold=true;A.ensure();if(!run){run=true;requestAnimationFrame(loop)}}
+    else if(step===4)reset()}
+  act.addEventListener('pointerdown',e=>{e.preventDefault();act.setPointerCapture(e.pointerId);press()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>act.addEventListener(t,()=>{hold=false}));
+  act.addEventListener('contextmenu',e=>e.preventDefault());
+  act.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)press()}});
+  act.addEventListener('keyup',()=>{hold=false});
+  $('#v5c .rst').onclick=reset;reset();
+});
+
+/* 5D Späne formen das Produkt */
+safe(()=>{
+  const sec=$('#v5d'),st=$('#s5d'),cv=$('canvas',st),N=2600,COL=['#e2b77c','#c89458','#f3d6a6','#f5c400'];
+  let c,W=0,H=0,ps=[],m='b',vis=false,run=false,pt=null,started=false;
+  function targets(){const o=document.createElement('canvas');o.width=Math.max(1,W);o.height=Math.max(1,H);const x=o.getContext('2d',{willReadFrequently:true});
+    const sc=Math.min(W*.86/420,H*.6/170),ox=(W-420*sc)/2,oy=H*.08;x.save();x.translate(ox,oy);x.scale(sc,sc);x.fillStyle=x.strokeStyle='#000';x.lineCap='round';
+    x.fill(new Path2D('M176 78 H392 a16 16 0 0 1 0 32 H176 Z'));x.fill(new Path2D('M70 50 Q74 32 98 30 H168 Q192 32 194 56 V118 Q192 134 176 134 H88 Q70 132 68 116 Z'));
+    x.lineWidth=14;x.stroke(new Path2D('M70 70 H34 Q14 70 14 90 V102 Q14 124 36 124 H72'));x.lineWidth=10;x.stroke(new Path2D('M92 34 Q96 8 128 8 H170 Q188 8 190 30'));x.fill(new Path2D('M197 18 L209 20 L203 76 L192 74 Z'));
+    x.globalCompositeOperation='destination-out';
+    if(m==='b'){for(let i=0;i<4;i++)x.fillRect(124,44+i*10,54,5);x.beginPath();x.arc(94,118,8,0,7);x.fill();x.globalCompositeOperation='source-over';x.lineWidth=3;x.stroke(new Path2D('M76 46 L58 34'));x.fill(new Path2D('M43 26 h16 a5 5 0 0 1 0 10 h-16 a5 5 0 0 1 0 -10z'))}
+    else{x.fill(new Path2D('M144 62 L135 77 H142 L137 92 L151 73 H144 L149 62Z'));x.fillRect(80,56,78,3)}
+    x.restore();x.globalCompositeOperation='source-over';const fs=Math.min(W*.075,56);x.font=`800 ${fs}px "Barlow Condensed",sans-serif`;x.textAlign='center';x.fillStyle='#000';
+    x.fillText(m==='b'?'Benzin-Kettensäge B 50':'Akku-Kettensäge E 40',W/2,oy+170*sc+fs*1.1);
+    const d=x.getImageData(0,0,o.width,o.height).data,pts=[];for(let yy=0;yy<o.height;yy+=3)for(let xx=0;xx<o.width;xx+=3)if(d[(yy*o.width+xx)*4+3]>128)pts.push({x:xx,y:yy});return pts}
+  function assign(){if(!W)return;const pts=targets();if(!pts.length)return;const sh=pts.map((p,i)=>pts[(i*7919)%pts.length]);ps.forEach((p,i)=>{const q=sh[Math.floor(i*sh.length/N)];p.tx=q.x+Math.random()*2-1;p.ty=q.y+Math.random()*2-1})}
+  function init(){ps=[];for(let i=0;i<N;i++)ps.push({x:Math.random()*W,y:H-3-Math.random()*Math.random()*40,vx:0,vy:0,tx:W/2,ty:H/2,d:Math.random()*70,ci:i%COL.length});ps.sort((a,b)=>a.ci-b.ci)}
+  function draw(){c.clearRect(0,0,W,H);let ci=-1;for(const p of ps){if(p.ci!==ci){ci=p.ci;c.fillStyle=COL[ci]}c.fillRect(p.x,p.y,2.2,2.2)}}
+  function tick(){if(!vis){run=false;return}
+    for(const p of ps){if(!started)break;if(p.d>0){p.d--;continue}let ax=(p.tx-p.x)*.012,ay=(p.ty-p.y)*.012;p.vx=(p.vx+ax)*.88;p.vy=(p.vy+ay)*.88;
+      if(pt){const dx=p.x-pt.x,dy=p.y-pt.y,d2=dx*dx+dy*dy;if(d2<6400){const dd=Math.sqrt(d2)||1,f=(6400-d2)/6400*3;p.vx+=dx/dd*f;p.vy+=dy/dd*f}}p.x+=p.vx;p.y+=p.vy}
+    draw();requestAnimationFrame(tick)}
+  const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){started=true;if(!run){run=true;requestAnimationFrame(tick)}}},{threshold:.3});io.observe(st);
+  st.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)pt=posIn(st,e)});st.addEventListener('pointerdown',e=>{pt=posIn(st,e)});
+  st.addEventListener('pointerleave',()=>{pt=null});st.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')pt=null});
+  $('.rst',sec).onclick=()=>{ps.forEach(p=>{p.vx+=Math.random()*40-20;p.vy+=-Math.random()*25})};
+  seg(sec,v=>{m=v;assign()});
+  onWidth(st,()=>{({x:c,w:W,h:H}=fitCanvas(cv));if(!ps.length)init();assign();draw()});
+  document.fonts&&document.fonts.ready.then(assign);
+});
+
+/* 4E Schicht für Schicht */
+safe(()=>{
+  const sec=$('#s4e'),sk=$('.sticky',sec),lt=$('.lt',sec),ls=$('.lsaw',sec),dots=$('.ldots',sec),hd=$('header');
+  const BG=[['#f4f3ef','#111'],['#070707','#f3efe6'],['#dfe5e1','#111'],['#0f1f18','#f3efe6'],['#ffffff','#111'],['#050505','#f3efe6']];
+  const PULL={'Sägekette':[280,-140],'Schwert':[320,180],'Hinterer Handgriff':[-280,60],'Vorderer Handgriff':[-40,-280],'Handschutz mit Kettenbremse':[220,-260],'Starterseil':[-280,-200],'Gehäuse':[0,-340]};
+  const S={b:[['Benzin-Kettensäge B 50','Schicht für Schicht in die Technik. Scrollen Sie weiter.',[]],
+              ['Die Kette','Scharfe Zähne, die sich durchs Holz fressen. Das Öl aus der Schwertnut hält sie geschmeidig.',['Sägekette']],
+              ['Das Schwert','Es führt die Kette und bestimmt, wie dick der Stamm sein darf.',['Schwert']],
+              ['Griffe und Kettenbremse','Zwei Hände, sicherer Stand. Der Handschutz löst die Kettenbremse aus.',['Hinterer Handgriff','Vorderer Handgriff','Handschutz mit Kettenbremse','Starterseil']],
+              ['Das Gehäuse','Es schützt den Motor vor Spänen, Regen und Stößen. Nehmen wir es ab.',['Gehäuse']],
+              ['Das Herz','Zylinder, Kolben, Schwungrad und Tank: der Zweitaktmotor, der im Wald den Ton angibt.',[]]],
+           e:[['Akku-Kettensäge E 40','Schicht für Schicht in die Technik. Scrollen Sie weiter.',[]],
+              ['Die Kette','Scharfe Zähne, die sich durchs Holz fressen. Das Öl aus der Schwertnut hält sie geschmeidig.',['Sägekette']],
+              ['Das Schwert','Es führt die Kette und bestimmt, wie dick der Ast sein darf.',['Schwert']],
+              ['Griffe und Kettenbremse','Zwei Hände, sicherer Stand. Der Handschutz löst die Kettenbremse aus.',['Hinterer Handgriff','Vorderer Handgriff','Handschutz mit Kettenbremse']],
+              ['Das Gehäuse','Es schützt Akku und Elektronik vor Spänen und Regen. Nehmen wir es ab.',['Gehäuse']],
+              ['Das Herz','Akkuzellen, Steuerelektronik und ein bürstenloser Motor. Leise, sauber, sofort da.',[]]]};
+  const n=S.b.length;sec.style.height=(n*90+60)+'vh';dots.innerHTML='<i></i>'.repeat(n);
+  let m='b',cur=-1,q=false;
+  function render(){lt.innerHTML=S[m].map((s,i)=>`<div class="blk"><small>Schicht ${i+1} von ${n}</small><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');ls.innerHTML=sawX(m);cur=-1;upd()}
+  function apply(st){const off=new Set(S[m].slice(0,st+1).flatMap(s=>s[2]));
+    $$('.p',ls).forEach(g=>{const v=PULL[g.dataset.n],o=v&&off.has(g.dataset.n);g.classList.toggle('off',!!o);g.style.transform=o?`translate(${v[0]}px,${v[1]}px) rotate(${v[0]>0?8:-8}deg)`:''});
+    const [bg,ink]=BG[st%BG.length];sk.style.background=bg;sk.style.color=ink;
+    $$('.blk',lt).forEach((b,i)=>b.classList.toggle('on',i===st));$$('i',dots).forEach((d,i)=>d.classList.toggle('on',i===st));ls.classList.toggle('run',st===n-1);ls.classList.toggle('zin',st>=n-2)}
+  function upd(){q=false;const hh=hd.offsetHeight,rc=sec.getBoundingClientRect(),tot=sec.offsetHeight-(innerHeight-hh),p=Math.min(.999,Math.max(0,(hh-rc.top)/tot)),st=Math.floor(p*n);if(st!==cur){cur=st;apply(st)}}
+  addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});
+  seg(sec,v=>{m=v;render()});render();
+});
+
+/* 4F Modellwechsel per Schnitt */
+safe(()=>{
+  const sec=$('#v4f'),st=$('#s4f'),under=$('.under',st),hs=$$('.half2',st),vk=$('.vk',st),cs=$('.csaw',st),btn=$('.swb',st),D=Dust($('canvas.dust',st));
+  const CW=230,s=CW/420,OX=SAW_TIP[0]*s,OY=SAW_TIP[1]*s;cs.style.transformOrigin=`${OX}px ${OY}px`;
+  let cur='b',dirn='v',busy=false;
+  const wrapP=m=>`<div class="open" style="display:grid">${panel(m)}</div>`;
+  function show(){under.innerHTML='';hs.forEach(h=>{h.style.transition='none';h.innerHTML=wrapP(cur);void h.offsetWidth;h.style.transition=''});st.classList.remove('split');vk.style.height=vk.style.width='';cs.style.opacity=0;
+    btn.textContent=cur==='b'?'Zum Akku-Modell wechseln':'Zum Benzin-Modell wechseln';btn.disabled=false}
+  function go(){if(busy)return;busy=true;btn.disabled=true;const nx=cur==='b'?'e':'b';under.innerHTML=wrapP(nx);cs.innerHTML=saw(nx);A.ensure();
+    const W=st.clientWidth,H=st.clientHeight,v=dirn==='v',L=v?H:W,t0=performance.now(),dur=RM?400:1300;cs.style.opacity=1;cs.classList.add('run');
+    const tick=()=>{const k=Math.min(1,(performance.now()-t0)/dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2,pos=-40+(L+80)*e;
+      if(v){cs.style.transform=`translate(${W/2-OX}px,${pos-OY}px) rotate(90deg)`;vk.style.height=Math.max(0,pos)+'px';if(pos>0&&pos<H)D.spawn(W/2,pos,0,-1,4,CHIPS[nx])}
+      else{cs.style.transform=`translate(${pos-OX}px,${H/2-OY}px) rotate(4deg)`;vk.style.width=Math.max(0,pos)+'px';if(pos>0&&pos<W)D.spawn(pos,H/2,1,.3,4,CHIPS[nx])}
+      A.set(.85,nx);
+      if(k<1)requestAnimationFrame(tick);else{cs.classList.remove('run');cs.style.opacity=0;st.classList.add('split');
+        setTimeout(()=>{cur=nx;hs.forEach(h=>{h.style.transition='none'});st.classList.remove('split');hs.forEach(h=>{h.innerHTML=wrapP(cur);void h.offsetWidth;h.style.transition=''});under.innerHTML='';vk.style.height=vk.style.width='';busy=false;
+          btn.textContent=cur==='b'?'Zum Akku-Modell wechseln':'Zum Benzin-Modell wechseln';btn.disabled=false},1050)}};
+    requestAnimationFrame(tick)}
+  btn.onclick=go;
+  seg(sec,v=>{if(busy)return;dirn=v;st.classList.toggle('v',v==='v');st.classList.toggle('h',v==='h');show()});
+  onWidth(st,()=>D.size());show();
+});
+
+/* 6A Teile-Galerie */
+safe(()=>{
+  const sec=$('#v6a'),g=$('.parts',sec),dk='#24282c',y='#f5c400';
+  const chain=()=>{let s='';const N=24;for(let i=0;i<N;i++){const t=i/N*2*Math.PI,x=100+80*Math.cos(t),yy=70+34*Math.sin(t),a=Math.atan2(34*Math.cos(t),-80*Math.sin(t))*180/Math.PI;
+    s+=`<g transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) rotate(${a.toFixed(1)})"><rect x="-6.5" y="-3.5" width="13" height="7" rx="3" fill="${i%2?'#8d959c':'#c3c9ce'}" stroke="#4a5259" stroke-width=".8"/>${i%4===0?'<path d="M-4 3.5 L2 10 L5 3.5Z" fill="#dfe4e8" stroke="#4a5259" stroke-width=".6"/>':''}<circle cx="-4" cy="0" r="1.2" fill="#4a5259"/><circle cx="4" cy="0" r="1.2" fill="#4a5259"/></g>`}return `<g class="spin" style="transform-origin:100px 70px;animation-duration:9s">${s}</g>`};
+  const nose=()=>[...Array(10)].map((_,i)=>`<rect x="166" y="60" width="4" height="5" fill="#6c747b" transform="rotate(${i*36} 168 72)"/>`).join('');
+  const P=[
+    {m:'x',c:'Sägekette',h:'Zahn um Zahn',t:'Schneidezähne, Treibglieder und Verbindungsglieder laufen rundum über Schwert und Kettenrad.',s:chain()},
+    {m:'x',c:'Schwert',h:'Die lange Führung',t:'Führt die Kette in einer Nut und bestimmt, wie dick das Holz sein darf.',s:`<g transform="rotate(-10 100 70)"><path d="M20 58 H168 a14 14 0 0 1 0 28 H20 Z" fill="#c3c9ce" stroke="#6c747b" stroke-width="1.5"/><rect x="34" y="69" width="120" height="6" rx="3" fill="#959da4"/><g class="spin" style="transform-origin:168px 72px">${nose()}<circle cx="168" cy="72" r="8" fill="#9aa3aa" stroke="#6c747b"/></g><circle cx="44" cy="72" r="3" fill="#6c747b"/><circle cx="58" cy="72" r="3" fill="#6c747b"/><rect x="20" y="62" width="10" height="20" fill="#8d959c"/></g>`},
+    {m:'x',c:'Handschutz',h:'Sicherheit vor der Hand',t:'Trifft die Hand bei einem Rückschlag auf den Handschutz, löst er die Kettenbremse aus.',s:`<path d="M70 118 C58 74 78 30 122 20 L138 30 C102 42 88 74 94 116 Z" fill="${dk}"/><path d="M122 20 L138 30" stroke="${y}" stroke-width="4" stroke-linecap="round"/><rect x="84" y="112" width="26" height="14" rx="3" fill="#3a3f44"/><circle cx="97" cy="119" r="3" fill="${y}"/>`},
+    {m:'b',c:'Zylinder und Kolben',h:'Das schlagende Herz',t:'Hier verbrennt das Gemisch. Die Rippen geben die Wärme an die Kühlluft ab.',s:`<rect x="70" y="36" width="60" height="66" rx="6" fill="#5d666e"/>${[...Array(8)].map((_,i)=>`<rect x="58" y="${39+i*8}" width="84" height="4" rx="2" fill="#aab3ba"/>`).join('')}<rect x="92" y="20" width="16" height="18" rx="3" fill="#e6e6e6"/><rect x="96" y="10" width="8" height="12" fill="#9aa3aa"/><g class="pis"><rect x="80" y="98" width="40" height="22" rx="3" fill="#d9dee2" stroke="#9aa3aa"/><rect x="80" y="102" width="40" height="2" fill="#9aa3aa"/><rect x="80" y="107" width="40" height="2" fill="#9aa3aa"/><rect x="96" y="118" width="8" height="16" fill="#cfd5da"/></g>`},
+    {m:'b',c:'Schwungrad',h:'Wind für den Motor',t:'Das Schwungrad hält den Motor in Schwung, seine Schaufeln blasen Kühlluft über den Zylinder.',s:`<g class="spin" style="transform-origin:100px 70px"><circle cx="100" cy="70" r="52" fill="#3a4148" stroke="#cfd5da" stroke-width="2"/>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6,b=a+.5;return `<path d="M${(100+16*Math.cos(a)).toFixed(1)} ${(70+16*Math.sin(a)).toFixed(1)} Q${(100+34*Math.cos(a+.15)).toFixed(1)} ${(70+34*Math.sin(a+.15)).toFixed(1)} ${(100+48*Math.cos(b)).toFixed(1)} ${(70+48*Math.sin(b)).toFixed(1)}" stroke="#aab3ba" stroke-width="4" fill="none" stroke-linecap="round"/>`}).join('')}<rect x="92" y="18" width="16" height="7" fill="#c9a23a"/><rect x="92" y="115" width="16" height="7" fill="#c9a23a"/></g><circle cx="100" cy="70" r="10" fill="#cfd5da"/><circle cx="100" cy="70" r="4" fill="#5d666e"/>`},
+    {m:'b',c:'Tank',h:'Ausdauer im Wald',t:'Der Tank hält das Benzin-Öl-Gemisch für lange Einsätze fern von jeder Steckdose.',s:`<defs><clipPath id="tk"><path d="M52 52 Q52 36 68 36 H138 Q154 36 154 52 V106 Q154 120 138 120 H68 Q52 120 52 106 Z"/></clipPath></defs><path d="M52 52 Q52 36 68 36 H138 Q154 36 154 52 V106 Q154 120 138 120 H68 Q52 120 52 106 Z" fill="rgba(255,170,60,.2)"/><g clip-path="url(#tk)"><path class="wave" d="M40 80 Q58 72 76 80 T112 80 T148 80 T184 80 V130 H40Z" fill="rgba(240,150,40,.65)"/></g><path d="M52 52 Q52 36 68 36 H138 Q154 36 154 52 V106 Q154 120 138 120 H68 Q52 120 52 106 Z" fill="none" stroke="#e8973a" stroke-width="2.5"/><rect x="124" y="22" width="24" height="15" rx="3" fill="${dk}"/><path d="M64 46 H104" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>`},
+    {m:'b',c:'Vergaser',h:'Die richtige Mischung',t:'Der Vergaser mischt Luft und Kraftstoff, der Gashebel bestimmt wie viel davon in den Motor kommt.',s:`<rect x="58" y="44" width="84" height="54" rx="6" fill="#8d959c" stroke="#5d666e" stroke-width="1.5"/><circle cx="100" cy="71" r="18" fill="#3a4148" stroke="#cfd5da" stroke-width="3"/><g class="spin" style="transform-origin:100px 71px;animation-duration:2.4s"><rect x="84" y="69" width="32" height="4" fill="#cfd5da"/></g><rect x="138" y="54" width="24" height="8" rx="4" fill="#5d666e"/><path d="M60 92 L42 112" stroke="#c3c9ce" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="54" r="4" fill="#c9a23a"/><circle cx="130" cy="88" r="4" fill="#c9a23a"/>`},
+    {m:'b',c:'Zündkerze',h:'Der erste Funke',t:'Ein kräftiger Funke zwischen den Elektroden entzündet das Gemisch im Zylinder.',s:`<g transform="rotate(-30 100 70)"><rect x="94" y="2" width="12" height="10" rx="2" fill="#9aa3aa"/><path d="M90 12 H110 V52 H90Z" fill="#f2f2ee" stroke="#c8c8c0"/>${[0,1,2,3].map(i=>`<rect x="88" y="${17+i*8}" width="24" height="3" fill="#dcdcd4"/>`).join('')}<path d="M84 52 H116 L118 62 H82Z" fill="#b8bfc5"/><rect x="82" y="62" width="36" height="14" fill="#8d959c"/><rect x="90" y="76" width="20" height="28" fill="#c3c9ce"/>${[0,1,2,3,4,5].map(i=>`<rect x="90" y="${79+i*4}" width="20" height="1.5" fill="#8d959c"/>`).join('')}<path d="M100 104 V116 H110 V111" stroke="#6c747b" stroke-width="3" fill="none"/><path class="spark" d="M104 112 l3 -6 l1 5 l5 -2 l-4 5 l5 2 l-6 1 l1 5 l-4 -4 l-3 4 l0 -5Z" fill="#ffd23a"/></g>`},
+    {m:'b',c:'Starterseil',h:'Ein Zug genügt',t:'Der Seilzug dreht den Motor an. Eine Feder holt das Seil danach wieder ein.',s:`<g class="spin" style="transform-origin:124px 76px;animation-duration:2s"><circle cx="124" cy="76" r="34" fill="${dk}"/><circle cx="124" cy="76" r="26" fill="none" stroke="${y}" stroke-width="2.5"/><circle cx="124" cy="76" r="21" fill="none" stroke="${y}" stroke-width="2.5"/><circle cx="124" cy="76" r="16" fill="none" stroke="${y}" stroke-width="2.5"/></g><circle cx="124" cy="76" r="7" fill="#9aa3aa"/><path d="M98 54 Q70 40 52 44" stroke="${y}" stroke-width="2.5" fill="none"/><rect x="22" y="36" width="34" height="14" rx="7" fill="${dk}" transform="rotate(-8 39 43)"/>`},
+    {m:'e',c:'Akku',h:'Energie zum Wechseln',t:'Einschieben, einrasten, loslegen. Die Ladeanzeige zeigt auf Knopfdruck, wie viel noch drin ist.',s:`<rect x="42" y="38" width="116" height="74" rx="10" fill="${dk}"/><path d="M42 48 Q42 38 52 38 H148 Q158 38 158 48 V62 H42Z" fill="${y}"/><rect x="60" y="26" width="80" height="14" rx="4" fill="#3a3f44"/>${[0,1,2,3].map(i=>`<circle class="${i===3?'blink':''}" cx="${64+i*12}" cy="92" r="4" fill="${i<3?'#7df0a0':'#7df0a0'}"/>`).join('')}<rect x="118" y="84" width="26" height="16" rx="4" fill="#3a3f44"/><path d="M98 66 L90 80 H97 L92 94 L106 76 H99 L104 66Z" fill="${y}" transform="translate(-30 -12) scale(.9)"/><text x="148" y="58" text-anchor="end" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" fill="${dk}">E 40</text>`},
+    {m:'e',c:'Bürstenloser Motor',h:'Kraft ohne Reibung',t:'Ohne Kohlebürsten arbeitet der Motor leise, effizient und nahezu verschleißfrei.',s:`<circle cx="100" cy="70" r="54" fill="#3a4148" stroke="#cfd5da" stroke-width="2"/>${[...Array(12)].map((_,i)=>`<rect x="93" y="22" width="14" height="20" rx="3" fill="#c97a3f" transform="rotate(${i*30} 100 70)"/>`).join('')}<g class="spin" style="transform-origin:100px 70px"><circle cx="100" cy="70" r="24" fill="#9aa3aa"/>${[0,1,2,3].map(i=>`<rect x="96" y="48" width="8" height="10" fill="${dk}" transform="rotate(${i*90} 100 70)"/>`).join('')}</g><circle cx="100" cy="70" r="6" fill="#e6e6e6"/>`},
+    {m:'e',c:'Steuerelektronik',h:'Das Gehirn der Säge',t:'Sie verteilt den Strom aus dem Akku, regelt die Drehzahl und schützt die Zellen.',s:`<rect x="28" y="32" width="144" height="78" rx="6" fill="#2f6b4a" stroke="#7df0a0" stroke-width="1"/><path d="M40 50 H80 V80 H120 M60 96 H150 M130 44 V70 H160" stroke="#c9a23a" stroke-width="2" fill="none"/><rect x="84" y="46" width="34" height="26" rx="2" fill="#1c1f22"/>${[0,1,2,3,4].map(i=>`<rect x="${86+i*6}" y="42" width="2" height="4" fill="#cfd5da"/><rect x="${86+i*6}" y="72" width="2" height="4" fill="#cfd5da"/>`).join('')}${[0,1,2].map(i=>`<circle cx="${46+i*16}" cy="86" r="6" fill="#3a6fb0" stroke="#cfd5da"/>`).join('')}${[0,1,2,3].map(i=>`<rect x="${128+i*9}" y="80" width="6" height="10" fill="#1c1f22"/>`).join('')}<circle class="blink" cx="160" cy="44" r="3" fill="#7df0a0"/>`},
+    {m:'e',c:'Ladegerät',h:'Pause, laden, weiter',t:'Während Sie die Hecke zusammenrechen, lädt der zweite Akku schon wieder auf.',s:`<path d="M40 110 L56 58 H144 L160 110 Z" fill="#3a3f44"/><rect x="40" y="108" width="120" height="10" rx="3" fill="${dk}"/><rect x="66" y="62" width="68" height="16" rx="3" fill="#1c1f22"/><circle class="blink" cx="140" cy="96" r="4" fill="#7df0a0"/><path d="M40 114 C18 114 24 88 8 96" stroke="${dk}" stroke-width="4" fill="none"/><path d="M98 84 L92 94 H97 L94 102 L104 90 H99 L102 84Z" fill="${y}"/>`},
+    {m:'e',c:'Akkuzelle',h:'Klein, aber stark',t:'Viele Lithium-Ionen-Zellen zusammen ergeben den Akku. Jede einzelne wird von der Elektronik überwacht.',s:`<g transform="rotate(-25 100 70)"><rect x="40" y="52" width="120" height="36" rx="6" fill="#2f6fb0"/><rect x="40" y="52" width="120" height="9" rx="4" fill="#ffffff33"/><rect x="156" y="59" width="10" height="22" rx="3" fill="#c3c9ce"/><rect x="34" y="55" width="8" height="30" rx="3" fill="#9aa3aa"/><text x="100" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="Barlow,sans-serif">3,6 V</text></g>`}
+  ];
+  const rings='<ellipse cx="100" cy="134" rx="74" ry="9" fill="none" stroke="#00000012"/><ellipse cx="100" cy="134" rx="46" ry="5" fill="#00000010"/>';
+  g.innerHTML=P.map(p=>`<article class="pt" data-m="${p.m}" tabindex="0"><div class="scn ${p.m}">${p.m==='b'?trees():p.m==='e'?garden():''}</div><span class="tg">${p.m==='b'?'Benzin':p.m==='e'?'Akku':'Beide Modelle'}</span><div class="art"><svg viewBox="0 0 200 140" aria-hidden="true">${rings}${p.s}</svg></div><p class="cat">${p.c}</p><h4>${p.h}</h4><p class="tx">${p.t}</p><a class="more" href="#top">Erfahren Sie mehr</a><i class="dw"></i></article>`).join('');
+  $$('.pt',g).forEach(t=>{let tm;const arm=()=>{t.classList.add('arm');clearTimeout(tm);tm=setTimeout(()=>t.classList.add('deep'),700)},dis=()=>{clearTimeout(tm);t.classList.remove('arm','deep')};
+    t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')arm()});t.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')dis()});
+    t.addEventListener('focus',arm);t.addEventListener('blur',dis);
+    t.addEventListener('click',e=>{if(e.pointerType==='mouse'||!e.pointerType||t.classList.contains('deep'))return;const on=!t.classList.contains('deep');$$('.pt.deep',g).forEach(x=>{if(x!==t)x.classList.remove('deep','arm')});t.classList.toggle('deep',on)})});
+  /* 6A Klick-Animation */
+  const ov=$('.pov',sec),pp=$('.part',ov),pb=$('.pbg',ov),OD=Dust($('canvas.dust',ov)),SP={b:['#ffd23a','#ff8a3d','#ffffff'],e:['#7df0a0','#c8f7ff','#ffffff'],x:CHIPS.h};
+  let ci=-1,src=null;
+  const tiles=$$('.pt',g);
+  function fill(i){const p=P[i];ci=i;pp.innerHTML=`<svg viewBox="0 0 200 140" aria-hidden="true">${p.s}</svg>`;pb.className='pbg '+p.m;pb.innerHTML=p.m==='b'?trees():p.m==='e'?garden():'';ov.dataset.m=p.m;$('.cat',ov).textContent=p.c;$('h4',ov).textContent=p.h;$('.tx',ov).textContent=p.t}
+  function srcRect(t){const r=$('.art svg',t).getBoundingClientRect(),s=Math.min(r.width/200,r.height/140);return{left:r.left+(r.width-200*s)/2,top:r.top+(r.height-140*s)/2,width:200*s}}
+  function burst(){OD.size();const f=pp.getBoundingClientRect(),cx=f.left+f.width/2,cy=f.top+f.height/2,c=SP[P[ci].m];for(let k=0;k<36;k++){const a=Math.random()*6.28;OD.spawn(cx,cy,Math.cos(a),Math.sin(a),4,c)}}
+  function act(){ov.classList.remove('act');void ov.offsetWidth;ov.classList.add('act');burst();A.ensure();A.set(.7,P[ci].m==='e'?'e':'b')}
+  function open(i,t,e){fill(i);src=t;const r=srcRect(t);ov.style.setProperty('--cx',(e&&e.clientX?e.clientX:r.left+r.width/2)+'px');ov.style.setProperty('--cy',(e&&e.clientY?e.clientY:r.top+r.width*.35)+'px');
+    ov.hidden=false;ov.classList.remove('on','act');document.body.style.overflow='hidden';
+    const f=pp.getBoundingClientRect();pp.style.transition='none';pp.style.transform=`translate(${r.left-f.left}px,${r.top-f.top}px) scale(${r.width/f.width})`;void pp.offsetWidth;
+    requestAnimationFrame(()=>{ov.classList.add('on');pp.style.transition=RM?'none':'transform .9s cubic-bezier(.6,0,.2,1)';pp.style.transform=''});
+    setTimeout(act,RM?50:850);setTimeout(()=>$('.pcl',ov).focus({preventScroll:true}),100)}
+  function close(){if(ov.hidden)return;ov.classList.remove('act');const r=srcRect(src),f=pp.getBoundingClientRect();
+    pp.style.transition=RM?'none':'transform .75s cubic-bezier(.6,0,.2,1)';pp.style.transform=`translate(${r.left-f.left}px,${r.top-f.top}px) scale(${r.width/f.width})`;ov.classList.remove('on');
+    setTimeout(()=>{ov.hidden=true;pp.style.transform='';document.body.style.overflow='';src&&src.focus({preventScroll:true})},RM?0:760)}
+  function next(){const vis=tiles.filter(t=>!t.hidden),k=vis.indexOf(src),nt=vis[(k+1)%vis.length];src=nt;
+    const out=pp.animate([{transform:'none',opacity:1},{transform:'translateX(-140px) rotate(-8deg)',opacity:0}],{duration:RM?1:260,easing:'ease-in'});
+    out.onfinish=()=>{fill(tiles.indexOf(nt));pp.animate([{transform:'translateX(160px) rotate(8deg)',opacity:0},{transform:'none',opacity:1}],{duration:RM?1:420,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=act}}
+  $('.pcl',ov).onclick=close;$('.pnx',ov).onclick=next;
+  ov.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  tiles.forEach((t,i)=>{
+    t.addEventListener('click',e=>{e.preventDefault();if(e.pointerType==='mouse'||!e.pointerType||t.classList.contains('deep'))open(i,t,e)},true);
+    t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();open(i,t,null)}})});
+  const [s1,s2]=$$('.seg',sec);
+  $$('button',s1).forEach(b=>b.onclick=()=>{$$('button',s1).forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.pt',g).forEach(t=>{t.hidden=!(f==='all'||t.dataset.m===f||t.dataset.m==='x')})});
+  $$('button',s2).forEach(b=>b.onclick=()=>{$$('button',s2).forEach(x=>x.setAttribute('aria-pressed',x===b));g.className='parts '+b.dataset.s});
+});
+
+}
+</script>
+</body>
+</html>
