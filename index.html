@@ -384,6 +384,24 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 #s1b .anim>*{opacity:1;transform:none}
 #s1b.open canvas.w{opacity:0}
 @media(max-width:600px){nav{display:none}}
+.ego{height:clamp(460px,74vh,660px);background:#14261b;outline-offset:-3px}
+.ego svg.ev{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ego canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ego .pill{max-width:calc(100% - 220px)}
+.ego .hud{position:absolute;right:14px;top:14px;z-index:4;background:#0d1510cc;border:1px solid #ffffff26;border-radius:12px;padding:10px 14px;min-width:170px;color:#fff;pointer-events:none}
+.ego .hud small{display:block;color:#cfd8d2;font-size:13px;line-height:1.3}
+.ego .hud .rv{font:800 36px/1.05 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ego .hud .bar{height:6px;background:#ffffff22;border-radius:3px;margin:6px 0;overflow:hidden}
+.ego .hud .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.ego .hud .bar.hi i{background:#ff7a45}
+.ego .hit{cursor:pointer}.ego .grip{cursor:grab}.ego .grip.drag{cursor:grabbing}
+.cock{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px}
+.cock .g7{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.cock .g7[hidden]{display:none}
+.cock .lbl{color:var(--mute);font-weight:600}
+.cock .gas{min-height:64px;padding:0 36px;font-size:20px;margin-left:auto;background:var(--acc);color:#111;border-color:var(--acc);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .08s,box-shadow .15s}
+.cock .gas.on{transform:scale(.96);box-shadow:0 0 0 7px #f5c40040}
+@media(max-width:600px){.ego .pill{max-width:calc(100% - 32px)}.ego .hud{top:auto;bottom:12px;right:12px;min-width:0;padding:8px 10px}.ego .hud .rv{font-size:26px}.cock .gas{width:100%;margin-left:0}}
 footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.open .half{transform:none!important;opacity:0}.anim>*{transition:opacity .3s}}
 </style>
@@ -399,6 +417,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
       <a href="#idee4">Vorlagen-Stil</a>
       <a href="#idee5">Neue Ansätze</a>
       <a href="#idee6">Einzelteile</a>
+      <a href="#idee7">Selbst bedienen</a>
     </nav>
     <button id="snd" aria-pressed="false">Ton aus</button>
   </div>
@@ -408,7 +427,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
 <main>
 <section class="intro" id="top">
   <div class="wrap">
-    <h1>Kettensäge zum Anfassen: 22 klickbare Ideen</h1>
+    <h1>Kettensäge zum Anfassen: 23 klickbare Ideen</h1>
     <p>Benzin und Akku bekommen jeweils ihren eigenen Auftritt, ohne Vergleichstabelle. Jede Idee funktioniert mit Maus und Finger. Oben rechts lässt sich der Ton einschalten.</p>
     <small>Produktnamen, Texte und Grafiken sind Platzhalter.</small>
     <div class="toc">
@@ -434,6 +453,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
       <a href="#v5d"><b>5D Späne formen das Produkt</b><span>Partikel bilden die Säge</span></a>
       <a href="#v5e"><b>5E Spuren im Sägemehl</b><span>Späne mit der Maus bewegen</span></a>
       <a href="#v6a"><b>6A Teile-Galerie</b><span>Alle Einzelteile, langer Hover verwandelt</span></a>
+      <a href="#v7a"><b>7A Sound-Test</b><span>Selbst starten, Gas geben, hören</span></a>
     </div>
   </div>
 </section>
@@ -664,6 +684,24 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
   <div class="pov" hidden role="dialog" aria-modal="true" aria-label="Bauteil im Detail"><div class="pbg"></div><canvas class="dust"></canvas><button class="pcl">✕ Schließen</button>
     <div class="pin"><div class="part"></div><div class="ptx"><p class="cat"></p><h4></h4><p class="tx"></p><div class="row"><button class="pnx">Nächstes Teil →</button></div></div></div></div>
   <p class="note"><b>Für die echte Seite:</b> freigestellte Renderings der echten Teile, für den langen Hover je ein kurzes Video oder Foto aus dem Einsatz als Hintergrund.</p>
+</div></section>
+
+<div class="grp" id="idee7"><div class="wrap"><h2>Idee 7: Selbst bedienen</h2><p>Die Säge aus Sicht der Person, die sie in der Hand hält. Selbst starten, Gas geben, sägen und dabei hören, wie jedes Modell klingt.</p></div></div>
+<section class="ex" id="v7a"><div class="wrap">
+  <div class="eh"><div><p class="tag">Version 7A</p><h3>Sound-Test aus der Ego-Perspektive</h3><p class="d">Sie stehen hinter der Säge und schauen über den hinteren Griff auf den Stamm. Beim Benzin-Modell legen Sie den Kombihebel um und ziehen am Starterseil (den Griff links mit der Maus herausziehen). Beim Akku-Modell reicht die Start-Taste im Bedienfeld. Wer Gas hält, lässt die Kette laufen, und die Säge zieht sich ins Holz. Der Ton ist hier von Anfang an eingeschaltet und wird live im Browser erzeugt.</p></div>
+  <div class="ctl"><div class="seg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div></div></div>
+  <div class="stage ego" id="s7a" tabindex="0" aria-label="Kettensäge aus der Ego-Perspektive. Leertaste halten gibt Gas, Taste S startet oder stoppt, Taste Z zieht am Starterseil.">
+    <svg class="ev" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><canvas class="fx"></canvas>
+    <p class="pill" aria-live="polite"></p>
+    <div class="hud" aria-hidden="true"><small>Drehzahl</small><b class="rv">0</b> <small style="display:inline">U/min</small><div class="bar"><i></i></div><small class="cs">Kette steht</small><small class="ct">Scheiben: 0</small></div>
+  </div>
+  <div class="cock">
+    <div class="g7 gb"><span class="lbl">Kombihebel</span><div class="seg lev"><button data-l="stop" aria-pressed="true">0 Aus</button><button data-l="run" aria-pressed="false">I Betrieb</button><button data-l="choke" aria-pressed="false">Kaltstart</button></div><button class="pull">Am Seil ziehen</button></div>
+    <div class="g7 ge" hidden><button class="pwr" aria-pressed="false">Start-Taste</button></div>
+    <button class="mute" aria-pressed="true">Ton an</button>
+    <button class="gas">Gas halten</button>
+  </div>
+  <p class="note"><b>Für die echte Seite:</b> echte Tonaufnahmen beider Motoren (Leerlauf, Vollgas, im Schnitt) statt erzeugtem Klang, dazu ein Foto oder Rendering aus genau dieser Perspektive. Mit Kopfhörern klingt es am besten.</p>
 </div></section>
 
 </main>
@@ -1306,6 +1344,223 @@ safe(()=>{
     const want=cx<W/2?'b':'e';if(want!==model)build(want);
     hint.style.opacity=p<.05?1:0;hint.style.color=cx<W/2?'#fff':'#111'}
   build('e');addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});onWidth(sk,upd);upd();
+});
+
+/* 7A Sound-Test aus der Ego-Perspektive */
+safe(()=>{
+  const sec=$('#v7a'),st=$('#s7a'),svg=$('svg.ev',st),cv=$('canvas.fx',st),pill=$('.pill',st),hud=$('.hud',st),
+    rvEl=$('.rv',hud),barEl=$('.bar',hud),csEl=$('.cs',hud),ctEl=$('.ct',hud),gasB=$('.gas',sec),pullB=$('.pull',sec),pwrB=$('.pwr',sec),muteB=$('.mute',sec),
+    levBs=$$('.lev button',sec),gB=$('.gb',sec),gE=$('.ge',sec);
+  const NS='http://www.w3.org/2000/svg';
+  /* --- Klang --- */
+  const S={c:null,on:true,
+    init(){if(this.c){if(this.c.state==='suspended')this.c.resume();return}
+      const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=this.c=new C();
+      const out=this.out=c.createGain();out.gain.value=this.on?.8:0;const cp=c.createDynamicsCompressor();out.connect(cp);cp.connect(c.destination);
+      const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.nb=nb;
+      const noise=()=>{const s=c.createBufferSource();s.buffer=nb;s.loop=true;s.start();return s};
+      const G=v=>{const g=c.createGain();g.gain.value=v;return g},F=(t,f,q)=>{const b=c.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q||.7;return b},O=(t,f)=>{const o=c.createOscillator();o.type=t;o.frequency.value=f;o.start();return o};
+      /* Zweitakter: Sägezahn + Unterton + gepulstes Rauschen */
+      this.f1=O('sawtooth',48);this.f2=O('square',48);this.f3=O('triangle',24);
+      this.eLP=F('lowpass',600,3);this.eG=G(0);
+      this.f1.connect(G(.45)).connect(this.eLP);this.f3.connect(G(.5)).connect(this.eLP);
+      const am=G(.5),dep=G(.5);this.f2.connect(dep).connect(am.gain);noise().connect(F('bandpass',1300,.8)).connect(am).connect(this.eLP);
+      this.eLP.connect(this.eG).connect(out);
+      /* Elektromotor: Sinus + Oberton */
+      this.m1=O('sine',200);this.m2=O('sawtooth',400);this.mG=G(0);
+      this.m1.connect(G(.7)).connect(this.mG);this.mBP=F('bandpass',900,2);this.m2.connect(G(.25)).connect(this.mBP).connect(this.mG);this.mG.connect(out);
+      /* Kette und Schnitt */
+      this.cHP=F('highpass',3000,.7);this.cG=G(0);noise().connect(this.cHP).connect(this.cG).connect(out);
+      this.kBP=F('bandpass',900,1.3);this.kG=G(0);noise().connect(this.kBP).connect(this.kG).connect(out);
+    },
+    upd(m,R,chain,load,run){const c=this.c;if(!c)return;const t=c.currentTime,k=.035;
+      if(m==='b'&&R>150){const r=R/13000,f=R/60*(1+(Math.random()-.5)*.08*(1-r));
+        this.f1.frequency.setTargetAtTime(f,t,k);this.f2.frequency.setTargetAtTime(f,t,k);this.f3.frequency.setTargetAtTime(f/2,t,k);
+        this.eLP.frequency.setTargetAtTime(380+r*3400-load*500,t,k);this.eG.gain.setTargetAtTime((run?.3:.2)+.26*r,t,k)}
+      else this.eG.gain.setTargetAtTime(0,t,.08);
+      if(m==='e'&&R>60){const r=R/11000,f=160+r*760;this.m1.frequency.setTargetAtTime(f,t,k);this.m2.frequency.setTargetAtTime(f*2,t,k);this.mBP.frequency.setTargetAtTime(f*2.2,t,k);this.mG.gain.setTargetAtTime(.05+.14*r,t,k)}
+      else this.mG.gain.setTargetAtTime(0,t,.06);
+      this.cG.gain.setTargetAtTime(chain*(m==='e'?.12:.07),t,k);this.cHP.frequency.setTargetAtTime(2400+chain*2600,t,k);
+      this.kG.gain.setTargetAtTime(load*.42,t,.05);this.kBP.frequency.setTargetAtTime(700+chain*500,t,.05)},
+    burst(dur,f0,f1,vol,type){const c=this.c;if(!c)return;const t=c.currentTime,s=c.createBufferSource();s.buffer=this.nb;
+      const b=c.createBiquadFilter();b.type=type||'bandpass';b.Q.value=1.2;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+dur);
+      const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+      s.connect(b).connect(g).connect(this.out);s.start(t,Math.random());s.stop(t+dur+.05)},
+    tone(f,dur,vol,type,at=0,f2){const c=this.c;if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';
+      o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(this.out);o.start(t);o.stop(t+dur+.05)},
+    pull(s){this.burst(.42,300,1700,.35*s+.1);for(let i=0;i<4;i++)this.tone(70,.09,.35*s,'triangle',.05+i*.08*(1+i*.15),40)},
+    pop(){this.burst(.35,900,120,.7,'lowpass');this.tone(55,.3,.6,'sawtooth',0,30)},
+    beep(up){this.tone(up?1400:1900,.07,.18);this.tone(up?1900:1300,.08,.18,'sine',.09)},
+    clunk(){this.tone(95,.35,.6,'sine',0,50);this.burst(.3,500,90,.45,'lowpass')},
+    mute(v){this.on=v;if(this.c)this.out.gain.setTargetAtTime(v?.8:0,this.c.currentTime,.05)}};
+
+  /* --- Bild --- */
+  const R0=rng(7);
+  function scene(m){const b=m==='b',r=R0;let t='';
+    for(let i=0;i<22;i++){const x=i*68+r()*40-220,h=120+r()*80,w=14+r()*12;t+=`<rect x="${x}" y="${230-h}" width="${w}" height="${h}" fill="#1a2a1e"/><ellipse cx="${x+w/2}" cy="${230-h}" rx="${40+r()*30}" ry="${55+r()*30}" fill="${['#213b28','#284731','#1b3222'][i%3]}"/>`}
+    let lv='';for(let i=0;i<70;i++){const y=250+r()*390;lv+=`<ellipse cx="${(r()*1400-200).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(2+y/90).toFixed(1)}" ry="${(1+y/200).toFixed(1)}" fill="${['#7a5a2e','#5e4422','#8e6a36'][i%3]}" opacity=".7"/>`}
+    let bk='';for(let i=0;i<18;i++){const y=150+r()*120,x=-60+r()*900;bk+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} h${(30+r()*90).toFixed(0)}" stroke="#3b230f" stroke-width="${(1+r()*2.5).toFixed(1)}" opacity=".7"/>`}
+    let rings='';for(let i=1;i<7;i++)rings+=`<ellipse cx="880" cy="210" rx="${36-i*5}" ry="${70-i*10}" fill="none" stroke="#b98a52" stroke-width="1.4"/>`;
+    const hs=b?'url(#e7hs)':'url(#e7hs)',acc='url(#e7acc)';
+    const top=b?`<path d="M345 470 Q352 382 425 366 L580 366 Q628 376 640 470 Q495 494 345 470 Z" fill="${acc}" stroke="#8a6d00" stroke-width="2"/>
+      ${[0,1,2,3,4,5].map(i=>`<path d="M${418+i*14} 380 L${410+i*16} 430" stroke="#2a2e32" stroke-width="5" stroke-linecap="round"/>`).join('')}
+      <rect x="520" y="384" width="70" height="40" rx="10" fill="#2a2e32"/><circle cx="555" cy="404" r="11" fill="#3b4046"/>
+      <text x="495" y="460" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="#14140f" letter-spacing="2">IHRE MARKE · B 50</text>
+      <ellipse cx="333" cy="560" rx="18" ry="22" fill="#2a2e32"/><ellipse cx="664" cy="520" rx="14" ry="18" fill="#2a2e32"/>
+      <rect class="muf" x="610" y="336" width="48" height="18" rx="5" fill="#3a3f44"/>${[0,1,2,3].map(i=>`<path d="M${618+i*10} 340 v10" stroke="#111" stroke-width="3"/>`).join('')}`
+     :`<path d="M352 480 Q358 384 428 370 L575 370 Q625 380 634 480 Z" fill="#1d2024"/>
+      ${[372,500].map((x,j)=>`<rect x="${x}" y="392" width="112" height="82" rx="10" fill="#30353a" stroke="#15181b" stroke-width="3"/><rect x="${x+8}" y="400" width="96" height="30" rx="6" fill="#3b4147"/><text x="${x+56}" y="421" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16" fill="#e8ecef">${j?'E 40 AKKU':'IHRE MARKE'}</text>
+        ${[0,1,2,3].map(i=>`<rect class="led" x="${x+22+i*18}" y="446" width="13" height="7" rx="2" fill="#3b4147"/>`).join('')}<rect x="${x+40}" y="460" width="32" height="9" rx="4" fill="${acc}"/>`).join('')}
+`;
+    const panel=b?`<rect x="444" y="482" width="112" height="70" rx="16" fill="#121518" stroke="#2a2f34" stroke-width="3"/>
+      <g class="hit levT"><rect x="456" y="498" width="88" height="22" rx="11" fill="#2a2f34"/>
+      <text x="470" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#ff6a55" font-family="Barlow,sans-serif">0</text><text x="500" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#e8ecef" font-family="Barlow,sans-serif">I</text><text x="530" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#8fd3ff" font-family="Barlow,sans-serif">❄</text>
+      <circle class="knob" cx="470" cy="509" r="12" fill="${acc}" stroke="#0007" stroke-width="2"/></g>`
+     :`<rect x="444" y="476" width="112" height="90" rx="16" fill="#121518" stroke="#2a2f34" stroke-width="3"/>
+      <rect x="458" y="488" width="48" height="13" rx="3" fill="none" stroke="#5a6168" stroke-width="2"/><rect x="506" y="492" width="3" height="5" fill="#5a6168"/>
+      ${[0,1,2,3].map(i=>`<rect class="bat" x="${461+i*11}" y="491" width="9" height="7" rx="1" fill="#2c3330"/>`).join('')}
+      <path d="M529 487 v12 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0" stroke="#e0a43a" stroke-width="2" fill="none" class="tmp" opacity=".35"/>
+      <rect x="456" y="512" width="13" height="13" rx="2" fill="none" stroke="#ff4a3a" stroke-width="2" class="wrn" opacity=".25"/>
+      ${[0,1,2].map(i=>`<path class="chev" d="M${476+i*15} 510 l9 8 l-9 8 h8 l9-8 l-9-8 z" fill="#25332a"/>`).join('')}
+      <g class="hit sbtn"><rect x="474" y="536" width="52" height="20" rx="7" fill="${acc}" stroke="#8a6d00"/><path d="M497 541 l6 5 l-6 5" stroke="#14140f" stroke-width="2.4" fill="none"/></g>`;
+    const starter=b?`<path d="M300 430 Q326 420 336 470 L330 540 Q312 540 304 520 Z" fill="#2a2e32"/><line class="cord" x1="316" y1="474" x2="250" y2="470" stroke="#e6e0cf" stroke-width="3"/>
+      <g class="grip" transform="translate(250 470) rotate(-70)"><circle r="40" fill="transparent"/><rect x="-28" y="-9" width="56" height="18" rx="9" fill="#1b1d20" stroke="${acc}" stroke-width="3"/></g>`:'';
+    return`<defs>
+      <linearGradient id="e7sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3528"/><stop offset="1" stop-color="#3a5232"/></linearGradient>
+      <linearGradient id="e7gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f3b24"/><stop offset="1" stop-color="#22170c"/></linearGradient>
+      <linearGradient id="e7log" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06b37"/><stop offset=".45" stop-color="#7a4c24"/><stop offset="1" stop-color="#40250f"/></linearGradient>
+      <linearGradient id="e7bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f787f"/><stop offset=".45" stop-color="#e9edf0"/><stop offset="1" stop-color="#868f96"/></linearGradient>
+      <linearGradient id="e7hs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9bfc5"/><stop offset=".45" stop-color="#f3f5f7"/><stop offset="1" stop-color="#aeb5bb"/></linearGradient>
+      <linearGradient id="e7acc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#d9a800"/></linearGradient>
+      <radialGradient id="e7vig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      <filter id="e7glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g class="scn"><rect x="-200" y="-900" width="1400" height="1150" fill="#1c3528"/><rect x="-200" width="1400" height="250" fill="url(#e7sky)"/>${t}<rect x="-200" y="215" width="1400" height="425" fill="url(#e7gr)"/>${lv}
+      <ellipse cx="300" cy="292" rx="760" ry="22" fill="#0007"/>
+      <g class="lg"><g class="lm"><rect x="-500" y="140" width="1104" height="140" fill="url(#e7log)"/>${bk}<path d="M600 140 v140" stroke="#f5c40055" stroke-width="2" stroke-dasharray="6 6"/><rect class="kf" x="596" y="140" width="9" height="0" fill="#160b04"/></g>
+        <g class="lp"><rect x="600" y="140" width="280" height="140" fill="url(#e7log)"/><path d="M640 180 h120 M680 240 h150 M620 210 h60" stroke="#3b230f" stroke-width="2" opacity=".7"/><ellipse cx="880" cy="210" rx="36" ry="70" fill="#e9c08a" stroke="#6b4220" stroke-width="4"/>${rings}</g></g></g>
+    <g class="saw">
+      <path d="M572 470 L591 162 A13 13 0 0 1 617 162 L628 470 Z" fill="url(#e7bar)" stroke="#5a6268" stroke-width="2"/>
+      <path class="ch1" d="M566 470 L587 160 A17 17 0 0 1 621 160 L634 470" fill="none" stroke="#2f3337" stroke-width="7" stroke-dasharray="7 4"/>
+      <path class="ch2" d="M566 470 L587 160 A17 17 0 0 1 621 160 L634 470" fill="none" stroke="#d6dce1" stroke-width="3" stroke-dasharray="3 8"/>
+      <path d="M290 640 L318 455 Q332 360 410 340 L590 340 Q655 352 668 430 L712 640 Z" fill="${hs}" stroke="#7d858c" stroke-width="2"/>
+      <path d="M414 336 Q500 286 590 322 L580 340 Q500 306 424 350 Z" fill="#1d1f22"/>
+      ${top}
+      <path d="M300 600 C262 430 340 318 470 306 C560 300 628 318 652 372" fill="none" stroke="#1b1d20" stroke-width="30" stroke-linecap="round"/>
+      <path d="M296 596 C258 428 336 314 468 302 C556 296 622 314 646 366" fill="none" stroke="#ffffff1f" stroke-width="7" stroke-linecap="round"/>${starter}
+      <path d="M405 640 L418 540 Q432 470 500 462 Q568 470 582 540 L595 640 Z" fill="${hs}" stroke="#7d858c" stroke-width="2"/>
+      ${panel}
+      <path d="M448 640 L458 598 Q500 580 542 598 L552 640 Z" fill="#1b1d20"/><path d="M472 640 L477 604 Q500 597 523 604 L528 640 Z" fill="${acc}" opacity=".9"/>
+      <rect class="tl" x="482" y="586" width="36" height="13" rx="6" fill="#2a2e32"/>
+      <path class="tr" d="M552 598 q20 6 16 34 l-11 0 q2 -20 -9 -27 z" fill="${acc}" stroke="#8a6d00"/>
+    </g>
+    <rect x="-200" y="-900" width="1400" height="1540" fill="url(#e7vig)" pointer-events="none"/>`}
+
+  /* --- Zustand --- */
+  let m='b',run=false,ready=false,lever='stop',pulls=0,fired=false,R=0,chain=0,load=0,gas=false,cut=0,desc=0,cuts=0,dropping=false,idle=0,off=0,live=false,last=0,shiftT=0;
+  const GX=250,GY=470;let el={},ps=[],cx,W,H,ctm=null,grip={x:GX,y:GY,dr:false,ret:false};
+  function build(){svg.innerHTML=scene(m);el={saw:$('.saw',svg),scn:$('.scn',svg),ch1:$('.ch1',svg),ch2:$('.ch2',svg),kf:$('.kf',svg),lg:$('.lg',svg),lp:$('.lp',svg),tl:$('.tl',svg),tr:$('.tr',svg),
+      knob:$('.knob',svg),cord:$('.cord',svg),grip:$('.grip',svg),chev:$$('.chev',svg),bat:$$('.bat',svg),led:$$('.led',svg),tmp:$('.tmp',svg),wrn:$('.wrn',svg)};
+    gB.hidden=m!=='b';gE.hidden=m!=='e';wire();paintStatic();hint()}
+  function paintStatic(){if(m==='b'){const kx={stop:470,run:500,choke:530}[lever];el.knob.setAttribute('cx',kx);levBs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lever))}
+    else{el.chev.forEach(c=>{c.setAttribute('fill',ready?'#7dff5a':'#25332a');c.setAttribute('filter',ready?'url(#e7glow)':'')});el.bat.forEach(b=>b.setAttribute('fill',ready?'#6fe24a':'#2c3330'));
+      el.led.forEach((l,i)=>l.setAttribute('fill',ready&&i%4<3?'#6fe24a':'#3b4147'));el.tmp.setAttribute('opacity',ready?.9:.35);pwrB.setAttribute('aria-pressed',ready);pwrB.textContent=ready?'Start-Taste (an)':'Start-Taste'}}
+  function say(t){if(pill.textContent!==t)pill.textContent=t}
+  function hint(){if(m==='b'){
+      if(!run){if(lever==='stop')say('Schritt 1: Kombihebel auf Kaltstart ❄ stellen (Bedienfeld anklicken oder unten wählen)');
+        else if(lever==='choke'&&!fired)say('Schritt 2: Am Starterseil ziehen. Den gelben Griff links herausziehen.');
+        else if(lever==='choke')say('Gezündet! Schritt 3: Hebel auf Betrieb I stellen und noch einmal ziehen.');
+        else say(fired?'Jetzt am Seil ziehen, dann springt sie an.':'Am Seil ziehen. Ohne Kaltstart braucht es zwei Züge.')}
+      else if(cut>0&&gas)say('Die Kette frisst sich ins Holz …');
+      else say(cuts?`Scheibe Nummer ${cuts} liegt. Gas halten für die nächste. Hebel auf 0 schaltet aus.`:'Läuft im Leerlauf. Gas halten: Taste unten, Leertaste oder aufs Bild drücken.')}
+    else{if(!ready)say('Start-Taste im Bedienfeld drücken. Kein Seilzug, kein Choke.');
+      else if(cut>0&&gas)say('Volle Kraft, fast lautlos im Leerlauf …');
+      else say(cuts?`Scheibe Nummer ${cuts} liegt. Gas halten für die nächste. Start-Taste schaltet aus.`:'Bereit. Im Stand ist es still. Gas halten: Taste unten, Leertaste oder aufs Bild drücken.')}}
+  function setLever(l){S.init();if(l===lever)return;lever=l;S.tone(l==='stop'?600:900,.04,.15,'square');
+    if(l==='stop'&&run){run=false;fired=false;pulls=0}if(l==='stop'){fired=false;pulls=0}paintStatic();hint()}
+  function doPull(s){if(m!=='b')return;S.init();S.pull(s);
+    if(run){return}
+    if(lever==='stop'){say('Der Kombihebel steht auf 0. Erst auf Kaltstart ❄ oder Betrieb I stellen.');return}
+    if(s<.35){say('Etwas kräftiger ziehen.');return}
+    pulls++;
+    if(lever==='choke'&&!fired){if(pulls>=2){fired=true;setTimeout(()=>S.pop(),260);setTimeout(hint,300)}else say('Noch einmal ziehen …');return}
+    if(fired||pulls>=2||lever==='choke'){setTimeout(()=>{run=true;R=Math.max(R,1800);S.pop();hint()},260)}else say('Noch einmal ziehen …')}
+  function power(){if(m!=='e')return;S.init();ready=!ready;off=0;S.beep(ready);paintStatic();hint()}
+  function stopAll(){run=false;ready=false;gas=false;fired=false;pulls=0;gasB.classList.remove('on');if(m==='b'&&lever!=='stop'){lever='stop'}paintStatic();hint()}
+  function gasOn(){S.init();gas=true;gasB.classList.add('on');if(m==='b'&&run&&lever==='choke'){lever='run';paintStatic()}
+    if(m==='b'&&!run)say('Der Motor läuft noch nicht. Erst starten.');if(m==='e'&&!ready)say('Erst die Start-Taste drücken.')}
+  function gasOff(){gas=false;gasB.classList.remove('on')}
+
+  /* --- Eingaben --- */
+  function svgPt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+  function wire(){
+    const lt=$('.levT',svg);if(lt)lt.addEventListener('pointerdown',e=>{e.stopPropagation();const x=svgPt(e).x;setLever(x<485?'stop':x<515?'run':'choke')});
+    const sb=$('.sbtn',svg);if(sb)sb.addEventListener('pointerdown',e=>{e.stopPropagation();power()});
+    if(el.grip){el.grip.addEventListener('pointerdown',e=>{e.stopPropagation();S.init();grip.dr=true;grip.ret=false;el.grip.classList.add('drag');el.grip.setPointerCapture(e.pointerId)});
+      el.grip.addEventListener('pointermove',e=>{if(!grip.dr)return;const p=svgPt(e);let dx=p.x-GX,dy=p.y-GY,l=Math.hypot(dx,dy);if(l>230){dx*=230/l;dy*=230/l}grip.x=GX+dx;grip.y=GY+dy});
+      const up=()=>{if(!grip.dr)return;grip.dr=false;el.grip.classList.remove('drag');const l=Math.hypot(grip.x-GX,grip.y-GY);grip.ret=true;if(l>40)doPull(Math.min(1,l/200))};
+      el.grip.addEventListener('pointerup',up);el.grip.addEventListener('pointercancel',up)}}
+  st.addEventListener('pointerdown',e=>{if(e.button>0)return;st.setPointerCapture(e.pointerId);gasOn()});
+  const sup=()=>gasOff();st.addEventListener('pointerup',sup);st.addEventListener('pointercancel',sup);
+  st.addEventListener('keydown',e=>{if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();if(!e.repeat)gasOn()}
+    else if(e.key==='s'||e.key==='S'){if(m==='e')power();else setLever(run?'stop':(lever==='stop'?'choke':lever))}
+    else if((e.key==='z'||e.key==='Z')&&m==='b')autoPull()});
+  st.addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='ArrowUp')gasOff()});
+  gasB.addEventListener('pointerdown',e=>{gasB.setPointerCapture(e.pointerId);gasOn()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>gasB.addEventListener(t,gasOff));
+  gasB.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='Enter')&&!e.repeat){e.preventDefault();gasOn()}});
+  gasB.addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();gasOff()}});
+  gasB.addEventListener('contextmenu',e=>e.preventDefault());
+  function autoPull(){if(grip.dr)return;grip.ret=false;let k=0;const tm=setInterval(()=>{k++;grip.x=GX-k*14;grip.y=GY+k*14;if(k>=10){clearInterval(tm);grip.ret=true;doPull(1)}},16)}
+  pullB.onclick=autoPull;pwrB.onclick=power;levBs.forEach(b=>b.onclick=()=>setLever(b.dataset.l));
+  muteB.onclick=()=>{S.mute(!S.on);muteB.setAttribute('aria-pressed',S.on);muteB.textContent=S.on?'Ton an':'Ton aus'};
+  const mbs=$$('.eh .seg button',sec);mbs.forEach(bt=>bt.onclick=()=>{const v=bt.dataset.m;mbs.forEach(x=>x.setAttribute('aria-pressed',x===bt));if(v===m)return;stopAll();R=0;cut=0;m=v;build()});
+
+  /* --- Partikel --- */
+  function size(){const d=DPR();W=cv.clientWidth;H=cv.clientHeight;const vw=Math.min(1300,Math.max(560,640*W/H)),vh=vw*H/W;svg.setAttribute('viewBox',`${(490-vw/2).toFixed(1)} ${(640-vh).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx=cv.getContext('2d');cx.setTransform(d,0,0,d,0,0)}
+  function toPx(x,y){const r=svg.getBoundingClientRect(),c=svg.getScreenCTM(),q=svg.createSVGPoint();q.x=x;q.y=y;const o=q.matrixTransform(c);return{x:o.x-r.left,y:o.y-r.top,s:c.a}}
+  function emitChips(n){const p=toPx(606,140+cut*140);for(let i=0;i<n;i++)ps.push({k:0,x:p.x+(Math.random()-.5)*6,y:p.y,vx:(Math.random()-.35)*260*p.s,vy:(60+Math.random()*320)*p.s,g:600*p.s,l:.6+Math.random()*.7,t:0,z:1+Math.random()*2,c:CHIPS[m][i%3],r:Math.random()*6})}
+  function emitSmoke(a){const p=toPx(634,340+desc);ps.push({k:1,x:p.x,y:p.y,vx:(-20-Math.random()*40)*p.s,vy:(-40-Math.random()*40)*p.s,l:1.6+Math.random(),t:0,z:(5+Math.random()*5)*p.s,a})}
+  function drawFx(dt){cx.clearRect(0,0,W,H);ps=ps.filter(p=>(p.t+=dt)<p.l);
+    for(const p of ps){if(p.k===1){p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=dt*22;const a=p.a*(1-p.t/p.l);cx.fillStyle=`rgba(200,205,210,${a.toFixed(3)})`;cx.beginPath();cx.arc(p.x,p.y,p.z,0,7);cx.fill()}
+      else{p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const s=p.z*(1+p.t*4);cx.globalAlpha=Math.min(1,(p.l-p.t)*4);cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r+p.t*8);cx.fillRect(-s,-s/2,s*2,s);cx.restore();cx.globalAlpha=1}}}
+
+  /* --- Schleife --- */
+  let off2=0,chOff=0,smT=0,raf=0;
+  function frame(ts){raf=0;if(!live)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+    const b=m==='b',on=b?run:ready;
+    const tgt=b?(run?(gas?13000-load*1900:(lever==='choke'?4300:2800)):0):(ready&&gas?11000-load*900:0);
+    const up=b?14000:30000,dn=b?(run?9000:5000):16000;R+=Math.max(-dn*dt,Math.min(up*dt,tgt-R));if(R<1)R=0;
+    chain=b?Math.max(0,Math.min(1,(R-3800)/6200)):R/11000;
+    const cutting=gas&&on&&chain>.6&&!dropping;
+    if(cutting){cut=Math.min(1,cut+dt*.36*chain);if(Math.random()<.9)emitChips(RM?1:4)}
+    load+=((cutting?1:0)-load)*Math.min(1,dt*8);
+    if(cut>=1&&!dropping)drop();
+    desc+=(cut*120-desc)*Math.min(1,dt*6);
+    /* Bild */
+    chOff-=chain*dt*900;el.ch1.style.strokeDashoffset=chOff;el.ch2.style.strokeDashoffset=chOff;
+    const amp=RM?0:(b?(run?(gas?2.2:1.2):0):chain*.7)+load*1.2,jx=(Math.random()-.5)*amp,jy=(Math.random()-.5)*amp;
+    el.saw.setAttribute('transform',`translate(${jx.toFixed(2)} ${(jy+desc).toFixed(2)})`);el.scn.setAttribute('transform',`translate(${(jx*.35).toFixed(2)} ${(jy*.35).toFixed(2)})`);
+    el.kf.setAttribute('height',(cut*140).toFixed(1));
+    el.tl.setAttribute('transform',gas?'translate(0 3)':'');el.tr.setAttribute('transform',gas?'rotate(-14 556 600)':'');
+    if(el.grip){if(grip.ret){grip.x+=(GX-grip.x)*Math.min(1,dt*14);grip.y+=(GY-grip.y)*Math.min(1,dt*14);if(Math.hypot(grip.x-GX,grip.y-GY)<.5){grip.x=GX;grip.y=GY;grip.ret=false}}
+      el.grip.setAttribute('transform',`translate(${grip.x.toFixed(1)} ${grip.y.toFixed(1)}) rotate(-70)`);el.cord.setAttribute('x2',grip.x.toFixed(1));el.cord.setAttribute('y2',grip.y.toFixed(1))}
+    if(!b&&ready){el.wrn.setAttribute('opacity',load>.5&&Math.sin(ts/120)>0?.9:.25)}
+    if(b&&run){smT+=dt;if(smT>(gas?.03:.12)){smT=0;emitSmoke(gas?.09:.05)}}
+    /* Ton und Anzeige */
+    S.upd(m,R,chain,load,on);
+    const rv=Math.round(R/50)*50;rvEl.textContent=rv.toLocaleString('de-DE');barEl.firstElementChild.style.width=(R/13000*100).toFixed(1)+'%';barEl.classList.toggle('hi',R>11000);
+    csEl.textContent=chain>.02?`Kette ${(chain*(b?26:24)).toFixed(0)} m/s`:'Kette steht';ctEl.textContent='Scheiben: '+cuts;
+    if(!b&&ready&&!gas&&R===0){off+=dt;if(off>15){ready=false;S.beep(false);paintStatic();say('Nach 15 Sekunden ohne Gas schaltet sich die Säge selbst ab.')}}else off=0;
+    drawFx(dt);if((ts-shiftT)>250){shiftT=ts;if(!dropping)hint()}
+    raf=requestAnimationFrame(frame)}
+  function drop(){dropping=true;cuts++;const lp=el.lp,lg=el.lg;lp.style.transition='transform .7s cubic-bezier(.5,0,.8,.6),opacity .7s';lp.style.transformOrigin='740px 280px';lp.style.transform='translate(60px,240px) rotate(28deg)';lp.style.opacity='0';
+    setTimeout(()=>S.clunk(),420);say(`Geschafft! Scheibe ${cuts} fällt.`);
+    setTimeout(()=>{lp.style.transition='none';lp.style.transform='';lp.style.opacity='1';cut=0;lg.style.transition='none';lg.style.transform='translateX(-280px)';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{lg.style.transition='transform .9s cubic-bezier(.2,.7,.2,1)';lg.style.transform='';setTimeout(()=>{dropping=false},500)}))},1100)}
+  new IntersectionObserver(es=>{live=es[0].isIntersecting;if(live){last=0;if(!raf)raf=requestAnimationFrame(frame)}else{if(run||ready||R>0){stopAll();R=0;S.upd(m,0,0,0,false)}gasOff()}},{threshold:.15}).observe(st);
+  build();onWidth(st,size);
 });
 
 }

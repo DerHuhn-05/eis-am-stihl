@@ -2,7 +2,7 @@
 
 Klickbare Ideen für die Produktseite einer Kettensäge mit zwei Modellen, Benzin und Akku. Beide Modelle werden jeweils für sich inszeniert, ohne Vergleichstabelle.
 
-Insgesamt 22 Prototypen. Alles steckt in einer einzigen Datei: `index.html` (HTML, CSS und JavaScript, keine Abhängigkeiten außer Google Fonts).
+Insgesamt 23 Prototypen. Alles steckt in einer einzigen Datei: `index.html` (HTML, CSS und JavaScript, keine Abhängigkeiten außer Google Fonts).
 
 ## Ansehen
 
@@ -19,6 +19,7 @@ Insgesamt 22 Prototypen. Alles steckt in einer einzigen Datei: `index.html` (HTM
 | Idee 4: Im Stil der Vorlagen | 4A Röntgen-Streifen, 4B Gläsernes Modell, 4C Startknopf, 4D Hotspots mit Zoom, 4E Schicht für Schicht, 4F Modellwechsel per Schnitt, 4G Die Säge wechselt den Bereich (Scroll-Durchflug in 3D) |
 | Idee 5: Neue Ansätze | 5A Jahresringe, 5B Explosionszeichnung, 5C Baum fällen, 5D Späne formen das Produkt, 5E Spuren im Sägemehl |
 | Idee 6: Die Einzelteile | 6A Teile-Galerie mit Hover- und Klick-Animation |
+| Idee 7: Selbst bedienen | 7A Sound-Test aus der Ego-Perspektive (starten, Gas geben, sägen, mit Ton) |
 
 ## Hinweise
 
