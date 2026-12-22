@@ -555,6 +555,15 @@ footer::before{content:"";display:block;height:56px;background:var(--acc);margin
 .btn.solid:hover{background:#d9640d;box-shadow:none}
 .sb .t{clip-path:polygon(20px 0,100% 0,calc(100% - 9.7px) calc(50% + 1px),9.7px calc(50% + 1px))}
 @media(max-width:760px){.sc2 .pg{opacity:.3}}
+.ldots{gap:2px;z-index:4}
+.ldots button{width:32px;height:32px;min-height:0;padding:0;background:none!important;box-shadow:none!important;color:inherit;display:grid;place-items:center}
+.ldots button:hover i{opacity:1;transform:rotate(45deg) scale(1.3)}
+.ldots i{border-radius:0;transform:rotate(45deg)}
+.lnav{position:absolute;right:max(20px,calc((100vw - 1240px)/2));bottom:20px;display:flex;z-index:4}
+.lnav button{background:var(--acc);color:#fff;min-width:120px}
+.lnav button+button{margin-left:2px}
+.lnav button:disabled{background:#999;opacity:.6;cursor:default;box-shadow:none}
+@media(max-width:600px){.lnav{bottom:72px;left:20px;right:20px}.lnav button{flex:1;min-width:0}}
 </style>
 </head>
 <body>
@@ -642,11 +651,12 @@ footer::before{content:"";display:block;height:56px;background:var(--acc);margin
 </div></section>
 
 <section class="ex" id="v4e" style="padding-bottom:24px;border:0"><div class="wrap">
-  <div class="eh"><div><p class="tag">Version 4E</p><h3>Schicht für Schicht</h3><p class="d">Scrollytelling: Mit jedem Scrollschritt wechselt der Hintergrund, eine neue Überschrift mit Text schwebt ein und eine Schicht der Säge wird abgezogen, bis nur noch der Motor übrig ist. Zurückscrollen baut sie wieder zusammen.</p></div></div>
+  <div class="eh"><div><p class="tag">Version 4E</p><h3>Schicht für Schicht</h3><p class="d">Scrollytelling: Mit jedem Scrollschritt, oder per Klick auf „Weiter“ und die Punkte rechts, wechselt der Hintergrund, eine neue Überschrift mit Text schwebt ein und eine Schicht der Säge wird abgezogen, bis nur noch der Motor übrig ist. Zurückscrollen baut sie wieder zusammen.</p></div></div>
 </div></section>
 <div class="layers" id="s4e"><div class="sticky">
   <div class="ly"><div class="lt"></div><div class="lsaw"></div></div>
-  <div class="ldots" aria-hidden="true"></div>
+  <div class="ldots" role="group" aria-label="Schichten"></div>
+  <div class="lnav"><button class="lprev" aria-label="Vorherige Schicht">‹ Zurück</button><button class="lnext" aria-label="Nächste Schicht">Weiter ›</button></div>
   <div class="seg lseg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div>
 </div></div>
 
@@ -986,13 +996,15 @@ safe(()=>{
               ['Griffe und Kettenbremse','Zwei Hände, sicherer Stand. Der Handschutz löst die Kettenbremse aus.',['Hinterer Handgriff','Vorderer Handgriff','Handschutz mit Kettenbremse']],
               ['Das Gehäuse','Es schützt Akku und Elektronik vor Spänen und Regen. Nehmen wir es ab.',['Gehäuse']],
               ['Das Herz','Akkuzellen, Steuerelektronik und ein bürstenloser Motor. Leise, sauber, sofort da.',[]]]};
-  const n=S.b.length;sec.style.height=(n*90+60)+'vh';dots.innerHTML='<i></i>'.repeat(n);
+  const n=S.b.length;sec.style.height=(n*90+60)+'vh';dots.innerHTML=[...Array(n)].map((_,i)=>`<button aria-label="Schicht ${i+1}"><i></i></button>`).join('');
+  function goTo(st){st=Math.max(0,Math.min(n-1,st));const hh=hd.offsetHeight,top=sec.getBoundingClientRect().top+scrollY-hh,tot=sec.offsetHeight-(innerHeight-hh);scrollTo({top:top+(st+.5)/n*tot,behavior:RM?'auto':'smooth'})}
+  $$('button',dots).forEach((b,i)=>b.onclick=()=>goTo(i));$('.lprev',sec).onclick=()=>goTo(cur-1);$('.lnext',sec).onclick=()=>goTo(cur+1);
   let m='b',cur=-1,q=false;
   function render(){lt.innerHTML=S[m].map((s,i)=>`<div class="blk"><small>Schicht ${i+1} von ${n}</small><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');ls.innerHTML=sawX(m);cur=-1;upd()}
   function apply(st){const off=new Set(S[m].slice(0,st+1).flatMap(s=>s[2]));
     $$('.p',ls).forEach(g=>{const v=PULL[g.dataset.n],o=v&&off.has(g.dataset.n);g.classList.toggle('off',!!o);g.style.transform=o?`translate(${v[0]}px,${v[1]}px) rotate(${v[0]>0?8:-8}deg)`:''});
     const [bg,ink]=BG[st%BG.length];sk.style.background=bg;sk.style.color=ink;
-    $$('.blk',lt).forEach((b,i)=>b.classList.toggle('on',i===st));$$('i',dots).forEach((d,i)=>d.classList.toggle('on',i===st));ls.classList.toggle('run',st===n-1);ls.classList.toggle('zin',st>=n-2)}
+    $$('.blk',lt).forEach((b,i)=>b.classList.toggle('on',i===st));$$('i',dots).forEach((d,i)=>d.classList.toggle('on',i===st));$$('button',dots).forEach((d,i)=>d.setAttribute('aria-current',i===st?'step':'false'));$('.lprev',sec).disabled=st<=0;$('.lnext',sec).disabled=st>=n-1;ls.classList.toggle('run',st===n-1);ls.classList.toggle('zin',st>=n-2)}
   function upd(){q=false;const hh=hd.offsetHeight,rc=sec.getBoundingClientRect(),tot=sec.offsetHeight-(innerHeight-hh),p=Math.min(.999,Math.max(0,(hh-rc.top)/tot)),st=Math.floor(p*n);if(st!==cur){cur=st;apply(st)}}
   addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});
   seg(sec,v=>{m=v;render()});render();
