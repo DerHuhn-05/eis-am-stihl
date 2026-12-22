@@ -21,6 +21,10 @@ Ausgewählte Versionen (die übrigen Prototypen wurden entfernt):
 | Idee 5: Neue Ansätze | 5B Explosionszeichnung (mit Regler und neu auch beim Scrollen), 5D Späne formen das Produkt |
 | Idee 6: Die Einzelteile | 6A Teile-Galerie mit Hover- und Klick-Animation |
 
+## Gestaltung
+
+Farben, Schrift und Formen folgen der Stilvorlage: Weiß, Schwarz, Grau (#4d4d4d) und Orange (#f37a1f), geometrische Groteskschrift (Jost als Platzhalter) in Versalien, schräge Parallelogramme als Kacheln, Flächen und Buttons, große orange Kennzahlen. Fotos sind durch Platzhalter ersetzt.
+
 ## Hinweise
 
 - Produktnamen (B 50, E 40), Texte und Grafiken sind Platzhalter.

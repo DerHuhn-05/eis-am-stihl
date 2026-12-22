@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kettensäge: interaktive Ideen</title>
-<meta name="claude:search" content="Klickbare Prototypen für die Produktseite einer Kettensäge mit Benzin- und Akkumodell. Besucher sägen mit dem Mauszeiger Spuren ins Holz, legen das Produkt frei, längen einen Stamm ab, zersägen den Hero-Bereich waagerecht, frei oder per Scrollen und geben per gedrückter Taste Gas. Dunkelgrüne Waldoptik mit gezeichnetem Holz und gelben Akzenten, Platzhaltergrafiken.">
+<meta name="claude:search" content="Ausgewählte klickbare Prototypen für die Produktseite einer Kettensäge mit Benzin- und Akkumodell: Scroll-Säge, Säge-Button, Röntgen-Streifen, Hotspots, Schicht für Schicht, Explosionszeichnung, Holzspäne und Teile-Galerie. Weiß, Schwarz und Orange mit schrägen Parallelogrammen, Platzhaltergrafiken.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f1f18;--bg2:#15291f;--ink:#f3efe6;--mute:#b7c3b9;--acc:#f5c400;--dk:#24282c;--line:#ffffff1c;--hh:66px}
+:root{color-scheme:dark;--bg:#0f1f18;--bg2:#15291f;--ink:#f3efe6;--mute:#b7c3b9;--acc:#f37a1f;--dk:#24282c;--line:#ffffff1c;--hh:66px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,sans-serif;font-weight:800;line-height:1.05;margin:0}
 p{margin:0}
 a{color:var(--acc)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:30;background:#0f1f18f2;border-bottom:1px solid var(--line)}
 .hb{display:flex;align-items:center;gap:6px 20px;min-height:60px;flex-wrap:wrap;padding-block:6px}
-.logo{font:800 22px/1 "Barlow Condensed",sans-serif;background:var(--acc);color:#111;padding:6px 10px;border-radius:4px;text-decoration:none}
+.logo{font:800 22px/1 Jost,sans-serif;background:var(--acc);color:#111;padding:6px 10px;border-radius:4px;text-decoration:none}
 nav{display:flex;gap:2px 18px;margin-right:auto;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 0}
 nav a:hover{color:var(--acc)}
 #chain{height:6px;position:relative}
 .links{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(90deg,#c3c9ce 0 7px,#2f3337 7px 9px,#8d959c 9px 14px,#2f3337 14px 16px)}
-button,.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #ffffff45;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button,.btn{font:600 16px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #ffffff45;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 button:hover,.btn:hover{border-color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111}
@@ -36,7 +36,7 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1
 .intro small{display:block;margin-top:10px;color:var(--mute);font-size:14px}
 .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:28px}
 .toc a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--bg2)}
-.toc a b{display:block;font:800 21px/1.1 "Barlow Condensed",sans-serif}
+.toc a b{display:block;font:800 21px/1.1 Jost,sans-serif}
 .toc a span{color:var(--mute);font-size:15px}
 .toc a:hover{border-color:var(--acc)}
 .grp{background:var(--acc);color:#14140f;padding:40px 0 36px}
@@ -57,7 +57,7 @@ canvas.dust{pointer-events:none;z-index:5}
 .note b{color:var(--ink)}
 .pill{position:absolute;left:16px;top:16px;background:#111d;color:#fff;padding:8px 14px;border-radius:18px;font-weight:600;font-size:15px;pointer-events:none;transition:opacity .4s;max-width:calc(100% - 150px);z-index:4}
 .gone{opacity:0!important}
-.count{position:absolute;right:16px;top:16px;background:#111d;color:#fff;padding:6px 14px;border-radius:999px;font:800 20px "Barlow Condensed",sans-serif;pointer-events:none;z-index:4}
+.count{position:absolute;right:16px;top:16px;background:#111d;color:#fff;padding:6px 14px;border-radius:999px;font:800 20px Jost,sans-serif;pointer-events:none;z-index:4}
 .cur{position:absolute;left:0;top:0;width:150px;pointer-events:none;display:none;filter:drop-shadow(0 6px 8px #0008);z-index:6}
 @media(pointer:fine){.nocur{cursor:none}}
 .cta{position:absolute;right:16px;bottom:16px;background:#111e;color:#fff;padding:14px 16px;border-radius:12px;display:flex;flex-direction:column;gap:8px;max-width:min(320px,calc(100% - 32px));z-index:7;cursor:auto;align-items:flex-start}
@@ -121,7 +121,7 @@ svg.cutl{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-even
 .piece{border-radius:0;transition:transform .9s cubic-bezier(.5,0,.6,1.3)}
 .guide{position:absolute;width:0;border-left:2px dashed var(--acc);display:none;z-index:3;pointer-events:none}
 .fact{position:absolute;left:16px;top:16px;max-width:min(460px,calc(100% - 32px));background:#111e;color:#fff;padding:12px 16px;border-radius:12px;z-index:7;display:flex;flex-direction:column;gap:4px}
-.fact b{font:800 22px/1.1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.fact b{font:800 22px/1.1 Jost,sans-serif;color:var(--acc)}
 /* 3A Gas */
 .gas{touch-action:auto;background:radial-gradient(ellipse at 50% 30%,#29473a,#0c1913 70%)}
 .logw{position:absolute;left:12%;right:12%;top:60%;height:110px}
@@ -147,7 +147,7 @@ svg.cutl{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-even
 .sbs{display:flex;flex-wrap:wrap;gap:24px;padding:36px 24px;border-radius:14px;background:var(--bg2);justify-content:center}
 .sb{position:relative;padding:0;min-height:68px;width:min(100%,330px);border:0;border-radius:12px;background:none;overflow:visible}
 .sb:hover{border:0}
-.sb .h{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;font:800 23px "Barlow Condensed",sans-serif;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.sb .h{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;font:800 23px Jost,sans-serif;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
 .sb.b .h{background:var(--acc);color:#111}
 .sb.e .h{background:#eef3d9;color:#17220f}
 .sb .t{clip-path:inset(0 0 50% 0)}.sb .u{clip-path:inset(50% 0 0 0)}
@@ -179,12 +179,12 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .dark5{background:#050706;touch-action:pan-y}
 .dark5 .sxw,.xs5 .sxw{position:absolute;left:50%;top:50%;width:min(86%,860px);transform:translate(-50%,-50%)}
 .xs5{background:var(--bg2)}
-.xband{position:absolute;inset:0;background:#eef1ec;clip-path:inset(40% 0 40% 0);pointer-events:none}
+.xband{position:absolute;inset:0;background:#f2f2f2;clip-path:inset(40% 0 40% 0);pointer-events:none}
 .mp{position:absolute;left:0;top:0;display:none;align-items:center;gap:8px;pointer-events:none;z-index:6;background:#ffffffd9;color:#111;border-radius:999px;padding:4px 14px 4px 4px;font-weight:600;font-size:15px;white-space:nowrap}
 .mp i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal}
 .lab{position:absolute;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .5s}
 .lab-on .lab{opacity:1}
-.lab b{display:block;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px #f5c40040}
+.lab b{display:block;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px #f37a1f40}
 .lab span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600;color:#fff;background:#000b;padding:3px 10px;border-radius:999px;border:1px solid #ffffff30}
 .lab.d span{bottom:auto;top:22px}
 .ctlrow{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;z-index:5;color:#fff}
@@ -195,7 +195,7 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .start5.lit .sxw{transform:translate(-50%,-50%) rotateY(0) rotateX(0) scale(1);filter:none}
 .pwr{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5;color:#fff;font-weight:600;font-size:13px;letter-spacing:.02em}
 .lit .pwr{color:#111}
-.pwr button{width:64px;height:64px;padding:0;border-radius:50%;background:var(--acc);border:0;color:#111;box-shadow:0 0 0 6px #f5c40033,0 0 30px #f5c40066}
+.pwr button{width:64px;height:64px;padding:0;border-radius:50%;background:var(--acc);border:0;color:#111;box-shadow:0 0 0 6px #f37a1f33,0 0 30px #f37a1f66}
 .pwr button svg{width:26px;height:26px}
 .hsm{position:absolute;transform:translate(-50%,-50%);display:none;align-items:center;gap:8px;background:#ffffffe6;color:#111;border:0;border-radius:999px;padding:4px 14px 4px 4px;font-size:15px;min-height:42px;box-shadow:0 4px 14px #0002}
 .hsm i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800}
@@ -206,7 +206,7 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .hs::before{content:"";width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 #fff9;animation:pulse 2s infinite;transition:.3s}
 .hs:hover::before,.hs:focus-visible::before{width:38px;height:38px;background:#fff;animation:none}
 .hs .lb{position:absolute;left:46px;top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:600;font-size:14px;color:#111;background:#fffd;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
-.hs::after{content:"›";position:absolute;font:800 20px/1 Barlow,sans-serif;color:#111;opacity:0;transition:.3s}
+.hs::after{content:"›";position:absolute;font:800 20px/1 Jost,sans-serif;color:#111;opacity:0;transition:.3s}
 .hs:hover::after,.hs:focus-visible::after,.hs:hover .lb,.hs:focus-visible .lb{opacity:1}
 @keyframes pulse{70%{box-shadow:0 0 0 12px #fff0}}
 .zoom .hs{opacity:0;pointer-events:none}
@@ -215,7 +215,7 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .flow path{fill:none;stroke-linecap:round;stroke-dasharray:14 10;animation:fl .6s linear infinite}
 .sp{position:absolute;top:0;right:0;bottom:0;width:min(380px,44%);background:#262626;color:#eee;padding:28px 24px;z-index:6;transform:translateX(105%);transition:transform .7s cubic-bezier(.6,0,.2,1);display:flex;flex-direction:column;gap:12px;overflow:auto}
 .zoom .sp{transform:none}
-.sp h4{margin:0;font:800 30px/1.05 "Barlow Condensed",sans-serif}
+.sp h4{margin:0;font:800 30px/1.05 Jost,sans-serif}
 .sp p{color:#cfcfcf;font-size:16px}
 .closeb{position:absolute;left:16px;top:16px;z-index:7;background:#fffe;color:#111;border:0;display:none}
 .zoom .closeb{display:inline-flex}
@@ -223,9 +223,9 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .rings{height:420vh;position:relative}
 .rings .sticky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:24px;padding:0 max(20px,calc((100vw - 1240px)/2))}
 .rings .txt{position:relative;min-height:240px}
-.rings .txt p{position:absolute;left:0;top:40px;font:800 clamp(30px,4vw,50px)/1.08 "Barlow Condensed",sans-serif;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.rings .txt p{position:absolute;left:0;top:40px;font:800 clamp(30px,4vw,50px)/1.08 Jost,sans-serif;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
 .rings .txt p.on{opacity:1;transform:none}
-.rings .yr{font:800 20px "Barlow Condensed",sans-serif;color:var(--acc);margin-bottom:12px}
+.rings .yr{font:800 20px Jost,sans-serif;color:var(--acc);margin-bottom:12px}
 .rings .vis{position:relative;height:min(74vh,600px)}
 .rings .vis svg.r{width:100%;height:100%}
 .rings .ring{transition:opacity .4s}
@@ -235,7 +235,7 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 @media(max-width:760px){.rings .sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:18px}.rings .txt{min-height:150px}.rings .vis{height:auto;aspect-ratio:1}}
 .xp{background:radial-gradient(ellipse at 50% 40%,#1f3a2e,#0a1410 75%);touch-action:pan-y}
 .xp svg.sx{position:absolute;left:50%;top:44%;width:min(94%,980px);transform:translate(-50%,-50%)}
-.xp text{font:600 12px Barlow,sans-serif;fill:#f3efe6;paint-order:stroke;stroke:#0a1410;stroke-width:3px}
+.xp text{font:600 12px Jost,sans-serif;fill:#f3efe6;paint-order:stroke;stroke:#0a1410;stroke-width:3px}
 .fell{background:linear-gradient(#cfe0d6,#eef1e4 70%);touch-action:pan-y;color:#111}
 .fell svg{position:absolute;inset:0;width:100%;height:100%}
 .fell .top3{position:absolute;left:16px;right:16px;top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:4}
@@ -298,7 +298,7 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 @keyframes float{50%{transform:translateY(-6px)}}
 .pt.deep .art{transform:scale(1.12) rotate(-3deg)}
 .pt .cat{font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-top:auto}
-.pt h4{margin:8px 0 10px;font:700 clamp(25px,2.3vw,31px)/1.1 Barlow,sans-serif}
+.pt h4{margin:8px 0 10px;font:700 clamp(25px,2.3vw,31px)/1.1 Jost,sans-serif}
 .pt .more{font-weight:700;color:#2a7a45;text-decoration:none}
 .pt .tx{font-size:15px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s,margin .6s;margin:0;max-width:30ch}
 .pt.deep .tx{max-height:130px;opacity:.92;margin-bottom:12px}
@@ -308,8 +308,8 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .pt .tg{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:#0000000f}
 .parts.lt .pt{background:radial-gradient(ellipse at 50% 28%,#fff,#eceeee 75%);color:#1b1d1e;border-radius:4px}
 .parts.dk .pt{background:#151515;color:#eee;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);box-shadow:inset 0 0 0 1px #2c2c2c}
-.parts.dk .pt.deep{box-shadow:inset 0 0 0 3px #c8f000}
-.parts.dk .pt .more{color:#c8f000}
+.parts.dk .pt.deep{box-shadow:inset 0 0 0 3px #f37a1f}
+.parts.dk .pt .more{color:#f37a1f}
 .parts.dk .pt .tg{background:#ffffff14}
 .parts.dk .pt .art svg{filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))}
 .pt.deep[data-m=b],.pt.deep[data-m=x]{color:#f3efe6}.pt.deep[data-m=e]{color:#17220f}
@@ -356,7 +356,7 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .pov.act .ptx>*{opacity:1;transform:none}
 .pov.act .ptx>*:nth-child(2){transition-delay:.08s}.pov.act .ptx>*:nth-child(3){transition-delay:.16s}.pov.act .ptx>*:nth-child(4){transition-delay:.24s}
 .ptx .cat{font-size:13px;letter-spacing:.22em;text-transform:uppercase}
-.ptx h4{margin:8px 0 14px;font:800 clamp(36px,5vw,60px)/1.02 "Barlow Condensed",sans-serif}
+.ptx h4{margin:8px 0 14px;font:800 clamp(36px,5vw,60px)/1.02 Jost,sans-serif}
 .ptx .tx{font-size:18px;max-width:40ch;margin-bottom:22px}
 .ptx .row{display:flex;gap:10px;flex-wrap:wrap}
 .pov .pcl{position:absolute;right:16px;top:16px;z-index:3;background:#111c;color:#fff;border-color:#0000}
@@ -390,7 +390,7 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .ego .pill{max-width:calc(100% - 220px)}
 .ego .hud{position:absolute;right:14px;top:14px;z-index:4;background:#0d1510cc;border:1px solid #ffffff26;border-radius:12px;padding:10px 14px;min-width:170px;color:#fff;pointer-events:none}
 .ego .hud small{display:block;color:#cfd8d2;font-size:13px;line-height:1.3}
-.ego .hud .rv{font:800 36px/1.05 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ego .hud .rv{font:800 36px/1.05 Jost,sans-serif;font-variant-numeric:tabular-nums}
 .ego .hud .bar{height:6px;background:#ffffff22;border-radius:3px;margin:6px 0;overflow:hidden}
 .ego .hud .bar i{display:block;height:100%;width:0;background:var(--acc)}
 .ego .hud .bar.hi i{background:#ff7a45}
@@ -400,11 +400,121 @@ input[type=range]{width:min(100%,420px);accent-color:var(--acc);height:44px;marg
 .cock .g7[hidden]{display:none}
 .cock .lbl{color:var(--mute);font-weight:600}
 .cock .gas{min-height:64px;padding:0 36px;font-size:20px;margin-left:auto;background:var(--acc);color:#111;border-color:var(--acc);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .08s,box-shadow .15s}
-.cock .gas.on{transform:scale(.96);box-shadow:0 0 0 7px #f5c40040}
+.cock .gas.on{transform:scale(.96);box-shadow:0 0 0 7px #f37a1f40}
 @media(max-width:600px){.ego .pill{max-width:calc(100% - 32px)}.ego .hud{top:auto;bottom:12px;right:12px;min-width:0;padding:8px 10px}.ego .hud .rv{font-size:26px}.cock .gas{width:100%;margin-left:0}}
-.xs5{height:380vh}.xps{height:100%;border-radius:0}.xps .xcap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:800 clamp(28px,4vw,46px)/1 "Barlow Condensed",sans-serif;color:var(--ink)}.xps .xhint{position:absolute;left:0;right:0;top:6%;text-align:center;color:var(--mute);font-weight:600;transition:opacity .4s}
+.xsc5{height:380vh}.xps{height:100%;border-radius:0}.xps .xcap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:800 clamp(28px,4vw,46px)/1 Jost,sans-serif;color:var(--ink)}.xps .xhint{position:absolute;left:0;right:0;top:6%;text-align:center;color:var(--mute);font-weight:600;transition:opacity .4s}
 footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.open .half{transform:none!important;opacity:0}.anim>*{transition:opacity .3s}}
+
+/* ===== Stil nach Vorlage: Orange, Schwarz, Weiß, schräge Parallelogramme ===== */
+:root{color-scheme:light;--bg:#fff;--bg2:#f2f2f2;--ink:#111;--mute:#4d4d4d;--acc:#f37a1f;--dk:#1a1a1a;--line:#0000001f;--gray:#4d4d4d;--sl:.287}
+body{font:16px/1.6 Jost,system-ui,sans-serif;background:#fff;color:#111}
+h1,h2,h3,h4{font-family:Jost,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.1}
+header{background:#1a1a1a;border:0;color:#fff}
+.hb{min-height:56px;padding-block:0}
+.logo{font:italic 700 20px/1 Jost,sans-serif;background:var(--acc);color:#fff;border-radius:0;padding:16px 22px;letter-spacing:.02em;text-transform:uppercase;align-self:stretch;display:flex;align-items:center}
+nav a{color:#fff;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+nav a:hover{color:var(--acc)}
+button,.btn{font:600 13px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:0;border:0;background:#1a1a1a;color:#fff;min-height:44px;padding:0 20px}
+button:hover,.btn:hover{border:0;background:#000;box-shadow:inset 0 -3px 0 var(--acc)}
+button[aria-pressed=true],.btn.solid{background:var(--acc);color:#fff}
+.btn.solid::after,.more-arrow::after{content:"›";font-size:20px;line-height:1;margin-left:6px}
+#snd{background:transparent;border:0;color:#fff}
+.seg{border:0;padding:0;gap:0;border-radius:0}
+.seg button{min-width:96px;background:#e6e6e6;color:#111}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc)}
+
+/* Einstieg mit Bild-Platzhalter und schrägen Kacheln */
+.intro{padding:0 0 56px;background:#fff}
+.hero0{position:relative;height:clamp(340px,52vh,520px);background:repeating-linear-gradient(135deg,#5a5a5a 0 2px,#666 2px 22px);display:flex;align-items:flex-end;overflow:hidden}
+.hero0::before{content:"Bildplatzhalter: Foto aus dem Einsatz";position:absolute;right:20px;top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffffffb0}
+.hero0 .wrap{width:100%;padding-bottom:44px}
+.hero0 h1{color:#fff;font-size:clamp(34px,5vw,60px);max-width:16ch;text-shadow:0 2px 20px #0005}
+.hero0 h1::after,.grp h2::after,.eh h3::after{content:"";display:block;width:44px;height:5px;background:currentColor;margin-top:16px}
+.eh h3::after{background:var(--acc);height:4px;margin-top:12px}
+.intro .lead{max-width:680px;margin:48px auto 0;color:#111;font-size:18px}
+.intro small{display:block;max-width:680px;margin:10px auto 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:40px auto 0}
+.stats b{display:block;font:700 clamp(54px,8vw,96px)/1 Jost,sans-serif;color:var(--acc)}
+.stats span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.toc{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 0;margin-top:56px}
+.toc a{--o:48px;height:168px;border:0;border-radius:0;background:var(--gray);color:#fff;padding:22px calc(var(--o) + 14px) 22px calc(var(--o) + 8px);display:flex;flex-direction:column;justify-content:flex-end;clip-path:polygon(var(--o) 0,100% 0,calc(100% - var(--o)) 100%,0 100%);margin-right:-26px;transition:background .3s,box-shadow .3s}
+.toc a b{font:700 18px/1.15 Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.toc a span{color:#ffffffc0;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:#1a1a1a;box-shadow:inset 0 -6px 0 var(--acc)}
+
+/* Gruppen: schwarzes Band mit schrägem Feld */
+.grp{position:relative;overflow:hidden;background:#000;color:#fff;padding:64px 0 56px}
+.grp::before{content:"";position:absolute;right:-4%;top:0;bottom:0;width:min(46%,560px);background:var(--gray);clip-path:polygon(28% 0,100% 0,72% 100%,0 100%);opacity:.9}
+.grp::after{content:"";position:absolute;right:calc(min(46%,560px)*.28 - 4%);top:0;bottom:0;width:4px;background:var(--acc);transform-origin:top;transform:skewX(-16deg);display:none}
+.grp .wrap{position:relative}
+.grp h2{font-size:clamp(30px,4vw,46px);max-width:20ch}
+.grp h2 em{font-style:normal;color:var(--acc)}
+.grp p{color:#ffffffd0;font-size:17px}
+
+/* Versionen */
+.ex{border:0;padding:64px 0 48px}
+.tag{color:var(--acc);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.eh h3{font-size:clamp(26px,3vw,36px)}
+.d{color:#333}
+.note{color:var(--mute)}.note b{color:#111}
+.stage,.sbs{border-radius:0}
+.pill,.count,.cap,.hint,.fact,.gauge,.cta,.mp span,.lab span{border-radius:0!important}
+.pill,.cap,.hint{background:#000d;letter-spacing:.02em}
+
+/* Produktwelten: Benzin hell, Akku schwarz */
+.pn .bgart,.pt .scn .bgart,.pov .pbg .bgart{display:none}
+.pn.b{background:#fff;color:#111}
+.pn.e{background:#000;color:#fff}
+.pn::before{content:"";position:absolute;right:-8%;top:0;bottom:0;width:48%;clip-path:polygon(28% 0,100% 0,72% 100%,0 100%);background:#0000000d}
+.pn.e::before{background:#ffffff14}
+.kick{border-radius:0;background:var(--acc);color:#fff;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.pn h3 em{font-style:normal;color:var(--acc)}
+
+/* 3C Säge-Buttons als Parallelogramm */
+.sbs{background:#f2f2f2}
+.sb .h{border-radius:0;font:700 17px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.sb.b .h{background:var(--acc);color:#fff}
+.sb.e .h{background:#000;color:#fff}
+.sb .t{clip-path:polygon(20px 0,100% 0,calc(100% - 10px) 50%,10px 50%)}
+.sb .u{clip-path:polygon(10px 50%,calc(100% - 10px) 50%,calc(100% - 20px) 100%,0 100%)}
+
+/* dunkle Bühnen neutral statt grün */
+.xp{background:radial-gradient(ellipse at 50% 40%,#2a2a2a,#000 75%)}
+.xp text{font-family:Jost,sans-serif;stroke:#000;letter-spacing:.04em}
+.chips{background:radial-gradient(ellipse at 50% 30%,#2a2a2a,#000 75%)}
+.xs5{background:#4d4d4d}.mp{border-radius:0}
+.xps .xcap{color:#fff;text-transform:uppercase;letter-spacing:.06em}
+.xps .xhint{color:#ffffffb0}
+.sp{background:#000;color:#fff;border-left:5px solid var(--acc)}
+.sp h4{font:700 26px/1.1 Jost,sans-serif;color:#fff}
+.hs::before{background:var(--acc)}
+.hsm i,.mp i{border-radius:0;color:#fff}
+.lab b{border-radius:0;transform:rotate(45deg)}
+
+/* 6A Kacheln */
+.pt h4{font:700 clamp(20px,1.9vw,25px)/1.15 Jost,sans-serif}
+.pt .more{color:var(--acc)}
+.pt .tg{border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.parts.lt .pt{background:#f2f2f2;border-radius:0}
+.parts.dk .pt{background:#1a1a1a}
+.parts.dk .pt.deep{box-shadow:inset 0 0 0 3px var(--acc)}
+.parts.dk .pt .more{color:var(--acc)}
+.scn.b,.pov .pbg.b{background:#fff}
+.scn.e,.pov .pbg.e{background:#000}
+.scn.b::before,.scn.e::before,.pov .pbg.b::before,.pov .pbg.e::before{content:"";position:absolute;right:-10%;top:0;bottom:0;width:60%;clip-path:polygon(28% 0,100% 0,72% 100%,0 100%);background:#0000000f}
+.scn.e::before,.pov .pbg.e::before{background:#ffffff14}
+.pt.deep[data-m=b]{color:#111}.pt.deep[data-m=e],.pt.deep[data-m=x]{color:#fff}
+.pt.deep[data-m=b] .more,.pt.deep[data-m=e] .more{color:var(--acc)}
+.pov{color:#111}.pov[data-m=e],.pov[data-m=x]{color:#fff}
+.ptx h4{font:700 clamp(32px,4.4vw,54px)/1.05 Jost,sans-serif}
+.pov .pnx{background:var(--acc);color:#fff}
+.pov .pcl{background:#1a1a1a;color:#fff}
+
+footer{background:#f2f2f2;color:#333;padding:0 0 48px;font-size:14px}
+footer::before{content:"";display:block;height:56px;background:var(--acc);margin-bottom:40px}
+@media(max-width:600px){.stats{grid-template-columns:1fr;text-align:center}.toc a{margin-right:0;--o:36px}}
 </style>
 </head>
 <body>
@@ -424,10 +534,11 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
 
 <main>
 <section class="intro" id="top">
+  <div class="hero0"><div class="wrap"><h1>Zwei Antriebe, eine Bühne: neun Ideen</h1></div></div>
   <div class="wrap">
-    <h1>Kettensäge zum Anfassen: 9 ausgewählte Ideen</h1>
-    <p>Benzin und Akku bekommen jeweils ihren eigenen Auftritt, ohne Vergleichstabelle. Jede Idee funktioniert mit Maus und Finger. Oben rechts lässt sich der Ton einschalten.</p>
-    <small>Produktnamen, Texte und Grafiken sind Platzhalter.</small>
+    <p class="lead">Die eine startet mit dem Seilzug, die andere auf Knopfdruck. Benzin und Akku bekommen jeweils ihren eigenen Auftritt, ohne Vergleichstabelle. Jede Idee funktioniert mit Maus und Finger. Oben rechts lässt sich der Ton einschalten.</p>
+    <small>Produktnamen, Texte und Bilder sind Platzhalter.</small>
+    <div class="stats"><div><b>9</b><span>Ideen</span></div><div><b>2</b><span>Modelle</span></div><div><b>14</b><span>Bauteile</span></div></div>
     <div class="toc">
       <a href="#v2c"><b>2C Scroll-Säge</b><span>Scrollytelling sägt mit</span></a>
       <a href="#v3c"><b>3C Säge-Button</b><span>Ein Klick sägt den Button durch</span></a>
@@ -442,7 +553,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<div class="grp" id="idee2"><div class="wrap"><h2>Idee 2: Die Seite zersägen</h2><p>Der Einstieg der Seite ist ein Holzbalken. Erst der Schnitt öffnet ihn, dahinter warten beide Modelle in ihrer eigenen Welt.</p></div></div>
+<div class="grp" id="idee2"><div class="wrap"><h2><em>Idee 2:</em> Die Seite zersägen</h2><p>Der Einstieg der Seite ist ein Holzbalken. Erst der Schnitt öffnet ihn, dahinter warten beide Modelle in ihrer eigenen Welt.</p></div></div>
 
 <section class="ex" id="v2c" style="padding-bottom:24px;border:0"><div class="wrap">
   <div class="eh"><div><p class="tag">Version 2C</p><h3>Scroll-Säge</h3><p class="d">Scrollytelling: Einfach weiterscrollen. Die Säge läuft mit dem Scrollen durch den Balken, dann öffnet sich der Block und die Modelle erscheinen. Zurückscrollen setzt alles wieder zusammen.</p></div></div>
@@ -456,7 +567,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
   </div>
 </div></div>
 
-<div class="grp" id="idee3"><div class="wrap"><h2>Idee 3: Weitere Ideen in diese Richtung</h2><p>Kleinere Interaktionen mit demselben Gefühl, die sich auf der ganzen Seite einsetzen lassen.</p></div></div>
+<div class="grp" id="idee3"><div class="wrap"><h2><em>Idee 3:</em> Weitere Ideen in diese Richtung</h2><p>Kleinere Interaktionen mit demselben Gefühl, die sich auf der ganzen Seite einsetzen lassen.</p></div></div>
 
 <section class="ex" id="v3c"><div class="wrap">
   <div class="eh"><div><p class="tag">Version 3C</p><h3>Säge-Button</h3><p class="d">Ein Klick auf den Button: eine kleine Säge läuft durch, Späne fliegen, der Button springt kurz auseinander. Gut für „In den Warenkorb“ oder „Händler finden“.</p></div></div>
@@ -465,7 +576,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
     <button class="sb e" data-m="e"><span class="h t">Akku-Säge entdecken</span><span class="h u" aria-hidden="true">Akku-Säge entdecken</span><i class="bk"></i><span class="ms"></span></button>
   </div>
 </div></section>
-<div class="grp" id="idee4"><div class="wrap"><h2>Idee 4: Im Stil Ihrer Vorlagen</h2><p>Die Gestaltung aus den Aufnahmen und Screenshots übertragen auf die Kettensäge: Röntgen-Streifen, Hotspots mit Zoom und Schicht für Schicht beim Scrollen. Nur der Stil, keine fremden Marken.</p></div></div>
+<div class="grp" id="idee4"><div class="wrap"><h2><em>Idee 4:</em> Im Stil Ihrer Vorlagen</h2><p>Die Gestaltung aus den Aufnahmen und Screenshots übertragen auf die Kettensäge: Röntgen-Streifen, Hotspots mit Zoom und Schicht für Schicht beim Scrollen. Nur der Stil, keine fremden Marken.</p></div></div>
 
 <section class="ex" id="v4a"><div class="wrap">
   <div class="eh"><div><p class="tag">Version 4A</p><h3>Röntgen-Streifen</h3><p class="d">Ein heller Streifen folgt dem Mauszeiger. Darin wird die Säge zum gläsernen Modell und das Innenleben läuft. Ein Klick auf „Mehr dazu“ öffnet die Erklärung.</p></div>
@@ -498,7 +609,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
   <div class="seg lseg"><button data-m="b" aria-pressed="true">Benzin</button><button data-m="e" aria-pressed="false">Akku</button></div>
 </div></div>
 
-<div class="grp" id="idee5"><div class="wrap"><h2>Idee 5: Neue Ansätze</h2><p>Mutigere Ideen, die über das Sägen hinausgehen: Technik zum Auseinandernehmen und reine Show.</p></div></div>
+<div class="grp" id="idee5"><div class="wrap"><h2><em>Idee 5:</em> Neue Ansätze</h2><p>Mutigere Ideen, die über das Sägen hinausgehen: Technik zum Auseinandernehmen und reine Show.</p></div></div>
 
 <section class="ex" id="v5b"><div class="wrap">
   <div class="eh"><div><p class="tag">Version 5B</p><h3>Explosionszeichnung</h3><p class="d">Mit dem Regler zieht man die Säge auseinander. Jedes Teil schwebt an seinen Platz und bekommt seinen Namen. Funktioniert für beide Modelle.</p></div>
@@ -512,7 +623,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
 <section class="ex" id="v5bs" style="padding-bottom:24px;border:0"><div class="wrap">
   <div class="eh"><div><p class="tag">Version 5B auf Scroll</p><h3>Explosionszeichnung beim Scrollen</h3><p class="d">Wie 5B, nur ohne Regler: Beim Scrollen zerlegt sich die Säge, die Teile schweben an ihren Platz und bekommen ihre Namen. Danach setzt sie sich wieder zusammen und das Akku-Modell übernimmt. Zurückscrollen spielt alles rückwärts ab.</p></div></div>
 </div></section>
-<div class="scrolly xs5" id="s5bs"><div class="sticky"><div class="stage xp xps"><div class="sxh"></div><p class="xcap"></p><p class="xhint">Scrollen zerlegt die Säge</p></div></div></div>
+<div class="scrolly xsc5" id="s5bs"><div class="sticky"><div class="stage xp xps"><div class="sxh"></div><p class="xcap"></p><p class="xhint">Scrollen zerlegt die Säge</p></div></div></div>
 
 <section class="ex" id="v5d"><div class="wrap">
   <div class="eh"><div><p class="tag">Version 5D</p><h3>Späne formen das Produkt</h3><p class="d">Tausende Sägespäne fliegen zusammen und bilden die Säge. Der Mauszeiger oder Finger wirbelt sie auf, danach finden sie zurück. Beim Modellwechsel verwandelt sich die eine Säge in die andere.</p></div>
@@ -520,9 +631,9 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
   <div class="stage chips" id="s5d"><canvas class="fill"></canvas></div>
 </div></section>
 
-<div class="grp" id="idee6"><div class="wrap"><h2>Idee 6: Die Einzelteile</h2><p>Jedes Bauteil bekommt seine eigene Bühne, für Benzin und Akku. Der Stil folgt Ihrer Vorlage: frei schwebende Teile, kleine Kategoriezeile, große Überschrift.</p></div></div>
+<div class="grp" id="idee6"><div class="wrap"><h2><em>Idee 6:</em> Die Einzelteile</h2><p>Jedes Bauteil bekommt seine eigene Bühne, für Benzin und Akku. Der Stil folgt Ihrer Vorlage: frei schwebende Teile, kleine Kategoriezeile, große Überschrift.</p></div></div>
 <section class="ex" id="v6a"><div class="wrap">
-  <div class="eh"><div><p class="tag">Version 6A</p><h3>Teile-Galerie</h3><p class="d">Wer länger mit der Maus auf einer Kachel bleibt (der gelbe Strich unten läuft voll), verändert sie: Der Hintergrund wird zur Welt des Modells, das Teil kommt näher und fängt an zu arbeiten, dazu erscheint ein kurzer Text. Am Handy reicht ein Tippen. Ein Klick holt das Teil groß auf die Bühne: Es fliegt aus der Kachel, der Hintergrund öffnet sich kreisförmig vom Klickpunkt aus, eine Druckwelle und Funken starten die Animation.</p></div>
+  <div class="eh"><div><p class="tag">Version 6A</p><h3>Teile-Galerie</h3><p class="d">Wer länger mit der Maus auf einer Kachel bleibt (der orange Strich unten läuft voll), verändert sie: Der Hintergrund wird zur Welt des Modells, das Teil kommt näher und fängt an zu arbeiten, dazu erscheint ein kurzer Text. Am Handy reicht ein Tippen. Ein Klick holt das Teil groß auf die Bühne: Es fliegt aus der Kachel, der Hintergrund öffnet sich kreisförmig vom Klickpunkt aus, eine Druckwelle und Funken starten die Animation.</p></div>
   <div class="ctl"><div class="seg"><button data-f="all" aria-pressed="true">Alle</button><button data-f="b" aria-pressed="false">Benzin</button><button data-f="e" aria-pressed="false">Akku</button></div><div class="seg"><button data-s="lt" aria-pressed="true">Hell</button><button data-s="dk" aria-pressed="false">Dunkel</button></div></div></div>
   <div class="parts lt"></div>
   <div class="pov" hidden role="dialog" aria-modal="true" aria-label="Bauteil im Detail"><div class="pbg"></div><canvas class="dust"></canvas><button class="pcl">✕ Schließen</button>
@@ -569,7 +680,7 @@ function drawWood(c,w,h,kind){
 function fitCanvas(cv){const d=DPR(),w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.max(1,Math.round(w*d));cv.height=Math.max(1,Math.round(h*d));const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,w,h}}
 
 function saw(m){
-  const dk='#24282c',y='#f5c400',b=m==='b';
+  const dk='#1a1a1a',y='#f37a1f',b=m==='b';
   const extra=b
     ?`<g fill="${dk}"><rect x="124" y="44" width="54" height="5" rx="2"/><rect x="124" y="54" width="54" height="5" rx="2"/><rect x="124" y="64" width="54" height="5" rx="2"/><rect x="124" y="74" width="54" height="5" rx="2"/></g><circle cx="94" cy="118" r="8" fill="#3a3f44" stroke="${y}" stroke-width="2"/><path d="M76 46 L58 34" stroke="${dk}" stroke-width="3"/><rect x="38" y="26" width="26" height="10" rx="5" fill="${dk}"/>`
     :`<rect x="80" y="56" width="78" height="42" rx="8" fill="${dk}"/><g fill="#7df0a0"><circle cx="94" cy="87" r="3"/><circle cx="104" cy="87" r="3"/><circle cx="114" cy="87" r="3"/><circle cx="124" cy="87" r="3" fill="#3d4a44"/></g><path d="M144 62 L135 77 H142 L137 92 L151 73 H144 L149 62Z" fill="${y}"/>`;
@@ -582,7 +693,7 @@ function saw(m){
 <path d="M68 104 H194 V118 Q192 134 176 134 H88 Q70 132 68 116 Z" fill="${dk}"/>
 <path d="M92 34 Q96 8 128 8 H170 Q188 8 190 30" fill="none" stroke="${dk}" stroke-width="10" stroke-linecap="round"/>
 <path d="M197 18 L209 20 L203 76 L192 74 Z" fill="${dk}"/>${extra}
-<text x="186" y="125" text-anchor="end" fill="${y}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16">${b?'B 50':'E 40'}</text></svg>`;
+<text x="186" y="125" text-anchor="end" fill="${y}" font-family="Jost,sans-serif" font-weight="800" font-size="16">${b?'B 50':'E 40'}</text></svg>`;
 }
 const SAW_TIP=[408,94];
 
@@ -595,7 +706,7 @@ function trees(){const r=rng(5);let s='';for(let i=0;i<18;i++){const x=r()*420-1
 function garden(){const r=rng(9);let s='';for(let i=0;i<9;i++){const x=i*50+r()*20,rx=40+r()*20;s+=`<ellipse cx="${x.toFixed(0)}" cy="${(175-r()*20).toFixed(0)}" rx="${rx.toFixed(0)}" ry="${(30+r()*14).toFixed(0)}" fill="${i%2?'#7fa84f':'#6d9944'}"/>`}
   return `<svg class="bgart" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">${s}<rect y="180" width="400" height="20" fill="#8fb35a"/></svg>`}
 function panel(m){const d=INFO[m];let i=0;const s=()=>` style="--i:${i++}"`;
-  return `<article class="pn ${m} anim">${m==='b'?trees():garden()}<span class="kick"${s()}>${d.k}</span><div class="pic"${s()}>${saw(m)}</div><h3${s()}>${d.n}</h3><p${s()}>${d.t}</p><ul${s()}>${d.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn solid" href="#top"${s()}>Mehr erfahren</a></article>`}
+  return `<article class="pn ${m} anim">${m==='b'?trees():garden()}<span class="kick"${s()}>${d.k}</span><div class="pic"${s()}>${saw(m)}</div><h3${s()}>${d.n.replace(/(B 50|E 40)/,'<em>$1</em>')}</h3><p${s()}>${d.t}</p><ul${s()}>${d.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn solid" href="#top"${s()}>Mehr erfahren</a></article>`}
 
 function Dust(cv){
   let c,W=0,H=0,ps=[],run=false;
@@ -675,7 +786,7 @@ safe(()=>{
       requestAnimationFrame(tick)}});
 });
 function sawX(m,o={}){
-  const dk='#24282c',y='#f5c400',b=m==='b',W='rgba(235,245,255,.8)',F='rgba(200,225,255,.07)';
+  const dk='#1a1a1a',y='#f37a1f',b=m==='b',W='rgba(235,245,255,.8)',F='rgba(200,225,255,.07)';
   const G=(n,dx,dy,s)=>`<g class="p" data-n="${n}" data-dx="${dx}" data-dy="${dy}">${s}</g>`;
   const P={body:'M70 50 Q74 32 98 30 H168 Q192 32 194 56 V118 Q192 134 176 134 H88 Q70 132 68 116 Z',low:'M68 104 H194 V118 Q192 134 176 134 H88 Q70 132 68 116 Z',rear:'M70 70 H34 Q14 70 14 90 V102 Q14 124 36 124 H72',top:'M92 34 Q96 8 128 8 H170 Q188 8 190 30',guard:'M197 18 L209 20 L203 76 L192 74 Z'};
   const tube=(d,w)=>`<g class="s"><path d="${d}" fill="none" stroke="${dk}" stroke-width="${w}" stroke-linecap="round"/></g><g class="g"><path class="tube" d="${d}" fill="none" stroke="rgba(200,225,255,.16)" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${W}" stroke-width="1"/></g>`;
@@ -695,11 +806,11 @@ function sawX(m,o={}){
     s+=G('Akkuzellen',-50,62,`<rect x="80" y="56" width="78" height="42" rx="6" fill="rgba(125,240,160,.06)" stroke="#7df0a0" stroke-width="1.2"/>${cells}<rect x="84" y="69.5" width="70" height="2" fill="#d07a3a"/><rect x="84" y="82.5" width="70" height="2" fill="#d07a3a"/>`);
     let teeth='';for(let i=0;i<12;i++)teeth+=`<rect x="174" y="80" width="4" height="7" rx="1" fill="#c97a3f" transform="rotate(${i*30} 176 96)"/>`;
     s+=G('Bürstenloser Motor',70,25,`<circle cx="176" cy="96" r="16" fill="#3a4148" stroke="#cfd5da" stroke-width="1.2"/>${teeth}<g class="spin" style="transform-origin:176px 96px"><circle cx="176" cy="96" r="7" fill="#9aa3aa"/><rect x="175" y="89" width="2" height="6" fill="#24282c"/></g>`);
-    s+=G('Steuerelektronik',0,-45,`<rect x="96" y="36" width="56" height="16" rx="3" fill="#2f6b4a" stroke="#7df0a0" stroke-width=".8"/><rect x="104" y="40" width="10" height="8" fill="#1c1f22"/><rect x="120" y="41" width="16" height="6" fill="#1c1f22"/><rect x="140" y="40" width="6" height="8" fill="#c9a23a"/>`);
+    s+=G('Steuerelektronik',0,-45,`<rect x="96" y="36" width="56" height="16" rx="3" fill="#2f6b4a" stroke="#7df0a0" stroke-width=".8"/><rect x="104" y="40" width="10" height="8" fill="#1c1f22"/><rect x="120" y="41" width="16" height="6" fill="#1c1f22"/><rect x="140" y="40" width="6" height="8" fill="#b9560f"/>`);
     s+=G('',0,0,`<path class="wire" d="M152 58 C152 50 150 52 148 52" fill="none" stroke="#ff8a3d" stroke-width="2"/><path class="wire" d="M158 80 C168 80 166 96 160 96" fill="none" stroke="#ff8a3d" stroke-width="2"/>`);
   }
   s+=G('Hinterer Handgriff',-90,25,tube(P.rear,14));
-  s+=G('Gehäuse',0,-95,`<g class="s"><path d="${P.body}" fill="${y}"/><path d="${P.low}" fill="${dk}"/>${b?`<g fill="${dk}"><rect x="124" y="44" width="54" height="5" rx="2"/><rect x="124" y="54" width="54" height="5" rx="2"/><rect x="124" y="64" width="54" height="5" rx="2"/><rect x="124" y="74" width="54" height="5" rx="2"/></g><circle cx="94" cy="118" r="8" fill="#3a3f44" stroke="${y}" stroke-width="2"/>`:`<rect x="80" y="56" width="78" height="42" rx="8" fill="${dk}"/><g fill="#7df0a0"><circle cx="94" cy="87" r="3"/><circle cx="104" cy="87" r="3"/><circle cx="114" cy="87" r="3"/></g><path d="M144 62 L135 77 H142 L137 92 L151 73 H144 L149 62Z" fill="${y}"/>`}<text x="186" y="125" text-anchor="end" fill="${y}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16">${b?'B 50':'E 40'}</text></g><g class="g"><path d="${P.body}" fill="${F}" stroke="${W}" stroke-width="1.2"/><path d="M68 104 H194" fill="none" stroke="${W}" stroke-width=".8" stroke-dasharray="3 3"/></g>`);
+  s+=G('Gehäuse',0,-95,`<g class="s"><path d="${P.body}" fill="${y}"/><path d="${P.low}" fill="${dk}"/>${b?`<g fill="${dk}"><rect x="124" y="44" width="54" height="5" rx="2"/><rect x="124" y="54" width="54" height="5" rx="2"/><rect x="124" y="64" width="54" height="5" rx="2"/><rect x="124" y="74" width="54" height="5" rx="2"/></g><circle cx="94" cy="118" r="8" fill="#3a3f44" stroke="${y}" stroke-width="2"/>`:`<rect x="80" y="56" width="78" height="42" rx="8" fill="${dk}"/><g fill="#7df0a0"><circle cx="94" cy="87" r="3"/><circle cx="104" cy="87" r="3"/><circle cx="114" cy="87" r="3"/></g><path d="M144 62 L135 77 H142 L137 92 L151 73 H144 L149 62Z" fill="${y}"/>`}<text x="186" y="125" text-anchor="end" fill="${y}" font-family="Jost,sans-serif" font-weight="800" font-size="16">${b?'B 50':'E 40'}</text></g><g class="g"><path d="${P.body}" fill="${F}" stroke="${W}" stroke-width="1.2"/><path d="M68 104 H194" fill="none" stroke="${W}" stroke-width=".8" stroke-dasharray="3 3"/></g>`);
   if(b)s+=G('Starterseil',-95,-60,`<g class="s"><path d="M76 46 L58 34" stroke="${dk}" stroke-width="3"/><rect x="38" y="26" width="26" height="10" rx="5" fill="${dk}"/></g><g class="g"><path d="M76 46 L58 34" stroke="${W}" stroke-width="1"/><rect x="38" y="26" width="26" height="10" rx="5" fill="${F}" stroke="${W}"/></g>`);
   s+=G('Vorderer Handgriff',-10,-135,tube(P.top,10));
   s+=G('Handschutz mit Kettenbremse',75,-105,`<g class="s"><path d="${P.guard}" fill="${dk}"/></g><g class="g"><path d="${P.guard}" fill="${F}" stroke="${W}" stroke-width="1"/></g>`);
@@ -732,12 +843,12 @@ safe(()=>{
 /* 4D Hotspots mit Zoom */
 safe(()=>{
   const sec=$('#v4d'),st=$('#s4d'),zw=$('.zw',st),w=$('.sxw',zw),sp=$('.sp',st),cb=$('.closeb',st);
-  const OIL={id:'oil',x:300,y:94,l:'Kettenschmierung',t:'Ölfluss am Schwert',p:'Eine Ölpumpe fördert Haftöl in die Führungsnut des Schwerts. Die Kette nimmt es mit und läuft über die ganze Länge geschmiert.',x2:false,f:'<path d="M186 86 H392" stroke="#ffb020" stroke-width="3"/><path d="M392 102 H186" stroke="#ffb020" stroke-width="3"/>'};
+  const OIL={id:'oil',x:300,y:94,l:'Kettenschmierung',t:'Ölfluss am Schwert',p:'Eine Ölpumpe fördert Haftöl in die Führungsnut des Schwerts. Die Kette nimmt es mit und läuft über die ganze Länge geschmiert.',x2:false,f:'<path d="M186 86 H392" stroke="#f37a1f" stroke-width="3"/><path d="M392 102 H186" stroke="#f37a1f" stroke-width="3"/>'};
   const BRK={id:'brk',x:203,y:40,l:'Kettenbremse',t:'Kettenbremse',p:'Schlägt die Säge zurück, trifft die Hand auf den Handschutz. Die Kettenbremse stoppt die Kette dann sofort.',x2:false,f:'<path d="M222 8 A40 40 0 0 1 228 60" stroke="#ff5a2a" stroke-width="3"/><path d="M228 60 l-8 -2 m8 2 l2 -8" stroke="#ff5a2a" stroke-width="3" style="animation:none"/>'};
-  const HS={b:[{id:'cool',x:150,y:62,l:'Kühlung',t:'Kühlluft am Zylinder',p:'Das Lüfterrad am Schwungrad drückt Luft über die Rippen des Zylinders. So bleibt der Motor auch bei langer Arbeit auf Temperatur.',x2:true,f:'<path d="M84 50 C110 30 120 42 178 40" stroke="#ffb020" stroke-width="3"/><path d="M84 66 C112 56 130 60 180 58" stroke="#ffb020" stroke-width="3"/><path d="M84 82 C112 80 130 78 180 76" stroke="#ffb020" stroke-width="3"/>'},
-      {id:'start',x:50,y:31,l:'Start',t:'Starterseil',p:'Ein kurzer Zug am Starterseil dreht das Schwungrad und bringt den Motor in Gang.',x2:true,f:'<path d="M52 31 L100 68" stroke="#ffb020" stroke-width="3"/><path d="M100 44 A24 24 0 1 1 76 68" stroke="#ffb020" stroke-width="3"/>'},OIL,BRK],
-           e:[{id:'en',x:119,y:77,l:'Energiefluss',t:'Vom Akku zum Motor',p:'Der Akku liefert Strom an die Steuerelektronik. Sie regelt, wie viel davon beim Motor ankommt, je nachdem wie weit der Gashebel gedrückt ist.',x2:true,f:'<path d="M119 70 C119 58 122 52 124 48" stroke="#ffb020" stroke-width="3"/><path d="M152 44 C192 44 198 70 180 80" stroke="#ffb020" stroke-width="3"/><path d="M152 80 C162 82 164 88 166 92" stroke="#ffb020" stroke-width="3"/>'},
-      {id:'mot',x:176,y:96,l:'Motor',t:'Bürstenloser Motor',p:'Ein bürstenloser Motor arbeitet ohne Schleifkontakte. Das macht ihn leise und wartungsarm.',x2:true,f:'<circle cx="176" cy="96" r="24" stroke="#ffb020" stroke-width="3"/>'},OIL,BRK]};
+  const HS={b:[{id:'cool',x:150,y:62,l:'Kühlung',t:'Kühlluft am Zylinder',p:'Das Lüfterrad am Schwungrad drückt Luft über die Rippen des Zylinders. So bleibt der Motor auch bei langer Arbeit auf Temperatur.',x2:true,f:'<path d="M84 50 C110 30 120 42 178 40" stroke="#f37a1f" stroke-width="3"/><path d="M84 66 C112 56 130 60 180 58" stroke="#f37a1f" stroke-width="3"/><path d="M84 82 C112 80 130 78 180 76" stroke="#f37a1f" stroke-width="3"/>'},
+      {id:'start',x:50,y:31,l:'Start',t:'Starterseil',p:'Ein kurzer Zug am Starterseil dreht das Schwungrad und bringt den Motor in Gang.',x2:true,f:'<path d="M52 31 L100 68" stroke="#f37a1f" stroke-width="3"/><path d="M100 44 A24 24 0 1 1 76 68" stroke="#f37a1f" stroke-width="3"/>'},OIL,BRK],
+           e:[{id:'en',x:119,y:77,l:'Energiefluss',t:'Vom Akku zum Motor',p:'Der Akku liefert Strom an die Steuerelektronik. Sie regelt, wie viel davon beim Motor ankommt, je nachdem wie weit der Gashebel gedrückt ist.',x2:true,f:'<path d="M119 70 C119 58 122 52 124 48" stroke="#f37a1f" stroke-width="3"/><path d="M152 44 C192 44 198 70 180 80" stroke="#f37a1f" stroke-width="3"/><path d="M152 80 C162 82 164 88 166 92" stroke="#f37a1f" stroke-width="3"/>'},
+      {id:'mot',x:176,y:96,l:'Motor',t:'Bürstenloser Motor',p:'Ein bürstenloser Motor arbeitet ohne Schleifkontakte. Das macht ihn leise und wartungsarm.',x2:true,f:'<circle cx="176" cy="96" r="24" stroke="#f37a1f" stroke-width="3"/>'},OIL,BRK]};
   let m='b',cur=null;
   function close(){cur=null;zw.style.transform='';st.classList.remove('zoom');w.style.setProperty('--t',0);w.classList.remove('run');$$('.flow',w).forEach(f=>f.classList.remove('on'))}
   function open(h){cur=h;const W=st.clientWidth,H=st.clientHeight,mob=W<760,s=mob?2:2.4,hx=h.x/420*w.clientWidth,hy=h.y/170*w.clientHeight;
@@ -781,7 +892,7 @@ safe(()=>{
 
 /* 5D Späne formen das Produkt */
 safe(()=>{
-  const sec=$('#v5d'),st=$('#s5d'),cv=$('canvas',st),N=2600,COL=['#e2b77c','#c89458','#f3d6a6','#f5c400'];
+  const sec=$('#v5d'),st=$('#s5d'),cv=$('canvas',st),N=2600,COL=['#e2b77c','#c89458','#f3d6a6','#f37a1f'];
   let c,W=0,H=0,ps=[],m='b',vis=false,run=false,pt=null,started=false;
   function targets(){const o=document.createElement('canvas');o.width=Math.max(1,W);o.height=Math.max(1,H);const x=o.getContext('2d',{willReadFrequently:true});
     const sc=Math.min(W*.86/420,H*.6/170),ox=(W-420*sc)/2,oy=H*.08;x.save();x.translate(ox,oy);x.scale(sc,sc);x.fillStyle=x.strokeStyle='#000';x.lineCap='round';
@@ -790,7 +901,7 @@ safe(()=>{
     x.globalCompositeOperation='destination-out';
     if(m==='b'){for(let i=0;i<4;i++)x.fillRect(124,44+i*10,54,5);x.beginPath();x.arc(94,118,8,0,7);x.fill();x.globalCompositeOperation='source-over';x.lineWidth=3;x.stroke(new Path2D('M76 46 L58 34'));x.fill(new Path2D('M43 26 h16 a5 5 0 0 1 0 10 h-16 a5 5 0 0 1 0 -10z'))}
     else{x.fill(new Path2D('M144 62 L135 77 H142 L137 92 L151 73 H144 L149 62Z'));x.fillRect(80,56,78,3)}
-    x.restore();x.globalCompositeOperation='source-over';const fs=Math.min(W*.075,56);x.font=`800 ${fs}px "Barlow Condensed",sans-serif`;x.textAlign='center';x.fillStyle='#000';
+    x.restore();x.globalCompositeOperation='source-over';const fs=Math.min(W*.075,56);x.font=`800 ${fs}px Jost,sans-serif`;x.textAlign='center';x.fillStyle='#000';
     x.fillText(m==='b'?'Benzin-Kettensäge B 50':'Akku-Kettensäge E 40',W/2,oy+170*sc+fs*1.1);
     const d=x.getImageData(0,0,o.width,o.height).data,pts=[];for(let yy=0;yy<o.height;yy+=3)for(let xx=0;xx<o.width;xx+=3)if(d[(yy*o.width+xx)*4+3]>128)pts.push({x:xx,y:yy});return pts}
   function assign(){if(!W)return;const pts=targets();if(!pts.length)return;const sh=pts.map((p,i)=>pts[(i*7919)%pts.length]);ps.forEach((p,i)=>{const q=sh[Math.floor(i*sh.length/N)];p.tx=q.x+Math.random()*2-1;p.ty=q.y+Math.random()*2-1})}
@@ -812,7 +923,7 @@ safe(()=>{
 /* 4E Schicht für Schicht */
 safe(()=>{
   const sec=$('#s4e'),sk=$('.sticky',sec),lt=$('.lt',sec),ls=$('.lsaw',sec),dots=$('.ldots',sec),hd=$('header');
-  const BG=[['#f4f3ef','#111'],['#070707','#f3efe6'],['#dfe5e1','#111'],['#0f1f18','#f3efe6'],['#ffffff','#111'],['#050505','#f3efe6']];
+  const BG=[['#ffffff','#111'],['#4d4d4d','#fff'],['#f2f2f2','#111'],['#000000','#fff'],['#ffffff','#111'],['#4d4d4d','#fff']];
   const PULL={'Sägekette':[280,-140],'Schwert':[320,180],'Hinterer Handgriff':[-280,60],'Vorderer Handgriff':[-40,-280],'Handschutz mit Kettenbremse':[220,-260],'Starterseil':[-280,-200],'Gehäuse':[0,-340]};
   const S={b:[['Benzin-Kettensäge B 50','Schicht für Schicht in die Technik. Scrollen Sie weiter.',[]],
               ['Die Kette','Scharfe Zähne, die sich durchs Holz fressen. Das Öl aus der Schwertnut hält sie geschmeidig.',['Sägekette']],
@@ -842,7 +953,7 @@ safe(()=>{
 
 /* 6A Teile-Galerie */
 safe(()=>{
-  const sec=$('#v6a'),g=$('.parts',sec),dk='#24282c',y='#f5c400';
+  const sec=$('#v6a'),g=$('.parts',sec),dk='#1a1a1a',y='#f37a1f';
   const chain=()=>{let s='';const N=24;for(let i=0;i<N;i++){const t=i/N*2*Math.PI,x=100+80*Math.cos(t),yy=70+34*Math.sin(t),a=Math.atan2(34*Math.cos(t),-80*Math.sin(t))*180/Math.PI;
     s+=`<g transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) rotate(${a.toFixed(1)})"><rect x="-6.5" y="-3.5" width="13" height="7" rx="3" fill="${i%2?'#8d959c':'#c3c9ce'}" stroke="#4a5259" stroke-width=".8"/>${i%4===0?'<path d="M-4 3.5 L2 10 L5 3.5Z" fill="#dfe4e8" stroke="#4a5259" stroke-width=".6"/>':''}<circle cx="-4" cy="0" r="1.2" fill="#4a5259"/><circle cx="4" cy="0" r="1.2" fill="#4a5259"/></g>`}return `<g class="spin" style="transform-origin:100px 70px;animation-duration:9s">${s}</g>`};
   const nose=()=>[...Array(10)].map((_,i)=>`<rect x="166" y="60" width="4" height="5" fill="#6c747b" transform="rotate(${i*36} 168 72)"/>`).join('');
@@ -851,16 +962,16 @@ safe(()=>{
     {m:'x',c:'Schwert',h:'Die lange Führung',t:'Führt die Kette in einer Nut und bestimmt, wie dick das Holz sein darf.',s:`<g transform="rotate(-10 100 70)"><path d="M20 58 H168 a14 14 0 0 1 0 28 H20 Z" fill="#c3c9ce" stroke="#6c747b" stroke-width="1.5"/><rect x="34" y="69" width="120" height="6" rx="3" fill="#959da4"/><g class="spin" style="transform-origin:168px 72px">${nose()}<circle cx="168" cy="72" r="8" fill="#9aa3aa" stroke="#6c747b"/></g><circle cx="44" cy="72" r="3" fill="#6c747b"/><circle cx="58" cy="72" r="3" fill="#6c747b"/><rect x="20" y="62" width="10" height="20" fill="#8d959c"/></g>`},
     {m:'x',c:'Handschutz',h:'Sicherheit vor der Hand',t:'Trifft die Hand bei einem Rückschlag auf den Handschutz, löst er die Kettenbremse aus.',s:`<path d="M70 118 C58 74 78 30 122 20 L138 30 C102 42 88 74 94 116 Z" fill="${dk}"/><path d="M122 20 L138 30" stroke="${y}" stroke-width="4" stroke-linecap="round"/><rect x="84" y="112" width="26" height="14" rx="3" fill="#3a3f44"/><circle cx="97" cy="119" r="3" fill="${y}"/>`},
     {m:'b',c:'Zylinder und Kolben',h:'Das schlagende Herz',t:'Hier verbrennt das Gemisch. Die Rippen geben die Wärme an die Kühlluft ab.',s:`<rect x="70" y="36" width="60" height="66" rx="6" fill="#5d666e"/>${[...Array(8)].map((_,i)=>`<rect x="58" y="${39+i*8}" width="84" height="4" rx="2" fill="#aab3ba"/>`).join('')}<rect x="92" y="20" width="16" height="18" rx="3" fill="#e6e6e6"/><rect x="96" y="10" width="8" height="12" fill="#9aa3aa"/><g class="pis"><rect x="80" y="98" width="40" height="22" rx="3" fill="#d9dee2" stroke="#9aa3aa"/><rect x="80" y="102" width="40" height="2" fill="#9aa3aa"/><rect x="80" y="107" width="40" height="2" fill="#9aa3aa"/><rect x="96" y="118" width="8" height="16" fill="#cfd5da"/></g>`},
-    {m:'b',c:'Schwungrad',h:'Wind für den Motor',t:'Das Schwungrad hält den Motor in Schwung, seine Schaufeln blasen Kühlluft über den Zylinder.',s:`<g class="spin" style="transform-origin:100px 70px"><circle cx="100" cy="70" r="52" fill="#3a4148" stroke="#cfd5da" stroke-width="2"/>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6,b=a+.5;return `<path d="M${(100+16*Math.cos(a)).toFixed(1)} ${(70+16*Math.sin(a)).toFixed(1)} Q${(100+34*Math.cos(a+.15)).toFixed(1)} ${(70+34*Math.sin(a+.15)).toFixed(1)} ${(100+48*Math.cos(b)).toFixed(1)} ${(70+48*Math.sin(b)).toFixed(1)}" stroke="#aab3ba" stroke-width="4" fill="none" stroke-linecap="round"/>`}).join('')}<rect x="92" y="18" width="16" height="7" fill="#c9a23a"/><rect x="92" y="115" width="16" height="7" fill="#c9a23a"/></g><circle cx="100" cy="70" r="10" fill="#cfd5da"/><circle cx="100" cy="70" r="4" fill="#5d666e"/>`},
+    {m:'b',c:'Schwungrad',h:'Wind für den Motor',t:'Das Schwungrad hält den Motor in Schwung, seine Schaufeln blasen Kühlluft über den Zylinder.',s:`<g class="spin" style="transform-origin:100px 70px"><circle cx="100" cy="70" r="52" fill="#3a4148" stroke="#cfd5da" stroke-width="2"/>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6,b=a+.5;return `<path d="M${(100+16*Math.cos(a)).toFixed(1)} ${(70+16*Math.sin(a)).toFixed(1)} Q${(100+34*Math.cos(a+.15)).toFixed(1)} ${(70+34*Math.sin(a+.15)).toFixed(1)} ${(100+48*Math.cos(b)).toFixed(1)} ${(70+48*Math.sin(b)).toFixed(1)}" stroke="#aab3ba" stroke-width="4" fill="none" stroke-linecap="round"/>`}).join('')}<rect x="92" y="18" width="16" height="7" fill="#b9560f"/><rect x="92" y="115" width="16" height="7" fill="#b9560f"/></g><circle cx="100" cy="70" r="10" fill="#cfd5da"/><circle cx="100" cy="70" r="4" fill="#5d666e"/>`},
     {m:'b',c:'Tank',h:'Ausdauer im Wald',t:'Der Tank hält das Benzin-Öl-Gemisch für lange Einsätze fern von jeder Steckdose.',s:`<defs><clipPath id="tk"><path d="M52 52 Q52 36 68 36 H138 Q154 36 154 52 V106 Q154 120 138 120 H68 Q52 120 52 106 Z"/></clipPath></defs><path d="M52 52 Q52 36 68 36 H138 Q154 36 154 52 V106 Q154 120 138 120 H68 Q52 120 52 106 Z" fill="rgba(255,170,60,.2)"/><g clip-path="url(#tk)"><path class="wave" d="M40 80 Q58 72 76 80 T112 80 T148 80 T184 80 V130 H40Z" fill="rgba(240,150,40,.65)"/></g><path d="M52 52 Q52 36 68 36 H138 Q154 36 154 52 V106 Q154 120 138 120 H68 Q52 120 52 106 Z" fill="none" stroke="#e8973a" stroke-width="2.5"/><rect x="124" y="22" width="24" height="15" rx="3" fill="${dk}"/><path d="M64 46 H104" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>`},
-    {m:'b',c:'Vergaser',h:'Die richtige Mischung',t:'Der Vergaser mischt Luft und Kraftstoff, der Gashebel bestimmt wie viel davon in den Motor kommt.',s:`<rect x="58" y="44" width="84" height="54" rx="6" fill="#8d959c" stroke="#5d666e" stroke-width="1.5"/><circle cx="100" cy="71" r="18" fill="#3a4148" stroke="#cfd5da" stroke-width="3"/><g class="spin" style="transform-origin:100px 71px;animation-duration:2.4s"><rect x="84" y="69" width="32" height="4" fill="#cfd5da"/></g><rect x="138" y="54" width="24" height="8" rx="4" fill="#5d666e"/><path d="M60 92 L42 112" stroke="#c3c9ce" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="54" r="4" fill="#c9a23a"/><circle cx="130" cy="88" r="4" fill="#c9a23a"/>`},
-    {m:'b',c:'Zündkerze',h:'Der erste Funke',t:'Ein kräftiger Funke zwischen den Elektroden entzündet das Gemisch im Zylinder.',s:`<g transform="rotate(-30 100 70)"><rect x="94" y="2" width="12" height="10" rx="2" fill="#9aa3aa"/><path d="M90 12 H110 V52 H90Z" fill="#f2f2ee" stroke="#c8c8c0"/>${[0,1,2,3].map(i=>`<rect x="88" y="${17+i*8}" width="24" height="3" fill="#dcdcd4"/>`).join('')}<path d="M84 52 H116 L118 62 H82Z" fill="#b8bfc5"/><rect x="82" y="62" width="36" height="14" fill="#8d959c"/><rect x="90" y="76" width="20" height="28" fill="#c3c9ce"/>${[0,1,2,3,4,5].map(i=>`<rect x="90" y="${79+i*4}" width="20" height="1.5" fill="#8d959c"/>`).join('')}<path d="M100 104 V116 H110 V111" stroke="#6c747b" stroke-width="3" fill="none"/><path class="spark" d="M104 112 l3 -6 l1 5 l5 -2 l-4 5 l5 2 l-6 1 l1 5 l-4 -4 l-3 4 l0 -5Z" fill="#ffd23a"/></g>`},
+    {m:'b',c:'Vergaser',h:'Die richtige Mischung',t:'Der Vergaser mischt Luft und Kraftstoff, der Gashebel bestimmt wie viel davon in den Motor kommt.',s:`<rect x="58" y="44" width="84" height="54" rx="6" fill="#8d959c" stroke="#5d666e" stroke-width="1.5"/><circle cx="100" cy="71" r="18" fill="#3a4148" stroke="#cfd5da" stroke-width="3"/><g class="spin" style="transform-origin:100px 71px;animation-duration:2.4s"><rect x="84" y="69" width="32" height="4" fill="#cfd5da"/></g><rect x="138" y="54" width="24" height="8" rx="4" fill="#5d666e"/><path d="M60 92 L42 112" stroke="#c3c9ce" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="54" r="4" fill="#b9560f"/><circle cx="130" cy="88" r="4" fill="#b9560f"/>`},
+    {m:'b',c:'Zündkerze',h:'Der erste Funke',t:'Ein kräftiger Funke zwischen den Elektroden entzündet das Gemisch im Zylinder.',s:`<g transform="rotate(-30 100 70)"><rect x="94" y="2" width="12" height="10" rx="2" fill="#9aa3aa"/><path d="M90 12 H110 V52 H90Z" fill="#f2f2ee" stroke="#c8c8c0"/>${[0,1,2,3].map(i=>`<rect x="88" y="${17+i*8}" width="24" height="3" fill="#dcdcd4"/>`).join('')}<path d="M84 52 H116 L118 62 H82Z" fill="#b8bfc5"/><rect x="82" y="62" width="36" height="14" fill="#8d959c"/><rect x="90" y="76" width="20" height="28" fill="#c3c9ce"/>${[0,1,2,3,4,5].map(i=>`<rect x="90" y="${79+i*4}" width="20" height="1.5" fill="#8d959c"/>`).join('')}<path d="M100 104 V116 H110 V111" stroke="#6c747b" stroke-width="3" fill="none"/><path class="spark" d="M104 112 l3 -6 l1 5 l5 -2 l-4 5 l5 2 l-6 1 l1 5 l-4 -4 l-3 4 l0 -5Z" fill="#ff9d52"/></g>`},
     {m:'b',c:'Starterseil',h:'Ein Zug genügt',t:'Der Seilzug dreht den Motor an. Eine Feder holt das Seil danach wieder ein.',s:`<g class="spin" style="transform-origin:124px 76px;animation-duration:2s"><circle cx="124" cy="76" r="34" fill="${dk}"/><circle cx="124" cy="76" r="26" fill="none" stroke="${y}" stroke-width="2.5"/><circle cx="124" cy="76" r="21" fill="none" stroke="${y}" stroke-width="2.5"/><circle cx="124" cy="76" r="16" fill="none" stroke="${y}" stroke-width="2.5"/></g><circle cx="124" cy="76" r="7" fill="#9aa3aa"/><path d="M98 54 Q70 40 52 44" stroke="${y}" stroke-width="2.5" fill="none"/><rect x="22" y="36" width="34" height="14" rx="7" fill="${dk}" transform="rotate(-8 39 43)"/>`},
-    {m:'e',c:'Akku',h:'Energie zum Wechseln',t:'Einschieben, einrasten, loslegen. Die Ladeanzeige zeigt auf Knopfdruck, wie viel noch drin ist.',s:`<rect x="42" y="38" width="116" height="74" rx="10" fill="${dk}"/><path d="M42 48 Q42 38 52 38 H148 Q158 38 158 48 V62 H42Z" fill="${y}"/><rect x="60" y="26" width="80" height="14" rx="4" fill="#3a3f44"/>${[0,1,2,3].map(i=>`<circle class="${i===3?'blink':''}" cx="${64+i*12}" cy="92" r="4" fill="${i<3?'#7df0a0':'#7df0a0'}"/>`).join('')}<rect x="118" y="84" width="26" height="16" rx="4" fill="#3a3f44"/><path d="M98 66 L90 80 H97 L92 94 L106 76 H99 L104 66Z" fill="${y}" transform="translate(-30 -12) scale(.9)"/><text x="148" y="58" text-anchor="end" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" fill="${dk}">E 40</text>`},
+    {m:'e',c:'Akku',h:'Energie zum Wechseln',t:'Einschieben, einrasten, loslegen. Die Ladeanzeige zeigt auf Knopfdruck, wie viel noch drin ist.',s:`<rect x="42" y="38" width="116" height="74" rx="10" fill="${dk}"/><path d="M42 48 Q42 38 52 38 H148 Q158 38 158 48 V62 H42Z" fill="${y}"/><rect x="60" y="26" width="80" height="14" rx="4" fill="#3a3f44"/>${[0,1,2,3].map(i=>`<circle class="${i===3?'blink':''}" cx="${64+i*12}" cy="92" r="4" fill="${i<3?'#7df0a0':'#7df0a0'}"/>`).join('')}<rect x="118" y="84" width="26" height="16" rx="4" fill="#3a3f44"/><path d="M98 66 L90 80 H97 L92 94 L106 76 H99 L104 66Z" fill="${y}" transform="translate(-30 -12) scale(.9)"/><text x="148" y="58" text-anchor="end" font-family="Jost,sans-serif" font-weight="800" font-size="13" fill="${dk}">E 40</text>`},
     {m:'e',c:'Bürstenloser Motor',h:'Kraft ohne Reibung',t:'Ohne Kohlebürsten arbeitet der Motor leise, effizient und nahezu verschleißfrei.',s:`<circle cx="100" cy="70" r="54" fill="#3a4148" stroke="#cfd5da" stroke-width="2"/>${[...Array(12)].map((_,i)=>`<rect x="93" y="22" width="14" height="20" rx="3" fill="#c97a3f" transform="rotate(${i*30} 100 70)"/>`).join('')}<g class="spin" style="transform-origin:100px 70px"><circle cx="100" cy="70" r="24" fill="#9aa3aa"/>${[0,1,2,3].map(i=>`<rect x="96" y="48" width="8" height="10" fill="${dk}" transform="rotate(${i*90} 100 70)"/>`).join('')}</g><circle cx="100" cy="70" r="6" fill="#e6e6e6"/>`},
-    {m:'e',c:'Steuerelektronik',h:'Das Gehirn der Säge',t:'Sie verteilt den Strom aus dem Akku, regelt die Drehzahl und schützt die Zellen.',s:`<rect x="28" y="32" width="144" height="78" rx="6" fill="#2f6b4a" stroke="#7df0a0" stroke-width="1"/><path d="M40 50 H80 V80 H120 M60 96 H150 M130 44 V70 H160" stroke="#c9a23a" stroke-width="2" fill="none"/><rect x="84" y="46" width="34" height="26" rx="2" fill="#1c1f22"/>${[0,1,2,3,4].map(i=>`<rect x="${86+i*6}" y="42" width="2" height="4" fill="#cfd5da"/><rect x="${86+i*6}" y="72" width="2" height="4" fill="#cfd5da"/>`).join('')}${[0,1,2].map(i=>`<circle cx="${46+i*16}" cy="86" r="6" fill="#3a6fb0" stroke="#cfd5da"/>`).join('')}${[0,1,2,3].map(i=>`<rect x="${128+i*9}" y="80" width="6" height="10" fill="#1c1f22"/>`).join('')}<circle class="blink" cx="160" cy="44" r="3" fill="#7df0a0"/>`},
+    {m:'e',c:'Steuerelektronik',h:'Das Gehirn der Säge',t:'Sie verteilt den Strom aus dem Akku, regelt die Drehzahl und schützt die Zellen.',s:`<rect x="28" y="32" width="144" height="78" rx="6" fill="#2f6b4a" stroke="#7df0a0" stroke-width="1"/><path d="M40 50 H80 V80 H120 M60 96 H150 M130 44 V70 H160" stroke="#b9560f" stroke-width="2" fill="none"/><rect x="84" y="46" width="34" height="26" rx="2" fill="#1c1f22"/>${[0,1,2,3,4].map(i=>`<rect x="${86+i*6}" y="42" width="2" height="4" fill="#cfd5da"/><rect x="${86+i*6}" y="72" width="2" height="4" fill="#cfd5da"/>`).join('')}${[0,1,2].map(i=>`<circle cx="${46+i*16}" cy="86" r="6" fill="#3a6fb0" stroke="#cfd5da"/>`).join('')}${[0,1,2,3].map(i=>`<rect x="${128+i*9}" y="80" width="6" height="10" fill="#1c1f22"/>`).join('')}<circle class="blink" cx="160" cy="44" r="3" fill="#7df0a0"/>`},
     {m:'e',c:'Ladegerät',h:'Pause, laden, weiter',t:'Während Sie die Hecke zusammenrechen, lädt der zweite Akku schon wieder auf.',s:`<path d="M40 110 L56 58 H144 L160 110 Z" fill="#3a3f44"/><rect x="40" y="108" width="120" height="10" rx="3" fill="${dk}"/><rect x="66" y="62" width="68" height="16" rx="3" fill="#1c1f22"/><circle class="blink" cx="140" cy="96" r="4" fill="#7df0a0"/><path d="M40 114 C18 114 24 88 8 96" stroke="${dk}" stroke-width="4" fill="none"/><path d="M98 84 L92 94 H97 L94 102 L104 90 H99 L102 84Z" fill="${y}"/>`},
-    {m:'e',c:'Akkuzelle',h:'Klein, aber stark',t:'Viele Lithium-Ionen-Zellen zusammen ergeben den Akku. Jede einzelne wird von der Elektronik überwacht.',s:`<g transform="rotate(-25 100 70)"><rect x="40" y="52" width="120" height="36" rx="6" fill="#2f6fb0"/><rect x="40" y="52" width="120" height="9" rx="4" fill="#ffffff33"/><rect x="156" y="59" width="10" height="22" rx="3" fill="#c3c9ce"/><rect x="34" y="55" width="8" height="30" rx="3" fill="#9aa3aa"/><text x="100" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="Barlow,sans-serif">3,6 V</text></g>`}
+    {m:'e',c:'Akkuzelle',h:'Klein, aber stark',t:'Viele Lithium-Ionen-Zellen zusammen ergeben den Akku. Jede einzelne wird von der Elektronik überwacht.',s:`<g transform="rotate(-25 100 70)"><rect x="40" y="52" width="120" height="36" rx="6" fill="#2f6fb0"/><rect x="40" y="52" width="120" height="9" rx="4" fill="#ffffff33"/><rect x="156" y="59" width="10" height="22" rx="3" fill="#c3c9ce"/><rect x="34" y="55" width="8" height="30" rx="3" fill="#9aa3aa"/><text x="100" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="Jost,sans-serif">3,6 V</text></g>`}
   ];
   const rings='<ellipse cx="100" cy="134" rx="74" ry="9" fill="none" stroke="#00000012"/><ellipse cx="100" cy="134" rx="46" ry="5" fill="#00000010"/>';
   g.innerHTML=P.map(p=>`<article class="pt" data-m="${p.m}" tabindex="0"><div class="scn ${p.m}">${p.m==='b'?trees():p.m==='e'?garden():''}</div><span class="tg">${p.m==='b'?'Benzin':p.m==='e'?'Akku':'Beide Modelle'}</span><div class="art"><svg viewBox="0 0 200 140" aria-hidden="true">${rings}${p.s}</svg></div><p class="cat">${p.c}</p><h4>${p.h}</h4><p class="tx">${p.t}</p><a class="more" href="#top">Erfahren Sie mehr</a><i class="dw"></i></article>`).join('');
@@ -869,7 +980,7 @@ safe(()=>{
     t.addEventListener('focus',arm);t.addEventListener('blur',dis);
     t.addEventListener('click',e=>{if(e.pointerType==='mouse'||!e.pointerType||t.classList.contains('deep'))return;const on=!t.classList.contains('deep');$$('.pt.deep',g).forEach(x=>{if(x!==t)x.classList.remove('deep','arm')});t.classList.toggle('deep',on)})});
   /* 6A Klick-Animation */
-  const ov=$('.pov',sec),pp=$('.part',ov),pb=$('.pbg',ov),OD=Dust($('canvas.dust',ov)),SP={b:['#ffd23a','#ff8a3d','#ffffff'],e:['#7df0a0','#c8f7ff','#ffffff'],x:CHIPS.h};
+  const ov=$('.pov',sec),pp=$('.part',ov),pb=$('.pbg',ov),OD=Dust($('canvas.dust',ov)),SP={b:['#ff9d52','#ff8a3d','#ffffff'],e:['#7df0a0','#c8f7ff','#ffffff'],x:CHIPS.h};
   let ci=-1,src=null;
   const tiles=$$('.pt',g);
   function fill(i){const p=P[i];ci=i;pp.innerHTML=`<svg viewBox="0 0 200 140" aria-hidden="true">${p.s}</svg>`;pb.className='pbg '+p.m;pb.innerHTML=p.m==='b'?trees():p.m==='e'?garden():'';ov.dataset.m=p.m;$('.cat',ov).textContent=p.c;$('h4',ov).textContent=p.h;$('.tx',ov).textContent=p.t}
