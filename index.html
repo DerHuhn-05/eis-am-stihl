@@ -515,6 +515,46 @@ button[aria-pressed=true],.btn.solid{background:var(--acc);color:#fff}
 footer{background:#f2f2f2;color:#333;padding:0 0 48px;font-size:14px}
 footer::before{content:"";display:block;height:56px;background:var(--acc);margin-bottom:40px}
 @media(max-width:600px){.stats{grid-template-columns:1fr;text-align:center}.toc a{margin-right:0;--o:36px}}
+
+/* 2C neu: Akku oben, schräger Schnitt, Benzin darunter */
+.sc2{height:420vh}
+.sc2 .sticky{background:#fff}
+.sc2 .track{position:absolute;left:0;right:0;top:0;height:calc(var(--H,100vh)*2);will-change:transform}
+.sc2 .w2{position:absolute;left:0;right:0;overflow:hidden}
+.sc2 .wb{top:0;height:100%;background:#fff;color:#111}
+.sc2 .wb .in{position:absolute;left:0;right:0;top:50%;height:50%}
+.sc2 .we{top:0;height:50%;background:#000;color:#fff;will-change:transform}
+.sc2 .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px 48px;height:100%}
+.sc2 .we .in{align-items:start;padding-top:clamp(28px,7vh,80px)}
+.sc2 .txt{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.sc2 .txt h2{font-size:clamp(30px,4.2vw,54px)}
+.sc2 .txt h2 em{font-style:normal;color:var(--acc)}
+.sc2 .txt h2::after{content:"";display:block;width:44px;height:5px;background:currentColor;margin-top:14px}
+.sc2 .txt ul{margin:0;padding-left:20px}
+.sc2 .we .pic{align-self:start;max-width:420px;margin-top:2vh}
+.sc2 .wb .pic{max-width:520px}
+.sc2 .pg{position:absolute;right:-6%;top:0;bottom:0;width:min(44%,560px);background:var(--gray);clip-path:polygon(28% 0,100% 0,72% 100%,0 100%);opacity:.85}
+.sc2 .wb::before{content:"";position:absolute;right:-6%;top:50%;bottom:0;width:min(44%,560px);background:#f2f2f2;clip-path:polygon(28% 0,100% 0,72% 100%,0 100%)}
+.sc2 .txt>*{transition:opacity .6s,transform .6s}
+.sc2 .wb .txt>*,.sc2 .wb .pic{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.sc2 .wb.on .txt>*,.sc2 .wb.on .pic{opacity:1;transform:none}
+.sc2 .wb.on .txt>*:nth-child(2){transition-delay:.06s}.sc2 .wb.on .txt>*:nth-child(3){transition-delay:.12s}.sc2 .wb.on .txt>*:nth-child(4){transition-delay:.18s}.sc2 .wb.on .txt>*:nth-child(5){transition-delay:.24s}
+.sc2 .seam{position:absolute;left:0;top:0;width:200%;height:6px;margin-top:-3px;background:var(--acc);transform-origin:0 50%;opacity:0;transition:opacity .3s;z-index:2}
+.sc2 .kf2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.sc2 .kf2 line{stroke:var(--acc);stroke-width:4;filter:drop-shadow(0 0 6px #f37a1fcc);transition:opacity .2s}
+.sc2 .gripv{z-index:4;top:0;opacity:0}
+.sc2 canvas.dust{z-index:5}
+.sc2 .cap{z-index:6}
+@media(max-width:760px){.sc2 .in{grid-template-columns:1fr;align-content:center}.sc2 .we .in{align-content:start}.sc2 .we .pic{display:none}.sc2 .txt ul{display:none}.sc2 .wb .pic{max-width:300px}.sc2 .txt{gap:10px}}
+
+/* 3C: Hover ohne Rechteck dahinter */
+.sb,.sb:hover,.sb:focus-visible{background:none!important;box-shadow:none!important;border-radius:0}
+.sb:hover .h{filter:brightness(1.08)}
+.sb.e:hover .h{background:#262626}
+.sb:focus-visible{outline:none}.sb:focus-visible .h{box-shadow:inset 0 -4px 0 var(--acc)}
+.btn.solid:hover{background:#d9640d;box-shadow:none}
+.sb .t{clip-path:polygon(20px 0,100% 0,calc(100% - 9.7px) calc(50% + 1px),9.7px calc(50% + 1px))}
+@media(max-width:760px){.sc2 .pg{opacity:.3}}
 </style>
 </head>
 <body>
@@ -556,15 +596,16 @@ footer::before{content:"";display:block;height:56px;background:var(--acc);margin
 <div class="grp" id="idee2"><div class="wrap"><h2><em>Idee 2:</em> Die Seite zersägen</h2><p>Der Einstieg der Seite ist ein Holzbalken. Erst der Schnitt öffnet ihn, dahinter warten beide Modelle in ihrer eigenen Welt.</p></div></div>
 
 <section class="ex" id="v2c" style="padding-bottom:24px;border:0"><div class="wrap">
-  <div class="eh"><div><p class="tag">Version 2C</p><h3>Scroll-Säge</h3><p class="d">Scrollytelling: Einfach weiterscrollen. Die Säge läuft mit dem Scrollen durch den Balken, dann öffnet sich der Block und die Modelle erscheinen. Zurückscrollen setzt alles wieder zusammen.</p></div></div>
+  <div class="eh"><div><p class="tag">Version 2C</p><h3>Scroll-Säge: Der Schnitt wechselt das Thema</h3><p class="d">Einfach weiterscrollen. Oben steht der Akku-Bereich in Schwarz. Beim Scrollen sägt die Benzin-Säge schräg hindurch, genau in der Neigung der Parallelogramme. Am Schnitt reißt der schwarze Bereich auf, und die Seite läuft nahtlos in den weißen Benzin-Bereich weiter. Zurückscrollen setzt alles wieder zusammen.</p></div></div>
 </div></section>
-<div class="scrolly" id="s2c"><div class="sticky">
-  <div class="hero">
-    <div class="reveal"></div>
-    <div class="half top"></div><div class="half bot"></div>
-    <div class="kerf"></div><div class="gripv"></div><canvas class="dust"></canvas>
-    <p class="cap">Scrollen Sie, um zu sägen</p>
+<div class="scrolly sc2" id="s2c"><div class="sticky">
+  <div class="track">
+    <div class="w2 wb"><div class="wrap in"><div class="txt"><span class="kick">Benzin</span><h2><em>B 50</em>: Kraft für den Wald</h2><p class="t2"></p><ul></ul><a class="btn solid" href="#top">Mehr erfahren</a></div><div class="pic"></div></div></div>
+    <div class="w2 we"><i class="pg"></i><div class="wrap in"><div class="txt"><span class="kick">Akku</span><h2><em>E 40</em>: Kraft auf Knopfdruck</h2><p class="t2"></p><ul></ul></div><div class="pic"></div></div></div>
+    <i class="seam"></i>
   </div>
+  <svg class="kf2" aria-hidden="true"><line/></svg><div class="gripv"></div><canvas class="dust"></canvas>
+  <p class="cap">Scrollen Sie, um zu sägen</p>
 </div></div>
 
 <div class="grp" id="idee3"><div class="wrap"><h2><em>Idee 3:</em> Weitere Ideen in diese Richtung</h2><p>Kleinere Interaktionen mit demselben Gefühl, die sich auf der ganzen Seite einsetzen lassen.</p></div></div>
@@ -753,28 +794,36 @@ const FACE=(h,s)=>`<div class="face"><canvas></canvas><h2>${h}</h2><p class="sub
 
 /* 2C */
 safe(()=>{
-  const sec=$('#s2c'),hero=$('.hero',sec),hs=$$('.half',hero),kerf=$('.kerf',hero),gv=$('.gripv',hero),cap=$('.cap',hero),D=Dust($('canvas.dust',hero)),hd=$('header');
-  $('.reveal',hero).innerHTML=panel('b')+panel('e');
-  hs.forEach(h=>h.innerHTML=FACE('Scrollen Sie weiter.','Die Säge läuft mit'));
-  gv.innerHTML=saw('e');
-  const s=180/420,GX=SAW_TIP[0]*s,GY=SAW_TIP[1]*s;gv.style.transformOrigin=`${GX}px ${GY}px`;
-  let W=0,H=0,last=0,q=false;
+  const sec=$('#s2c'),sk=$('.sticky',sec),tr=$('.track',sec),we=$('.we',sec),wb=$('.wb',sec),seam=$('.seam',sec),kl=$('.kf2 line',sec),gv=$('.gripv',sec),cap=$('.cap',sec),D=Dust($('canvas.dust',sec)),hd=$('header');
+  const SL=.287,ANG=-Math.atan(SL)*180/Math.PI;
+  for(const [el,m] of [[we,'e'],[wb,'b']]){const d=INFO[m];$('.t2',el).textContent=d.t;$('ul',el).innerHTML=d.l.map(x=>`<li>${x}</li>`).join('');$('.pic',el).innerHTML=saw(m)}
+  gv.innerHTML=saw('b');
+  const s=200/420,GX=SAW_TIP[0]*s,GY=SAW_TIP[1]*s;gv.style.width='200px';gv.style.transformOrigin=`${GX}px ${GY}px`;
+  let W=0,H=0,last=-1,q=false;
+  const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2,cl=v=>Math.min(1,Math.max(0,v));
   function upd(){q=false;if(!W)return;const hh=hd.offsetHeight,r=sec.getBoundingClientRect(),total=sec.offsetHeight-(innerHeight-hh);
-    const p=Math.min(1,Math.max(0,(hh-r.top)/total)),a=Math.min(1,p/.5),start=Math.min(GX*.9,W*.3),tip=start+(W-start)*a;
-    kerf.style.width=tip+'px';gv.style.transform=`translate(${tip-GX}px,${-GY}px) rotate(5deg)`;gv.style.opacity=p<.5?1:Math.max(0,1-(p-.5)*12);
-    if(tip>last+2&&p<.5&&p>0){D.spawn(tip,H/2,1,.3,Math.ceil((tip-last)/3),CHIPS.h)}last=tip;
-    const b=Math.min(1,Math.max(0,(p-.52)/.22)),e=b*b*(3-2*b);
-    hs[0].style.transform=`translateY(${-e*75}%) rotate(${-4*e}deg)`;hs[1].style.transform=`translateY(${e*75}%) rotate(${3*e}deg)`;
-    kerf.style.opacity=b>0?0:1;hero.classList.toggle('open',p>.7);
-    cap.textContent=p<.03?'Scrollen Sie, um zu sägen':p<.5?'Die Säge läuft …':p<.72?'Durch!':'Zwei Sägen, zwei Welten'}
-  function paint(){W=hero.clientWidth;H=hero.clientHeight;document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');paintFaces(hero);D.size();upd()}
+    const p=cl((hh-r.top)/total);
+    const yL=H*.58+SL*W/2,yR=H*.58-SL*W/2,yAt=x=>yL+(yR-yL)*x/W;
+    /* 1: Sägen entlang der Schräge */
+    const a=cl((p-.06)/.4),x0=-60,x1=W+60,tx=x0+(x1-x0)*a,ty=yAt(tx);
+    kl.setAttribute('x1',0);kl.setAttribute('y1',yL);kl.setAttribute('x2',Math.max(0,tx));kl.setAttribute('y2',yAt(Math.max(0,tx)));
+    gv.style.transform=`translate(${tx-GX}px,${ty-GY}px) rotate(${ANG}deg)`;gv.style.opacity=a>0&&a<1?1:0;
+    if(a>0&&a<1&&tx>last+2&&tx>0&&tx<W)D.spawn(tx,ty,1,-SL,Math.ceil((tx-last)/3),['#f37a1f','#ffb27a','#ffffff']);last=tx;
+    /* 2: Fuge öffnet sich, 3: Seite läuft weiter */
+    const g=cl((p-.47)/.1),k=ease(cl((p-.58)/.4)),cut=a>=1;
+    we.style.clipPath=cut?`polygon(0 0,100% 0,100% ${yR}px,0 ${yL}px)`:'none';
+    we.style.transform=`translateY(${-g*28}px)`;
+    seam.style.opacity=cut?1:0;seam.style.transform=`translateY(${yL-g*28}px) rotate(${ANG}deg)`;
+    kl.style.opacity=cut?0:1;
+    tr.style.transform=`translateY(${-k*H}px)`;
+    $('.kf2',sec).style.transform=`translateY(${-k*H}px)`;
+    wb.classList.toggle('on',k>.55);we.classList.toggle('on',p<.5);
+    cap.style.opacity=p<.03||(a>0&&a<1)?1:0;cap.textContent=p<.03?'Scrollen Sie, um zu sägen':'Die Säge läuft …'}
+  function paint(){W=sk.clientWidth;H=sk.clientHeight;document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');sec.style.setProperty('--H',H+'px');
+    const sv=$('.kf2',sec);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);D.size();last=-1;upd()}
   addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});
-  onWidth(hero,paint);
+  onWidth(sk,paint);
 });
-
-
-
-
 
 /* 3C */
 safe(()=>{
